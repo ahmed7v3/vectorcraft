@@ -23,11 +23,11 @@
 //! - Names: an `/ArtDictionary` after an object, its `AI10_ArtUID` the name's XML id. A layer's
 //!   dictionary comes right after its `Ln`: its `AI10_ArtUID` names the layer to the variable
 //!   library's bindings.
-//! - Opacity masks: the `AI9_Mask` of an object's dictionary. The mask of a group that VectorCraft
+//! - Opacity masks: the `AI9_Mask` of an object's dictionary. The mask of a group that aboeldahab Art
 //!   marks as all of a layer's art is the layer's (`Reader::layer_mask`).
 //! - Artboards: the `ArtboardArray` of the `/Document` dictionary, with each one's display
 //!   options (in a version 14 file its `CropAreaArray`, which holds no names), else
-//!   `%AI3_Cropmarks`, else the art size (`%AI5_ArtSize`; VectorCraft's own default, US Letter, in a `.ai` of versions 3 and 4, which don't give it) around the template box's center (`%AI3_TemplateBox`,
+//!   `%AI3_Cropmarks`, else the art size (`%AI5_ArtSize`; aboeldahab Art's own default, US Letter, in a `.ai` of versions 3 and 4, which don't give it) around the template box's center (`%AI3_TemplateBox`,
 //!   `%%TemplateBox` in older files), which the version 7 specification (§2.2) puts at the
 //!   artboard's center, else (a file in the legacy format another app wrote) the bounding box.
 //! - Document settings: Document Raster Effects Settings from the `/Document` dictionary's
@@ -60,7 +60,7 @@
 //! - Placed (linked) files, as written in files users sent: `%AI5_BeginPlace`, `[matrix] llx lly urx
 //!   ury … (path)` and the operator `` ` ``, the file's preview between `%AI26_BeginPlacedObjectPreview`
 //!   and its end (`w h rowBytes 32 n `, then rows of ARGB, the top one first, with straight alpha in
-//!   Illustrator's data and premultiplied in VectorCraft's), `~`. The
+//!   Illustrator's data and premultiplied in aboeldahab Art's), `~`. The
 //!   box is as large as the file has pixels; the matrix takes them into art space from the canvas
 //!   (y down, its centre the template box's), where they start at the point of art space's origin,
 //!   the first row the top one. Each is a linked image showing the preview until its file is found.
@@ -96,8 +96,8 @@
 //!   there is room within the depth and object limits. An image's matrix there, like a gradient's,
 //!   is written about the canvas point of art space's origin (the template box's), not in art
 //!   space (`Reader::image_space`), in Illustrator's data
-//!   and in VectorCraft's that says so (`%%VectorCraftPatternRasterSpace: CanvasOrigin`); others
-//!   are read in the tile's own space, where VectorCraft's earlier saves have it. In
+//!   and in aboeldahab Art's that says so (`%%VectorCraftPatternRasterSpace: CanvasOrigin`); others
+//!   are read in the tile's own space, where aboeldahab Art's earlier saves have it. In
 //!   the version 7 form (§3.4) a list
 //!   of layers follows the tile, `[ (colors) @ (tile) & … ] E`, each layer's tile read from its
 //!   string with the colors' state (`_ &`: the tile's box filled). A fill or stroke with one:
@@ -349,7 +349,7 @@ pub struct Structure {
     pub page_widths: vectorcraft_pdf::PageWidths,
     /// The file's `%AI24_LargeCanvasScale` (1 when it declares none), applied or not.
     pub canvas_scale: f64,
-    /// The data's symbols are at their own size, whatever its scale: VectorCraft wrote it (its
+    /// The data's symbols are at their own size, whatever its scale: aboeldahab Art wrote it (its
     /// `%%Creator` is [`crate::ai_editing::CREATOR_TEXT`]).
     pub symbols_own_size: bool,
     /// How many times its size in the data the symbols' art is, which the importer makes the type in
@@ -655,7 +655,7 @@ pub(crate) fn shortened_inks(data: &[u8], names: NameEncoding, limit: NameLimit)
     Some(shortened.into_iter().map(|(full, short)| (short, obj::short_swatch_name(full).unwrap_or_else(|| full.to_string()))).collect())
 }
 
-/// The spot inks that the header of the editing data `data` lists, when VectorCraft wrote it: those
+/// The spot inks that the header of the editing data `data` lists, when aboeldahab Art wrote it: those
 /// that tint another swatch too, whose palette swatches are plain colors. With them, whether that is
 /// all of them: not when we leave out custom colors because the list fills up or we cannot read a
 /// name. Empty and complete for another program's data.
@@ -1523,7 +1523,7 @@ struct Reader<'a> {
     /// [`Structure::template_layers_flagged`].
     template_layers_flagged: bool,
     /// This reader reads a pattern's definition whose images are written about the canvas point of
-    /// art space's origin ([`Reader::image_space`]): Illustrator's data, and VectorCraft's that says so.
+    /// art space's origin ([`Reader::image_space`]): Illustrator's data, and aboeldahab Art's that says so.
     tile_images_about_canvas: bool,
     /// `%AI5_RulerUnits` from the header (Illustrator 7 spec table 3, plus centimeters and pixels).
     ruler_units: Option<u8>,
@@ -1678,7 +1678,7 @@ impl<'a> Reader<'a> {
         r
     }
 
-    /// Do the data's Scribbles have their angles clockwise: did VectorCraft write it without
+    /// Do the data's Scribbles have their angles clockwise: did aboeldahab Art write it without
     /// [`crate::ai_editing::SCRIBBLE_ANGLES`]? Known once the header is read.
     fn clockwise_scribbles(&self) -> bool {
         self.symbols_own_size && !self.scribble_angles_marked

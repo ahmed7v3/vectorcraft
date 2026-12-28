@@ -156,7 +156,7 @@ fn wrap(mode: craft_pbr::Wrap) -> MaterialWrap {
     }
 }
 
-/// The shared converter resolves shader inputs and model-specific defaults. VectorCraft
+/// The shared converter resolves shader inputs and model-specific defaults. aboeldahab Art
 /// supports a common UV transform for the material's maps, and reports unsupported layers.
 fn converted(conversion: craft_pbr::Conversion, mut read: impl FnMut(&TextureSource) -> ReadResult<Vec<u8>>) -> ReadResult<Imported> {
     let source = conversion.surface;

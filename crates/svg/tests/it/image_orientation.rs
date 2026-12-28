@@ -363,7 +363,7 @@ fn a_tiff_with_more_strips_than_can_be_counted_is_refused() {
     let opts = ImportOptions { folder: Some(&f), file: None, read: Some(&read) };
     for (rows, linked, embedded) in [
         (1 << 31 | 1, "is too large for the available memory", "images were left out: they are too large for the available memory"),
-        (3_000_000, "is not an image VectorCraft reads", "images were left out: their data URLs are damaged"),
+        (3_000_000, "is not an image aboeldahab Art reads", "images were left out: their data URLs are damaged"),
     ] {
         let mut tif = tiff(3, rows, 5, &[0; 30], 6);
         tif[ROWS_AT..ROWS_AT + 4].copy_from_slice(&1u32.to_le_bytes());

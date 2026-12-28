@@ -3,7 +3,7 @@ name = "vectorcraft-engine-tests-session"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft engine tests that use only the engine's public API: commands, selection, history, plug-ins and scripts"
+description = "aboeldahab Art engine tests that use only the engine's public API: commands, selection, history, plug-ins and scripts"
 publish = false
 
 [lints]

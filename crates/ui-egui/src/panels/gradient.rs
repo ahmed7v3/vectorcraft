@@ -1532,7 +1532,7 @@ fn shared_settings(app: &VectorcraftApp, g: &GradientPaint) -> SharedSettings {
 
 /// The Method menu: how a linear or radial gradient mixes the colours between its stops, Classic
 /// or Perceptual, or around the hue wheel one way or the other (Hue Clockwise and Hue
-/// Counterclockwise, VectorCraft's own methods). `current` is the method of the gradients edited,
+/// Counterclockwise, aboeldahab Art's own methods). `current` is the method of the gradients edited,
 /// `None` when they differ.
 fn method_select(app: &mut VectorcraftApp, ui: &mut Ui, current: Option<GradientMethod>, is_grad: bool) {
     let methods = [

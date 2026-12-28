@@ -301,7 +301,7 @@ fn export_inner(doc: &Document, opts: &EpsOptions, preview: Option<&Raster>, thu
 /// [`NameLimit::POSTSCRIPT`](vectorcraft_doc::ink_names::NameLimit::POSTSCRIPT).
 pub(crate) fn comments(s: &mut String, title: &str, created: Option<i64>, level: Level, custom: &[(String, [f32; 4])]) {
     use std::fmt::Write;
-    let _ = writeln!(s, "%%Creator: VectorCraft {}", env!("CARGO_PKG_VERSION"));
+    let _ = writeln!(s, "%%Creator: aboeldahab Art {}", env!("CARGO_PKG_VERSION"));
     let _ = writeln!(s, "{}", ps::comment("%%Title: ", title));
     if let Some(t) = created {
         let [y, mo, d, h, mi, se] = vectorcraft_doc::metadata::civil(t);

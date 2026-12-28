@@ -925,7 +925,7 @@ fn padded_records(body: &[u8], channels: usize) -> bool {
 /// The inks of Multichannel document `h` in the order they print: its spot channels, with the color
 /// and solidity the channel display information gives them. An ink in a color space [`ink_color`]
 /// doesn't read takes its alternate spot color, or is black without one. These rules are
-/// VectorCraft's own: a channel without display information is a black ink, saved selections stay
+/// aboeldahab Art's own: a channel without display information is a black ink, saved selections stay
 /// out, and a document whose channels are all saved selections is its first channel in gray.
 fn inks(h: &Header<'_>, cmyk: &impl Fn([f32; 4]) -> [f32; 3]) -> Vec<Ink> {
     use craft_psd::channel_resources::{alternate_spot_colors, display_info};

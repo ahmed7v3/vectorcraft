@@ -1231,7 +1231,7 @@ fn take_price(app: &mut VectorcraftApp, ctx: &Context, asked: u64, quote: Result
 /// while the app is quitting, or when the account that pays is not the one the panel shows.
 fn send(app: &mut VectorcraftApp, ctx: &Context, quote: Quote, description: String, term: Option<Term>) {
     if crate::unsaved::quitting(app) {
-        app.status(tl!("VectorCraft is quitting, so nothing was sent."));
+        app.status(tl!("aboeldahab Art is quitting, so nothing was sent."));
         return;
     }
     let may_ask = may_ask(app);

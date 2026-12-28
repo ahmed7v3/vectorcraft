@@ -14,7 +14,7 @@
 //! only when it differs from the box it started on, so a file with the starting box opens as it
 //! does without the dialog), `textAs` (`text` | `outlines`; it starts
 //! from the `pdfTextAs` preference for a PDF (`__pdf`; Editable for a `.ai` or `.ait` file and for a
-//! PDF that carries an editor's copy of its art or a VectorCraft document, known once the file is
+//! PDF that carries an editor's copy of its art or an aboeldahab Art document, known once the file is
 //! unlocked), or from the `textAs` a place gives (`__textAsGiven`), or, for a PDF, from the
 //! `textAsDefault` a place gives, and OK keeps a PDF's choice there only when it was
 //! changed in the dialog or with `ui.dialog.set` (`__textAsPicked`); a linked place shows the
@@ -327,7 +327,7 @@ impl State {
     fn unlocked(&mut self, opened: &vectorcraft_pdf::Opened) -> bool {
         self.locked = false;
         self.page_count = opened.page_count();
-        // Unlocked, a PDF that carries an editor's copy of its art or a VectorCraft document is told
+        // Unlocked, a PDF that carries an editor's copy of its art or an aboeldahab Art document is told
         // apart: the Import PDF Text As preference does not apply to it, so a choice the preference started
         // goes back to Editable.
         if (self.pdf || self.ai_default && self.place.is_none()) && fileio::carries_copy(opened) {
@@ -352,7 +352,7 @@ impl State {
     /// or can't be read as a PDF); a choice made ([`Self::chosen_text_as`]) stays.
     ///
     /// The Import PDF Text As preference is for PDFs that carry neither an editor's copy of their art nor a
-    /// VectorCraft document: a `.ai` or `.ait` file, and such a PDF, start from Editable, as they open
+    /// aboeldahab Art document: a `.ai` or `.ait` file, and such a PDF, start from Editable, as they open
     /// or are placed without the dialog. An encrypted file is told apart once it is unlocked
     /// ([`Self::unlocked`]).
     fn start_text_as(&mut self, app: &VectorcraftApp, format: &str, opened: Option<&vectorcraft_pdf::Opened>) {
@@ -761,10 +761,10 @@ struct Question {
 }
 
 /// Whether the file `opened`, of format id `format`, opens as the document it carries when no pages are
-/// picked. A file carrying its VectorCraft document (a saved .ai, or a PDF saved with Preserve Editing)
+/// picked. A file carrying its aboeldahab Art document (a saved .ai, or a PDF saved with Preserve Editing)
 /// opens as that document, every artboard and layer. So does a .ai or .ait with its editing data, which
 /// holds them all (#6135); a PDF with editing data opens as its pages. With `crop_box` (Crop To set to
-/// Crop Box by hand), the VectorCraft document is not opened.
+/// Crop Box by hand), the aboeldahab Art document is not opened.
 fn opens_as_document(format: &str, opened: &vectorcraft_pdf::Opened, crop_box: bool) -> bool {
     (!crop_box && opened.editing().is_some()) || (format != "pdf" && opened.has_illustrator_data())
 }
@@ -794,7 +794,7 @@ pub(super) fn asks_to_open(name: &str, file: FileBytes<'_>) -> bool {
 
 /// Open `file` (or place it with the `file.place` params `place`) through the dialog when the
 /// file is a PDF (or `.ai`/`.ait`) with several pages or a password; false when there's nothing to
-/// ask (the caller goes on), including, when opening, a file that carries its VectorCraft document
+/// ask (the caller goes on), including, when opening, a file that carries its aboeldahab Art document
 /// and a `.ai`/`.ait` with its editing data. A shared file is held without a copy unless its buffer
 /// has much spare room at the end ([`FileBytes::to_shared`]).
 pub fn offer<'a>(app: &mut VectorcraftApp, name: &str, file: impl Into<FileBytes<'a>>, path: Option<String>, place: Option<&Value>) -> bool {
@@ -922,7 +922,7 @@ pub(crate) fn preferred_text_as(app: &VectorcraftApp) -> TextAs {
 /// The `document.open` options `p` with the `pdfTextAs` preference as their `textAsDefault` when it
 /// is Outlines and `p` gives neither `textAs` nor `textAsDefault`. `document.open` decides as it
 /// reads the file whether it applies ([`fileio::LoadOptions::text_as_for`]): a PDF without an
-/// editor's copy of its art or a VectorCraft document whose pages don't open as links. Options that
+/// editor's copy of its art or an aboeldahab Art document whose pages don't open as links. Options that
 /// aren't an object are left for `document.open` to refuse.
 pub(crate) fn with_preferred_text_as(app: &VectorcraftApp, mut p: Value) -> Value {
     let options = p.is_object() || p.is_null();
@@ -945,7 +945,7 @@ pub(crate) fn with_preferred_text_as(app: &VectorcraftApp, mut p: Value) -> Valu
 /// The `file.place` params `p`, placed by the user or as a command, get the `pdfTextAs` preference
 /// as their `textAsDefault` when it is Outlines and they give neither `textAs` nor `textAsDefault`.
 /// `file.place` decides as it reads the file whether it applies: a PDF (by its content) placed
-/// embedded that carries no editor's copy of its art or VectorCraft document. A linked page shows
+/// embedded that carries no editor's copy of its art or aboeldahab Art document. A linked page shows
 /// the file's own text and stays linked.
 pub(crate) fn place_with_preferred_text_as(app: &VectorcraftApp, p: &mut Value) {
     if app.session.prefs.pdf_text_as_for_ai && p.get("textAsDefault").is_some_and(|value| !value.is_null()) && p.get("textAsDefaultForAi").is_none() {

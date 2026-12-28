@@ -1963,7 +1963,7 @@ fn a_mask_finer_than_its_image_keeps_its_own_resolution() {
     }
 }
 
-/// A file VectorCraft wrote (a legacy `.ai` by its prolog, an EPS by its creator) says
+/// A file aboeldahab Art wrote (a legacy `.ai` by its prolog, an EPS by its creator) says
 /// `Interpolate false` for the images its document draws with hard pixels, so its other images
 /// stay smooth however coarse, as they were; the same program from elsewhere draws hard pixels.
 #[test]
@@ -1980,7 +1980,7 @@ fn coarse_images_of_a_file_vectorcraft_wrote_stay_smooth() {
         )
     };
     let legacy = format!("%%DocumentSuppliedResources: procset {}\n", crate::legacy_ai::PROCSET);
-    for own in [&*legacy, "%%Creator: VectorCraft 0.25.2\n"] {
+    for own in [&*legacy, "%%Creator: aboeldahab Art 0.25.2\n"] {
         assert!(!pixelated(own, operands), "{own}");
         assert!(!pixelated(own, &dict("")), "{own}");
         assert!(pixelated(own, &dict("/Interpolate false")), "{own}");

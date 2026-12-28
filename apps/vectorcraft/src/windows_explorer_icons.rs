@@ -1,7 +1,7 @@
 //! Windows: Preferences › File Handling › Show App Icon Instead of Artwork in File Explorer
 //! (`explorerAppIcon`, off by default), kept in the registry value the Explorer thumbnail handler
 //! reads ([`setting`], `apps/vectorcraft-thumbnail-handler`). The value is per user, so every
-//! VectorCraft installation and settings folder of the user shares it:
+//! aboeldahab Art installation and settings folder of the user shares it:
 //!
 //! - a change of the preference while the app runs writes or removes the value;
 //! - the app's start writes it when the preference is on, and leaves it as it is when the

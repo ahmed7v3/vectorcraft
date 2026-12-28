@@ -39,7 +39,7 @@ fn a_formats_rows_and_routing() {
     assert_eq!((save_as(&mut app, "file.saveAs").as_deref(), dialog(&mut app).text("path")), (Some("svgOptions"), Some("art.svg")));
     // The save panel offers every save format, the document's own first.
     let labels: Vec<String> = picks.borrow()[0].filters.iter().map(|f| f.name.clone()).collect();
-    assert_eq!(labels, ["VectorCraft", "VectorCraft Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
+    assert_eq!(labels, ["aboeldahab Art", "aboeldahab Art Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
     assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1.vectorcraft"));
     assert!(written.borrow().is_empty(), "nothing is written before OK");
     // The Font menu holds its entries' ids.
@@ -313,14 +313,14 @@ fn eps_save_transparency_follows_the_color_preview() {
     assert_eq!(dialog(&mut app).bool("embedFonts"), Some(true));
 }
 
-/// #4931: a native file's Version is a menu of the versions VectorCraft writes, newest first, each
+/// #4931: a native file's Version is a menu of the versions aboeldahab Art writes, newest first, each
 /// named by the releases that read it; a standard canvas starts at version 5. An older version without
 /// compression saves plain, whatever Use Compression held.
 #[test]
 fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
     let listed: Vec<u32> = NATIVE_VERSIONS.iter().map(|(n, _)| *n).collect();
     let writable: Vec<u32> = (vectorcraft_format::MIN_VERSION..=vectorcraft_format::VERSION).rev().collect();
-    assert_eq!(listed, writable, "every version VectorCraft writes, newest first");
+    assert_eq!(listed, writable, "every version aboeldahab Art writes, newest first");
     let (mut app, written, _) = desktop("art.vectorcraft");
     assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
     assert_eq!(native_version_of(&dialog(&mut app)), vectorcraft_format::LIVE_STAR_SINCE);

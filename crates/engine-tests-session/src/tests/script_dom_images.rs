@@ -200,7 +200,7 @@ fn create_from_file_places_a_vector_file_on_top_of_the_collections_container() {
     let _ = std::fs::remove_dir_all(base);
 }
 
-/// Writes the active document of `s` to `file` as a VectorCraft document.
+/// Writes the active document of `s` to `file` as an aboeldahab Art document.
 fn write_native(s: &mut Session, file: &Path) {
     let native = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
     std::fs::write(file, vectorcraft_format::base64_decode(native["dataBase64"].as_str().unwrap()).unwrap()).unwrap();

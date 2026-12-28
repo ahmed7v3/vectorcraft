@@ -1,7 +1,7 @@
 //! `removeAll()` on the `words` of a text frame, a text range and a story, as the help page
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/Words/> describes it.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! aboeldahab Art's own rules, which the help page does not state:
 //! - The words are deleted, and the white space between them stays with its own attributes: spaces,
 //!   tabs, forced line breaks and paragraph breaks, each paragraph with the attributes it has. The
 //!   text is then what `remove()` on each word leaves.

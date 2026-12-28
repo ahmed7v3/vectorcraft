@@ -1,8 +1,8 @@
-//! VectorCraft's keymap on [`craft_keymap`]: the catalogue of everything a shortcut can run, the
-//! bridge between VectorCraft's chord spellings and the crate's, and the loader of the user's
+//! aboeldahab Art's keymap on [`craft_keymap`]: the catalogue of everything a shortcut can run, the
+//! bridge between aboeldahab Art's chord spellings and the crate's, and the loader of the user's
 //! saved shortcut sets.
 //!
-//! Entry keys are VectorCraft's everywhere outside this module: a command id, `tool:<id>`, or
+//! Entry keys are aboeldahab Art's everywhere outside this module: a command id, `tool:<id>`, or
 //! `panel:<id>` for the Window menu item showing a panel (`window.panel {panel}`), `effect:<id>`
 //! for an Effect menu item, or `plugin:<id>` for a filter plug-in's Object › Plug-ins item
 //! (`plugin.dialog {id}`). An opacity preset or a menu item with params of its own, such as a
@@ -10,7 +10,7 @@
 //! [`CommandRef::key`] writes it. So is a setting's row on the Preferences tab
 //! (`ui.preferences.toggle {"key":"usePreciseCursors"}`) and on the While Held tab
 //! (`ui.whileHeld {"command":"view.smartGuides"}`), and so is a script of the Scripts folder, by its path below the
-//! folder (`ui.runInstalledScript {"script":"Export/PNG.jsx"}`). Chord texts read by [`stored`] are VectorCraft's (`Cmd+Shift+]`,
+//! folder (`ui.runInstalledScript {"script":"Export/PNG.jsx"}`). Chord texts read by [`stored`] are aboeldahab Art's (`Cmd+Shift+]`,
 //! `Comma`, `Period`, `~` for the backtick key, `=` for Plus with modifiers). Inside an [`Overrides`] keys and texts are the crate's.
 
 use std::collections::HashSet;
@@ -329,7 +329,7 @@ pub fn note_os(ctx: &egui::Context) {
 
 /// The loader of saved shortcut sets. [`profiles`] is the form this version writes; [`legacy`]
 /// reads the three keys earlier versions wrote (`shortcut_overrides`, `shortcut_set`,
-/// `shortcut_holds`), in VectorCraft's own spelling. Loading never fails: what cannot be used is
+/// `shortcut_holds`), in aboeldahab Art's own spelling. Loading never fails: what cannot be used is
 /// dropped or kept for `Keymap::problems`, and only an entry's first text is kept.
 pub(crate) mod stored {
     use craft::keymap::{Binding, CommandRef, Overrides, Platform, Profiles, Scope};
@@ -510,7 +510,7 @@ pub(crate) mod stored {
         if overrides.insert(command, kept) { DefaultPin::Added } else { DefaultPin::Full }
     }
 
-    /// VectorCraft text → the crate's. Text both read as one chord stays as written (`Comma`,
+    /// aboeldahab Art text → the crate's. Text both read as one chord stays as written (`Comma`,
     /// `Ctrl+Cmd+H`), so it is saved back as the user wrote it; text neither reads is kept for
     /// `Keymap::problems`.
     fn vc_to_crate(text: &str) -> String {

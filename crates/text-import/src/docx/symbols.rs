@@ -2,7 +2,7 @@
 //! name their own font (`w:font`) and their code in it (`w:char`, hexadecimal).
 //!
 //! A symbol is placed as its character in that font, with the rest of its run's formatting. The rest
-//! is VectorCraft's own:
+//! is aboeldahab Art's own:
 //!
 //! - All caps and small caps don't apply to it, since they would show another character.
 //! - Symbol fonts keep their characters at U+F000 to U+F0FF. A code from 0x20 to 0xFF is placed as

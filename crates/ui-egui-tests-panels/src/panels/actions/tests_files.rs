@@ -197,7 +197,7 @@ fn load_actions_bounds_what_it_reports_of_unknown_commands() {
 }
 
 /// Load Actions… reads an action set another app saved as text: its actions come in with the
-/// steps with no recorded values whose label is a VectorCraft command's that takes no values and
+/// steps with no recorded values whose label is an aboeldahab Art command's that takes no values and
 /// has no dialog, a step that is off stays excluded from playback, the other steps are left out
 /// and listed, and the status bar says how many. An action plays the steps that are on.
 #[test]

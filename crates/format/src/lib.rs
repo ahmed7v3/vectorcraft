@@ -3,7 +3,7 @@
 //! A `.vectorcraft` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
 //! by its magic bytes on open, whatever the version):
 //! ```json
-//! { "format": "vectorcraft", "version": 3, "generator": "VectorCraft 0.1.0",
+//! { "format": "vectorcraft", "version": 3, "generator": "aboeldahab Art 0.1.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "profiles": { "<profile name>": { "mime": "application/vnd.iccprofile", "data": "<base64>" } },
 //!   "pdf": { "mime": "application/pdf", "data": "<base64>" },
@@ -37,7 +37,7 @@
 //! The document has a version of its own (`document.version`, [`vectorcraft_doc::FORMAT_VERSION`]),
 //! which readers do not check. A version 2 document's Twist effects turn clockwise for a positive
 //! angle. A version 1 document's Twist angles are negated when it opens, unless the file is of
-//! [`PLACED_SINCE`] or later and its `generator` is VectorCraft 0.21.0 or later, which turned them
+//! [`PLACED_SINCE`] or later and its `generator` is aboeldahab Art 0.21.0 or later, which turned them
 //! clockwise already; [`save_with`] writes a version 1 document with them negated back for a file
 //! version older than [`PLACED_SINCE`] ([`vectorcraft_doc::twist`]). A document before version 4 has
 //! its Pucker & Bloat amounts halved when it opens
@@ -83,7 +83,7 @@ pub use craft_vectorcraft_format::{
 };
 use stream::Out;
 
-/// The newest version VectorCraft writes and opens. The shared envelope crate also accepts version 7,
+/// The newest version aboeldahab Art writes and opens. The shared envelope crate also accepts version 7,
 /// for live hearts, arrows and gears, which this document model does not hold: such a file is
 /// refused with [`FormatError::TooNew`].
 pub const VERSION: u32 = INFINITE_CANVAS_SINCE;
@@ -93,14 +93,14 @@ pub const VERSION: u32 = INFINITE_CANVAS_SINCE;
 /// show, the radius in points and Twist angles negated back, as apps of those versions read them.
 pub const PLACED_SINCE: u32 = 4;
 
-/// The most pixels on the longer side of the preview VectorCraft embeds ([`SaveOptions::preview`]):
+/// The most pixels on the longer side of the preview aboeldahab Art embeds ([`SaveOptions::preview`]):
 /// the largest thumbnail size of the freedesktop.org thumbnail specification (xx-large). Files saved
 /// before kept at most [`PREVIEW_MAX`] pixels, and readers take a preview of any size.
 pub const PREVIEW_SIDE: u32 = 1024;
 
 /// Most bytes the JSON of a compressed file may unpack to (a guard against decompression bombs,
 /// as are [`MAX_BLOB`] and [`MAX_BLOBS`]). A compressed save refuses a document past any of them,
-/// so every file VectorCraft writes reads back. On wasm32 the cap is a quarter of the native
+/// so every file aboeldahab Art writes reads back. On wasm32 the cap is a quarter of the native
 /// one: the JSON is deserialized into a document several times its size, and the 4 GiB address
 /// space also holds the file, the JSON, the document and the app (#3587).
 pub const MAX_JSON: u64 = if cfg!(target_arch = "wasm32") { 256 << 20 } else { 1 << 30 };
@@ -111,7 +111,7 @@ pub const MAX_BLOB: u64 = craft_vectorcraft_format::MAX_ENTRY;
 /// build, whose 4 GiB address space also holds the JSON, the document and the app, so 4 GiB of
 /// entries failed to allocate rather than being refused.
 pub const MAX_BLOBS: u64 = if cfg!(target_arch = "wasm32") { 1 << 30 } else { 4 << 30 };
-/// Most bytes a compressed file whose JSON isn't followed by the marker where VectorCraft puts it
+/// Most bytes a compressed file whose JSON isn't followed by the marker where aboeldahab Art puts it
 /// (hand-made or damaged files) may unpack to: it is unpacked whole.
 const MAX_UNPACKED: u64 = 512 << 20;
 
@@ -154,19 +154,19 @@ pub fn is_native_name(name: &str) -> bool {
 
 #[derive(Debug, thiserror::Error)]
 pub enum FormatError {
-    #[error("not a VectorCraft file: {0}")]
+    #[error("not an aboeldahab Art file: {0}")]
     NotVectorcraft(String),
-    #[error("file version {0} is newer than this VectorCraft supports ({VERSION})")]
+    #[error("file version {0} is newer than this aboeldahab Art supports ({VERSION})")]
     TooNew(u32),
     #[error("invalid image data for `{0}`")]
     BadImage(String),
-    #[error("can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}")]
+    #[error("can't save version {0}: aboeldahab Art writes versions {MIN_VERSION} to {VERSION}")]
     BadVersion(u32),
     #[error("version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files")]
     CompressedTooOld(u32),
     #[error("an infinite canvas can't be saved as version {0}: only version {INFINITE_CANVAS_SINCE} and later open it")]
     InfiniteCanvasTooOld(u32),
-    #[error("the compressed file unpacks to more than VectorCraft reads ({} MB of document, {} MB per image)", MAX_JSON >> 20, MAX_BLOB >> 20)]
+    #[error("the compressed file unpacks to more than aboeldahab Art reads ({} MB of document, {} MB per image)", MAX_JSON >> 20, MAX_BLOB >> 20)]
     TooBig,
     #[error("the document is too large to save compressed ({0}): save it with Use Compression off")]
     TooBigToCompress(String),
@@ -364,7 +364,7 @@ fn body(doc: &Document, o: &SaveOptions) -> Result<Body, FormatError> {
         d.store_legacy_color_profiles();
     }
     // Every app that doesn't read version 5 moves an anchor half its Pucker & Bloat amount. (So do
-    // VectorCraft 0.25.3 to 0.27.0, which read version 5 with the amounts as they are.) Before the
+    // aboeldahab Art 0.25.3 to 0.27.0, which read version 5 with the amounts as they are.) Before the
     // conversions below, which mark the document a still earlier version.
     let mut limited = Limited::default();
     if version < LIVE_STAR_SINCE {
@@ -539,7 +539,7 @@ pub fn save_to_capped(doc: &Document, o: &SaveOptions, max: u64, w: impl Write) 
     let profiles: BTreeMap<&str, Image> = o.profiles.iter().map(|(name, icc)| (name.as_str(), out_blobs.image(ICC_MIME, icc, false))).collect();
     let pdf = o.pdf.as_deref().map(|p| out_blobs.image("application/pdf", p, false));
     let mut out = if o.compress { Out::Gz(Box::new(Gz::new(w).map_err(encode_err)?)) } else { Out::Plain(w) };
-    let generator = format!("VectorCraft {}", env!("CARGO_PKG_VERSION"));
+    let generator = format!("aboeldahab Art {}", env!("CARGO_PKG_VERSION"));
     let preview = o.preview.as_deref().map(|png| Image::inline("image/png", png));
     let header = FileHeader {
         version: o.version,
@@ -752,7 +752,7 @@ fn load_unpacked(file: unpack::Unpacked<'_>, max_nodes: usize, max_values: usize
     };
     check_version(f.version)?;
     let info = FileInfo { version: f.version, legacy: f.format == LEGACY_EXTENSION, pdf_compatible, has_preview: envelope_has_preview(file.json()) };
-    // A version 1 document saved before VectorCraft 0.21.0, or for an app before it (an older file
+    // A version 1 document saved before aboeldahab Art 0.21.0, or for an app before it (an older file
     // version): its Twist angles turned the other way. The app that wrote it is read from the JSON
     // before the data after it is taken; the walk's depth is bounded by the JSON reader's nesting
     // limit.
@@ -1891,7 +1891,7 @@ mod tests {
         }
     }
 
-    /// A file is native when its top-level `format` member names VectorCraft, read as JSON reads
+    /// A file is native when its top-level `format` member names aboeldahab Art, read as JSON reads
     /// it; the word elsewhere in the head does not count.
     #[test]
     fn sniff_reads_the_format_member() {
@@ -1902,7 +1902,7 @@ mod tests {
         assert!(!sniff(br#"{"names":["vectorcraft"],"format":"svg"}"#));
     }
 
-    /// Every layout VectorCraft has written puts `format` first: the version 1 and 2 files from
+    /// Every layout aboeldahab Art has written puts `format` first: the version 1 and 2 files from
     /// before the rename (a struct of `format`, `version`, `generator`, `document` and `images`,
     /// compact or pretty), and each version `save_with` writes, compact, pretty and compressed.
     #[test]
@@ -1934,7 +1934,7 @@ mod tests {
         assert!(matches!(e, FormatError::NotVectorcraft(_)), "{e}");
         assert!(e.to_string().contains(&craft_vectorcraft_format::Error::TooBig.to_string()), "{e}");
         let e = FormatError::from(craft_vectorcraft_format::Error::Format("x".into()));
-        assert_eq!(e.to_string(), "not a VectorCraft file: format is `x`");
+        assert_eq!(e.to_string(), "not an aboeldahab Art file: format is `x`");
         assert!(matches!(FormatError::from(craft_vectorcraft_format::Error::TooNew(9)), FormatError::TooNew(9)));
     }
 
@@ -1991,7 +1991,7 @@ mod tests {
                     let mut file = craft_vectorcraft_format::File::new(Written(&b));
                     file.format = if version < 3 { LEGACY_EXTENSION } else { EXTENSION }.into();
                     file.version = version;
-                    file.generator = Some(format!("VectorCraft {}", env!("CARGO_PKG_VERSION")));
+                    file.generator = Some(format!("aboeldahab Art {}", env!("CARGO_PKG_VERSION")));
                     file.preview = o.preview.as_deref().map(|p| Image::inline("image/png", p));
                     // The images come first in the data after the JSON, then the profiles and the PDF.
                     let mut tail = file.tail();
@@ -2021,7 +2021,7 @@ mod tests {
         assert_eq!(checked, 4 * (VERSION - MIN_VERSION + 1) + 2 * (VERSION - COMPRESSED_SINCE + 1));
     }
 
-    /// Files are read through the crate's `Contents` with the messages VectorCraft gave before,
+    /// Files are read through the crate's `Contents` with the messages aboeldahab Art gave before,
     /// and a top-level array holds the format, version, document, images and profiles in that
     /// order.
     #[test]
@@ -2029,22 +2029,22 @@ mod tests {
         let message = |json: &str| load(json.as_bytes()).err().map(|e| e.to_string());
         assert_eq!(
             message(r#""x""#).as_deref(),
-            Some(r#"not a VectorCraft file: invalid type: string "x", expected struct File at line 1 column 3"#)
+            Some(r#"not an aboeldahab Art file: invalid type: string "x", expected struct File at line 1 column 3"#)
         );
         assert!(
-            message(r#"{"format":"vectorcraft","version":4}"#).is_some_and(|m| m.starts_with("not a VectorCraft file: missing field `document`"))
+            message(r#"{"format":"vectorcraft","version":4}"#).is_some_and(|m| m.starts_with("not an aboeldahab Art file: missing field `document`"))
         );
         let v: serde_json::Value = serde_json::from_slice(&save(&Document::new(10.0, 10.0), false)).unwrap();
         let doc = v["document"].to_string();
         let file = |format: &str, version: u32| format!(r#"{{"format":"{format}","version":{version},"document":{doc}}}"#);
-        assert_eq!(message(&file("svg", 4)).as_deref(), Some("not a VectorCraft file: format is `svg`"));
+        assert_eq!(message(&file("svg", 4)).as_deref(), Some("not an aboeldahab Art file: format is `svg`"));
         assert_eq!(
             message(&file("vectorcraft", 9)).as_deref(),
-            Some(format!("file version 9 is newer than this VectorCraft supports ({VERSION})").as_str())
+            Some(format!("file version 9 is newer than this aboeldahab Art supports ({VERSION})").as_str())
         );
         // A document that does not read is reported first, as before.
         assert!(
-            message(r#"{"format":"vectorcraft","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a VectorCraft file: invalid type"))
+            message(r#"{"format":"vectorcraft","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not an aboeldahab Art file: invalid type"))
         );
         for json in [format!(r#"["vectorcraft",3,{doc},{{}},{{}}]"#), format!(r#"["vectorcraft",3,{doc}]"#)] {
             assert_eq!(load(json.as_bytes()).map(|d| d.artboards.len()).ok(), Some(1), "{json}");
@@ -2378,7 +2378,7 @@ mod tests {
         assert!(why.contains("more than 100 values before its type"), "{why}");
     }
 
-    /// A version 1 document written before VectorCraft 0.21.0 (or by an app the file does not
+    /// A version 1 document written before aboeldahab Art 0.21.0 (or by an app the file does not
     /// name) has its Twist angles negated when it opens; one written by 0.21.0 or later, and a
     /// later document, keep them. Each opens as the current version. A save for an older file
     /// version negates them back.
@@ -2412,22 +2412,22 @@ mod tests {
             let d = load(&serde_json::to_vec(&v).unwrap()).unwrap();
             (d.version, angle(&d))
         };
-        for g in [Some("VectorCraft 0.20.0"), Some("VectorCraft 0.9.12"), Some("DrawCraft 0.1.0"), Some("VectorCraft"), None] {
+        for g in [Some("aboeldahab Art 0.20.0"), Some("aboeldahab Art 0.9.12"), Some("DrawCraft 0.1.0"), Some("aboeldahab Art"), None] {
             assert_eq!(opened(g), (now, Some(-30.0)), "{g:?}");
         }
-        for g in ["VectorCraft 0.21.0", "VectorCraft 0.21.3", "VectorCraft 1.0.0"] {
+        for g in ["aboeldahab Art 0.21.0", "aboeldahab Art 0.21.3", "aboeldahab Art 1.0.0"] {
             assert_eq!(opened(Some(g)), (now, Some(30.0)), "{g}");
         }
         // A file may repeat `generator`: the first one names the app.
         let mut v: serde_json::Value = serde_json::from_slice(&current).unwrap();
         v["document"]["version"] = 1.into();
-        v["generator"] = "VectorCraft 0.21.0".into();
+        v["generator"] = "aboeldahab Art 0.21.0".into();
         let text = serde_json::to_string(&v).unwrap();
-        let first = r#""generator":"VectorCraft 0.21.0""#;
+        let first = r#""generator":"aboeldahab Art 0.21.0""#;
         let twice = text.replacen(first, &format!(r#"{first},"generator":"DrawCraft 0.1.0""#), 1);
         assert_ne!(twice, text);
         assert_eq!(angle(&load(twice.as_bytes()).unwrap()), Some(30.0));
-        v["generator"] = "VectorCraft 0.20.0".into();
+        v["generator"] = "aboeldahab Art 0.20.0".into();
         let old = load(&serde_json::to_vec(&v).unwrap()).unwrap();
         let again = load(&save(&old, false)).unwrap();
         assert_eq!((again.version, angle(&again)), (now, Some(-30.0)), "saved again, it is the current version");
@@ -2449,7 +2449,7 @@ mod tests {
         }
         // A version 4 file from 0.21.0 or later turned its version 1 document's angles already.
         let mut v4: serde_json::Value = serde_json::from_slice(&current).unwrap();
-        (v4["version"], v4["document"]["version"], v4["generator"]) = (4.into(), 1.into(), "VectorCraft 0.25.2".into());
+        (v4["version"], v4["document"]["version"], v4["generator"]) = (4.into(), 1.into(), "aboeldahab Art 0.25.2".into());
         assert_eq!(angle(&load(&serde_json::to_vec(&v4).unwrap()).unwrap()), Some(30.0));
     }
 
@@ -2462,7 +2462,7 @@ mod tests {
         assert!(matches!(load(&serde_json::to_vec(&v).unwrap()), Err(FormatError::TooNew(99))));
     }
 
-    /// A standard canvas is saved as version 5, which VectorCraft 0.25 and 0.26 read, and a
+    /// A standard canvas is saved as version 5, which aboeldahab Art 0.25 and 0.26 read, and a
     /// version 6 file reads, in each form a reader takes, with every version newer than 6 refused.
     #[test]
     fn standard_files_are_version_5_and_version_6_files_read() {

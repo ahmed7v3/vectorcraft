@@ -100,7 +100,7 @@ pub(crate) fn import_pict(source: Source<'_>) -> Result<crate::Picture, ReadErro
     let mut p = picture::convert(pic.picture, pic.blends);
     if near > 0 {
         p.warnings.push(format!(
-            "{near} drawing{} in a transfer mode that VectorCraft can only approximate may look different",
+            "{near} drawing{} in a transfer mode that aboeldahab Art can only approximate may look different",
             if near == 1 { "" } else { "s" }
         ));
     }

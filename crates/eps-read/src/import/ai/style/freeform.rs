@@ -1,7 +1,7 @@
 //! A fill with a freeform gradient
 //! (<https://helpx.adobe.com/illustrator/desktop/paint-and-fill/create-and-edit-gradients/gradients-overview.html>):
 //! the `SmoothShadingStyle` entry of a `(Smooth Shading Style Filter)`. The form isn't publicly
-//! documented; these are VectorCraft's own reader rules, learned from saved files:
+//! documented; these are aboeldahab Art's own reader rules, learned from saved files:
 //!
 //! ```text
 //! /SmoothShadingStyle : (name) points /ColorPoints ,
@@ -29,7 +29,7 @@
 //! object was (its `BBAccumRotation`), and a spread is read as a part of half that box's longer side.
 //! A curve through one point is that point.
 //!
-//! VectorCraft draws its own smooth curve through a line's points, so the handles (`in`, `out`) and
+//! aboeldahab Art draws its own smooth curve through a line's points, so the handles (`in`, `out`) and
 //! the corner flag aren't kept.
 
 use craft_geom::PathData;
@@ -41,11 +41,11 @@ use super::super::lex::{Lexer, Tok};
 use super::super::obj::{self, Names, V};
 use super::super::paint;
 
-/// Most color points read in one gradient, those on its lines included: VectorCraft's own limit. A
+/// Most color points read in one gradient, those on its lines included: aboeldahab Art's own limit. A
 /// gradient with more keeps the drawn look.
 pub(super) const MAX_POINTS: usize = 256;
 
-/// How many times the box's side a point may lie from its top left: VectorCraft's own limit. A
+/// How many times the box's side a point may lie from its top left: aboeldahab Art's own limit. A
 /// gradient with a point farther away keeps the drawn look.
 const MAX_REACH: f64 = 1000.0;
 
@@ -193,7 +193,7 @@ impl Entry {
                     self.gradient.mode = FreeformMode::Lines;
                 }
             }
-            // Another method mixes the colors in a way VectorCraft's freeform gradients don't.
+            // Another method mixes the colors in a way aboeldahab Art's freeform gradients don't.
             b"InterpolationType" if self.curves == Some(0) && self.curve.is_none() && nums == [0.0] => {}
             _ => return None,
         }

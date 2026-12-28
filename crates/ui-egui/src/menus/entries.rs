@@ -90,7 +90,7 @@ impl InsertableItem {
 
 /// The menus whose items are not added to actions: the application menu, File (documents and
 /// files) and Help.
-const NOT_INSERTED_MENUS: [&str; 3] = ["VectorCraft", "File", "Help"];
+const NOT_INSERTED_MENUS: [&str; 3] = ["aboeldahab Art", "File", "Help"];
 
 /// Commands whose menu items do more than run the command, which action playback does not do:
 /// Object › Image Trace › Make and Make and Expand trace off the UI thread with progress and Cancel

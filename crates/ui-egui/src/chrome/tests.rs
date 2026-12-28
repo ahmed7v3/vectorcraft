@@ -117,10 +117,10 @@ fn home_keeps_discord_and_leaves_secondary_community_links_to_help_and_about() {
     let mut window = Shown::new(app, egui::vec2(1000.0, 2400.0), crate::canvas::show);
     window.fixture.os(craft::window::policy::Os::Windows);
     window.settle();
-    for name in ["Welcome to VectorCraft", "New file", "Open", "Recent sample.vectorcraft", "Quick skill guide", "Join our Discord"] {
+    for name in ["Welcome to aboeldahab Art", "New file", "Open", "Recent sample.vectorcraft", "Quick skill guide", "Join our Discord"] {
         assert!(window.shows(name), "Home keeps {name:?}");
     }
-    for name in ["ArtCraft website", "VectorCraft on getartcraft.com", "Source code on GitHub"] {
+    for name in ["ArtCraft website", "aboeldahab Art on getartcraft.com", "Source code on GitHub"] {
         assert!(!window.shows(name), "Home no longer lists {name:?}");
     }
 
@@ -134,13 +134,13 @@ fn home_keeps_discord_and_leaves_secondary_community_links_to_help_and_about() {
         .room(egui::vec2(1600.0, 1000.0))
         .settle();
     assert!(crate::menus::home_showing(&window.app()));
-    let links = ["Join Our Discord", "ArtCraft Website", "VectorCraft on getartcraft.com", "VectorCraft on GitHub"];
+    let links = ["Join Our Discord", "ArtCraft Website", "aboeldahab Art on getartcraft.com", "aboeldahab Art on GitHub"];
     let help = window.app_bar_control("Help").expect("Help is visible in the wide Home bar");
     window.click_on(&help).settle();
     for name in links {
         assert!(window.find(name).is_some(), "wide Help exposes {name:?}");
     }
-    assert!(window.menu_item("About VectorCraft").is_some());
+    assert!(window.menu_item("About aboeldahab Art").is_some());
     window.key(egui::Key::Escape).settle();
 
     // Keep the supported 800-point desktop window, and vary UI Scaling as the host does.
@@ -165,12 +165,12 @@ fn home_keeps_discord_and_leaves_secondary_community_links_to_help_and_about() {
     for name in links {
         assert!(window.find(name).is_some(), "overflow Help exposes {name:?}");
     }
-    let about = window.menu_item("About VectorCraft").expect("overflow Help lists About VectorCraft");
+    let about = window.menu_item("About aboeldahab Art").expect("overflow Help lists About aboeldahab Art");
     window.click_on(&about);
     window.app().session.prefs.ui_scaling = 1.0;
     window.fixture.ctx().set_zoom_factor(1.0);
     window.room(egui::vec2(1600.0, 1000.0)).settle();
-    for name in ["ArtCraft website", "VectorCraft on getartcraft.com", "Source code on GitHub"] {
+    for name in ["ArtCraft website", "aboeldahab Art on getartcraft.com", "Source code on GitHub"] {
         assert!(window.find(name).is_some(), "About exposes {name:?}");
     }
 
@@ -895,10 +895,10 @@ fn the_selection_hint_names_the_spacing_handle_while_a_repeater_shows_it() {
 fn a_nightly_window_title_carries_the_nightly_name() {
     let mut app = crate::VectorcraftApp::new(Session::new(), Default::default());
     let nightly = crate::os_window::name_for(crate::os_window::LaunchIdentity::NightlyV1);
-    assert_eq!(super::window_title_named(&app, nightly), "VectorCraft Nightly");
+    assert_eq!(super::window_title_named(&app, nightly), "aboeldahab Art Nightly");
     app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
     let titled = super::window_title_named(&app, nightly);
-    assert!(titled.contains("foo.svg") && titled.ends_with("\u{2014} VectorCraft Nightly"), "{titled}");
+    assert!(titled.contains("foo.svg") && titled.ends_with("\u{2014} aboeldahab Art Nightly"), "{titled}");
 }
 
 /// The app bar's Home turns off with a second click, which returns to the active document. With no document open the

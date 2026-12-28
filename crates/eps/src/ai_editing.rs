@@ -150,7 +150,7 @@
 //!   of the document defined in the setup after the patterns, in a non-printing block
 //!   (`%AI14_BeginSymbol`, `(name)`, `0 A`, `0 Xw`, `0 Ae`, the art in the symbol's space with y
 //!   down, the registration point as `AI13PatternRegistrationType` 1 to 9 from the top left, row by
-//!   row (VectorCraft's numbering, in the order the scripting reference lists the points), in the
+//!   row (aboeldahab Art's numbering, in the order the scripting reference lists the points), in the
 //!   art's dictionary with the export type when it is Graphic (`AI13PatternExportType`, 1) and the
 //!   9-slice guides (`AI13PatternEnableGuides` and their places in
 //!   `AI13Pattern9SliceScalingGridKey`, in points on the art at its natural size),
@@ -427,7 +427,7 @@ const ART_SIZE: u32 = 14400;
 const ART_FLAGS: &str = "0 0 0 1 0 0 1 0 0";
 /// `%AI5_TargetResolution` (§2.1.1).
 const TARGET_RESOLUTION: u32 = 800;
-/// The gridlines' gray: VectorCraft's default grid color (200 of 255).
+/// The gridlines' gray: aboeldahab Art's default grid color (200 of 255).
 const GRID_GRAY: f64 = 200.0 / 255.0;
 
 /// The first line of a PostScript file (the DSC version comment).
@@ -1957,7 +1957,7 @@ fn header(doc: &Document, o: &AiEditingOptions, w: &Writer, art: Rect, first: Re
         let views: String = doc.layers.iter().map(|l| if l.visible { '7' } else { '6' }).collect();
         let _ = writeln!(s, "{VIEWS}{views}");
     }
-    // Gridlines and subdivisions (§2.1.1, Table 6): in back, lines, in VectorCraft's grid gray.
+    // Gridlines and subdivisions (§2.1.1, Table 6): in back, lines, in aboeldahab Art's grid gray.
     let (space, subdiv) = (ps::num(doc.grid.spacing), doc.grid.subdivisions);
     let gray = ps::num(GRID_GRAY);
     let _ = writeln!(s, "%AI7_GridSettings: {space} {subdiv} {space} {subdiv} 1 0 {gray} {gray} {gray} {gray} {gray} {gray}");

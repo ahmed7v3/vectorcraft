@@ -205,7 +205,7 @@ impl RepeaterGrid {
     /// The default grid for source shapes measuring `source`: one cell the size of the source,
     /// with gaps a quarter of the cell. A source whose larger side is under 1 pt is scaled up,
     /// keeping its proportions, until that side is 1 pt. After that scaling, a side shorter than
-    /// 0.01 pt is raised to 0.01 pt, and a side with no length gets 1 pt. These are VectorCraft's
+    /// 0.01 pt is raised to 0.01 pt, and a side with no length gets 1 pt. These are aboeldahab Art's
     /// own defaults.
     pub fn for_source(source: Rect) -> Self {
         let largest = source.width().max(source.height());

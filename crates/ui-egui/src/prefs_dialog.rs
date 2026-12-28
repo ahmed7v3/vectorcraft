@@ -164,7 +164,7 @@ pub(crate) fn settings_host(app: &VectorcraftApp) -> SettingsHost {
     }
 }
 
-/// Whether User Interface shows VectorCraft Title Bar on Every Desktop (`appTitleBar`): Linux and the
+/// Whether User Interface shows aboeldahab Art Title Bar on Every Desktop (`appTitleBar`): Linux and the
 /// BSDs, where the desktop may draw the window's frame. macOS and Windows never read it.
 const APP_TITLE_BAR_SHOWN: bool = cfg!(not(any(target_arch = "wasm32", target_os = "macos", target_os = "windows")));
 
@@ -804,7 +804,7 @@ pub(crate) fn options_method(app: &mut VectorcraftApp, ctx: &egui::Context, meth
 /// dialog (the web downloads it). Changes in the window not yet applied with OK are not in it.
 fn export_preferences(app: &mut VectorcraftApp) {
     // PLAN: assumed fl.A21 `save_command_output_named(app, id, name, params, then)` returning `Result<Value, String>`.
-    let name = crate::io::dated_settings_filename("VectorCraft Preferences", "json");
+    let name = crate::io::dated_settings_filename("aboeldahab Art Preferences", "json");
     let r = crate::io::save_command_output_named(app, "prefs.export", &name, json!({}), |_, _| Ok(Value::Null));
     if let Err(e) = r
         && e != "cancelled"

@@ -4,7 +4,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/InsertionPoint/> and
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/TextRanges/> describe them.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - `lines` are the whole lines the range touches, as the text is laid out now. Text that does not
 //!   fit its frame is in no line. A line keeps the spaces at its end and leaves out the paragraph
 //!   break or forced line break that ends it. The parts of a line on two sides of an object the

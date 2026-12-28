@@ -269,7 +269,7 @@ fn decode_raster(bytes: &[u8], shared: Option<&std::sync::Arc<Vec<u8>>>, most: u
     if let Some(kind) = in_order::Kind::of(bytes) {
         return in_order::read(kind, Source::Borrowed(bytes), most);
     }
-    let kind = craft_image_codecs::detect(bytes).ok_or_else(|| err("not an image VectorCraft reads (see document.formats)"))?;
+    let kind = craft_image_codecs::detect(bytes).ok_or_else(|| err("not an image aboeldahab Art reads (see document.formats)"))?;
     if !reads_kind(kind) {
         return Err(err(format!("{kind:?} images can't be opened (see document.formats)")));
     }
@@ -517,7 +517,7 @@ pub(crate) fn png_clip(png: &[u8]) -> Option<craft_geom::PathData> {
 
 /// The keyword of the PNG text chunk in which a linked DCS image's preview keeps the clipping path
 /// of its file ([`preview_with_clip`]), drawn under the nonzero rule. Place and Open do not read it.
-const DCS_CLIP_KEYWORD: &str = "VectorCraft DCS clip";
+const DCS_CLIP_KEYWORD: &str = "aboeldahab Art DCS clip";
 
 /// The clipping path a linked DCS image's preview keeps ([`preview_with_clip`]), in the file's
 /// pixel space, while `blob` is that preview; `None` for other images, and past the limits
@@ -544,9 +544,9 @@ fn png_text<'a>(png: &'a [u8], keyword: &str) -> Option<&'a [u8]> {
 
 /// The sidecar timestamps recorded in a DCS preview, in TIFF plate-file order. They allow a later
 /// copy to be checked against the original image key even when the filesystem timestamps differ.
-const DCS_STAMPS_KEYWORD: &str = "VectorCraft DCS plate timestamps";
+const DCS_STAMPS_KEYWORD: &str = "aboeldahab Art DCS plate timestamps";
 
-const DCS_KEY_KEYWORD: &str = "VectorCraft DCS image key";
+const DCS_KEY_KEYWORD: &str = "aboeldahab Art DCS image key";
 
 /// Distinguish a legacy preview from one with unreadable plate identity metadata.
 pub fn has_dcs_identity(png: &[u8]) -> bool {

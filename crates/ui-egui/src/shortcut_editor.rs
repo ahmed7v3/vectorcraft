@@ -34,7 +34,7 @@ use crate::{VectorcraftApp, menus};
 
 mod params_doc;
 
-pub const PRESETS: &[&str] = &["VectorCraft Defaults", "Classic Defaults"];
+pub const PRESETS: &[&str] = &["aboeldahab Art Defaults", "Classic Defaults"];
 pub const CUSTOM: &str = "Custom";
 /// Set names earlier versions saved: (old name, current name).
 pub const LEGACY_PRESETS: &[(&str, &str)] = &[("Illustrator Defaults", "Classic Defaults")]; // brand-ok: legacy preference value
@@ -1361,7 +1361,7 @@ pub(crate) fn own_plugin_text_of(key: &str) -> Option<(String, String)> {
 /// Reads a set in the `vectorcraft-shortcuts` form earlier versions wrote: its name (an earlier
 /// name maps to today's; none is [`CUSTOM`]) and its overrides, with its hold shortcuts.
 pub fn import_json(v: &Value) -> Result<(String, Overrides), String> {
-    let o = v.get("overrides").and_then(Value::as_object).ok_or("not a VectorCraft shortcut set (missing `overrides`)")?;
+    let o = v.get("overrides").and_then(Value::as_object).ok_or("not an aboeldahab Art shortcut set (missing `overrides`)")?;
     for (k, v) in o {
         let s = v.as_str().ok_or_else(|| format!("shortcut for `{k}` must be a string"))?;
         if !s.is_empty() && stored::parse_vc(s).is_none() {
@@ -1426,7 +1426,7 @@ impl TextFormat {
     }
 
     fn file_name(self) -> String {
-        format!("VectorCraft Shortcuts.{}", self.extension())
+        format!("aboeldahab Art Shortcuts.{}", self.extension())
     }
 
     /// `path` with `format`'s extension: kept when it has it in any letter case, the extension of
@@ -1628,7 +1628,7 @@ fn options() -> Options {
         o.own_areas = true;
         o.areas = vec![
             Area::new("tools", "Tools", is_app_tool),
-            // VectorCraft has no painting-tool opacity commands. Leave their saved bindings in the set.
+            // aboeldahab Art has no painting-tool opacity commands. Leave their saved bindings in the set.
             Area::new("menu", MENU_COMMANDS, |def| {
                 !is_tool(def) && !def.command.id.starts_with("toolOpacity.opacity_") && !is_preference_row(def) && !is_held_row(def)
             }),
@@ -1641,7 +1641,7 @@ fn options() -> Options {
         o.summary = false;
         o.builtin_set_labels = PRESETS.iter().map(|name| ((*name).to_owned(), crate::i18n::t(name).to_owned())).collect();
         o.accept = Some(Box::new(accept));
-        o.import_formats = vec![Format::new("kys", "Shortcut set", &["kys"]), Format::new("json", "VectorCraft shortcut set", &["json"])];
+        o.import_formats = vec![Format::new("kys", "Shortcut set", &["kys"]), Format::new("json", "aboeldahab Art shortcut set", &["json"])];
         o.export_formats = TextFormat::ALL.map(TextFormat::format).to_vec();
     })
 }
@@ -1983,7 +1983,7 @@ fn is_click_text(text: &str) -> bool {
     Binding::parse(text).is_ok_and(|b| b.trigger.is_click())
 }
 
-/// Removes the mouse-button bindings from a set's entries, which no VectorCraft shortcut runs
+/// Removes the mouse-button bindings from a set's entries, which no aboeldahab Art shortcut runs
 /// from. An entry left with no binding gets its defaults on platform `p` back, without the ones
 /// the set gives to another command ([`restore_defaults`]). Returns whether anything was removed.
 pub(crate) fn drop_clicks(overrides: &mut Overrides, p: craft::keymap::Platform) -> bool {
@@ -2164,12 +2164,12 @@ pub(crate) fn clean_saved_sets(sets: &mut Profiles) {
     let _ = sets.select(&active, &BUILTINS);
 }
 
-/// A chord in VectorCraft's spelling.
+/// A chord in aboeldahab Art's spelling.
 pub(crate) fn parse_chord(text: &str) -> Result<craft::keymap::Chord, String> {
     stored::parse_vc(text).ok_or_else(|| format!("can't parse shortcut `{text}`"))
 }
 
-/// A shortcut in VectorCraft's spelling: a chord `X`, a double press `X X` or a hold `Hold X` (kb.C13b).
+/// A shortcut in aboeldahab Art's spelling: a chord `X`, a double press `X X` or a hold `Hold X` (kb.C13b).
 fn parse_trigger(text: &str) -> Result<Trigger, String> {
     let text = text.trim();
     if let Some(chord) = text.strip_prefix("Hold ") {
@@ -2389,7 +2389,7 @@ fn export(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let sets = &app.ui.shortcut_sets;
     let json = sets.export(sets.active_name(&BUILTINS), &BUILTINS).map_err(|e| e.to_string())?;
     let filters = file_asks::filters(&[("Shortcut sets", &["json"])]);
-    let filename = crate::io::dated_settings_filename("VectorCraft Shortcuts", "json");
+    let filename = crate::io::dated_settings_filename("aboeldahab Art Shortcuts", "json");
     crate::io::save::write_named_as(app, path, &filename, filters, json.into_bytes(), |_, path| Ok(json!({ "path": path })))
 }
 
@@ -2584,7 +2584,7 @@ mod tests {
         Keymap::new(crate::keymap::catalog_defs(p, &snapshot()), Scopes::new(), p).with_overrides(overrides)
     }
 
-    /// Overrides of entry keys, in VectorCraft's spelling.
+    /// Overrides of entry keys, in aboeldahab Art's spelling.
     fn overrides(entries: Value) -> Overrides {
         stored::from_value(entries)
     }
@@ -4227,10 +4227,10 @@ mod tests {
         let built_in = text(PRESETS[0]);
         let custom = text("Studio Set");
         crate::i18n::set_current(previous);
-        assert_eq!(labels.get(PRESETS[0]).map(String::as_str), Some("VectorCraft の初期設定"));
+        assert_eq!(labels.get(PRESETS[0]).map(String::as_str), Some("aboeldahab Art の初期設定"));
         assert_eq!(labels.get(PRESETS[1]).map(String::as_str), Some("クラシックの初期設定"));
         assert_eq!(labels.len(), PRESETS.len(), "only built-in names are translated");
-        assert!(built_in.lines().next().is_some_and(|title| title.contains("VectorCraft の初期設定")));
+        assert!(built_in.lines().next().is_some_and(|title| title.contains("aboeldahab Art の初期設定")));
         assert!(custom.lines().next().is_some_and(|title| title.contains("Studio Set")));
     }
 }

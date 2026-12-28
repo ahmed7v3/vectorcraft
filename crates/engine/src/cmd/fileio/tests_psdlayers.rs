@@ -1,6 +1,6 @@
 //! Opening PSD and PSB files with their layers as layers (`document.open`'s `layers` and
 //! `hiddenLayers`): names, visibility, opacity, blend modes, groups, layer masks, clipped layers
-//! and blend modes VectorCraft lacks merged, 16-bit and PSB files, VectorCraft's own PSD export
+//! and blend modes aboeldahab Art lacks merged, 16-bit and PSB files, aboeldahab Art's own PSD export
 //! read back, and damaged files read without a panic. Placing them with their layers as objects
 //! (`file.place`'s `layers` and `hiddenLayers`), and `document.psdInfo`.
 
@@ -340,7 +340,7 @@ fn clipped_layers_merge_into_the_layer_below() {
     }
 }
 
-/// A masked base merged with its clipped layers, then with a layer in a mode VectorCraft lacks,
+/// A masked base merged with its clipped layers, then with a layer in a mode aboeldahab Art lacks,
 /// still hides what its mask hides.
 #[test]
 fn a_merged_base_keeps_its_mask_in_a_later_merge() {
@@ -804,11 +804,11 @@ fn an_adjustment_layer_takes_its_opacity_mask_and_blend_mode() {
     let multiply = L { blend: b"mul ", ..adjustment("Invert", b"nvrt", &[]) };
     let (s, _) = open(&file(1, 1, &[layer("Under", [0, 0, 1, 1], [200, 100, 50, 255]), multiply], 8, false, false), json!({}));
     assert_eq!(row_of(&s, &s.doc().unwrap().doc.layers[0]), [[43, 61, 40, 255]]);
-    // In a mode VectorCraft lacks, the warnings name the mode, as for other layers merged for it.
+    // In a mode aboeldahab Art lacks, the warnings name the mode, as for other layers merged for it.
     let dodge = L { blend: b"lddg", ..adjustment("Invert", b"nvrt", &[]) };
     let (s, r) = open(&file(1, 1, &[layer("Under", [0, 0, 1, 1], [10, 20, 30, 255]), dodge], 8, false, false), json!({}));
     assert_eq!(row_of(&s, &s.doc().unwrap().doc.layers[0]), [[255, 255, 255, 255]], "{r}");
-    let merged = "layers in blend modes VectorCraft doesn't have (Linear Dodge) were merged with the layers below them";
+    let merged = "layers in blend modes aboeldahab Art doesn't have (Linear Dodge) were merged with the layers below them";
     assert_eq!(r["warnings"], json!([merged]));
 }
 
@@ -970,7 +970,7 @@ fn an_adjustment_layer_in_a_pass_through_group_changes_what_is_below_the_group()
     let d = &s.doc().unwrap().doc;
     assert_eq!(d.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Under", "Folder"], "{r}");
     assert_eq!(r["warnings"], json!(["2 adjustment layers were not applied"]));
-    // Merged in the group with a layer in a mode VectorCraft lacks, it has nothing to change.
+    // Merged in the group with a layer in a mode aboeldahab Art lacks, it has nothing to change.
     let inside = [
         layer("Under", [0, 0, 1, 1], [10, 20, 30, 255]),
         group_end(),
@@ -981,7 +981,7 @@ fn an_adjustment_layer_in_a_pass_through_group_changes_what_is_below_the_group()
     let (s, r) = open(&file(1, 1, &inside, 8, false, false), json!({}));
     let d = &s.doc().unwrap().doc;
     let names: Vec<&str> = d.layers.iter().map(|l| name(l)).collect();
-    let merged = "layers in blend modes VectorCraft doesn't have (Linear Dodge) were merged with the layers below them";
+    let merged = "layers in blend modes aboeldahab Art doesn't have (Linear Dodge) were merged with the layers below them";
     assert_eq!((names, &r["warnings"]), (vec!["Under", "Folder"], &json!(["1 adjustment layer was not applied", merged])), "{r}");
     assert_eq!(row_of(&s, &d.layers[0]), [[10, 20, 30, 255]]);
 }
@@ -1106,7 +1106,7 @@ fn an_adjustment_layer_over_clipped_layers_merges_with_them() {
     ];
     let (s, r) = open(&file(1, 1, &layers, 8, false, false), json!({}));
     let d = &s.doc().unwrap().doc;
-    let merged = "layers in blend modes VectorCraft doesn't have (Linear Dodge) were merged with the layers below them";
+    let merged = "layers in blend modes aboeldahab Art doesn't have (Linear Dodge) were merged with the layers below them";
     assert_eq!(r["warnings"], json!([merged]), "{r}");
     assert_eq!(row_of(&s, sublayer(&d.layers[0], "Dodge")), [[255, 255, 0, 255]], "{r}");
     // The same with a group at 0 fill as the base.
@@ -1419,7 +1419,7 @@ fn nested_masked_groups_decode_each_transparency_once() {
     assert_eq!(row_of(&s, &s.doc().unwrap().doc.layers[0]), [under, [155, 155, 155, 255], under], "{r}");
 }
 
-/// Each blend mode VectorCraft lacks merges with the layer below by its formula, from the public
+/// Each blend mode aboeldahab Art lacks merges with the layer below by its formula, from the public
 /// descriptions: <https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html>
 /// (Vivid Light, Pin Light, Hard Mix, Darker and Lighter Color) and
 /// <https://en.wikipedia.org/wiki/Blend_modes> (Linear Burn, Linear Dodge, Linear Light, Subtract,
@@ -2598,7 +2598,7 @@ fn sixteen_bit_cmyk_layers_keep_their_inks() {
     assert_eq!(craft_image_codecs::decode(&blob.bytes).unwrap().data(), expected);
 }
 
-/// VectorCraft's own PSD export opens with the layers it wrote: groups as layers of sublayers,
+/// aboeldahab Art's own PSD export opens with the layers it wrote: groups as layers of sublayers,
 /// hidden ones hidden, with their opacity and blend mode.
 #[test]
 fn psd_exports_open_with_their_layers() {
@@ -2757,7 +2757,7 @@ fn records_with_a_damaged_mask_or_name_open_as_the_merged_image() {
     }
 }
 
-/// A layer in a mode VectorCraft lacks above a pass-through group merges with the group's layers
+/// A layer in a mode aboeldahab Art lacks above a pass-through group merges with the group's layers
 /// blending onto what is below the group, as they do without the merge.
 #[test]
 fn merges_keep_pass_through_groups_blending_with_what_is_below() {

@@ -7,7 +7,7 @@
 //! - The namespaces read are those of [`NAMESPACES`] and [`SHAPES`]. A Choice that names no
 //!   namespace, a prefix that isn't declared, or more than [`MAX_REQUIRED`] prefixes, is never taken.
 //!
-//! The rest is VectorCraft's own, for the forms of what is inside a run:
+//! The rest is aboeldahab Art's own, for the forms of what is inside a run:
 //!
 //! - A form that holds only drawings or symbols none of which can be placed isn't taken, so that the
 //!   next one can be. When none is taken, what is left out is that of the first such form.

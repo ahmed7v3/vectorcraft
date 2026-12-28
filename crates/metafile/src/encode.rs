@@ -1,4 +1,4 @@
-//! Translate VectorCraft's drawing operations to the shared metafile writers (EMF, WMF) and to
+//! Translate aboeldahab Art's drawing operations to the shared metafile writers (EMF, WMF) and to
 //! the PICT writer.
 use craft_geom::{FillRule, Rect};
 use craft_metafile::{
@@ -36,7 +36,7 @@ pub(crate) fn write(ops: Vec<scene::Op>, region: Rect, kind: Kind, title: &str, 
         }
         Kind::Emf => {
             let ops: Vec<_> = ops.into_iter().filter_map(|op| convert(op, kind)).collect();
-            write::emf(&ops, region, "VectorCraft", title).ok_or_else(invalid)
+            write::emf(&ops, region, "aboeldahab Art", title).ok_or_else(invalid)
         }
         Kind::Wmf => {
             let ops: Vec<_> = ops.into_iter().filter_map(|op| convert(op, kind)).collect();
@@ -65,7 +65,7 @@ fn convert(op: scene::Op, kind: Kind) -> Option<Op> {
                 if kind == Kind::Emf && native.emf_pen_draws() {
                     Some(native)
                 } else {
-                    // Keep VectorCraft's own dash placement for strokes that cannot use an
+                    // Keep aboeldahab Art's own dash placement for strokes that cannot use an
                     // EMF native pen, including adjusted dashes around corners in WMF.
                     if let Some(dashed) = vectorcraft_effects::stroke::dash(&path, &dash) {
                         path = dashed.path;

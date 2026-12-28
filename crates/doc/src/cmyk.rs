@@ -260,17 +260,17 @@ fn jpeg_frames(parts: [&[u8]; 2], steps: &mut u64, fits: impl Fn(u16, u16) -> bo
     }
 }
 
-/// Most strips or tiles an image of a TIFF may have: VectorCraft's own limit, 1/1024 of
+/// Most strips or tiles an image of a TIFF may have: aboeldahab Art's own limit, 1/1024 of
 /// [`crate::MAX_RASTER_ALLOC`] (524,288 in the web app, 2,097,152 on the desktop). The decoder
 /// reads an offset and a byte count of 8 bytes each for every one into memory before anything else.
 pub const MAX_TIFF_CHUNKS: u64 = crate::MAX_RASTER_ALLOC / 1024;
 
 /// Most pixels the JPEG of a JPEG-compressed TIFF tile may declare when it declares more pixels
-/// than the whole image has: VectorCraft's own limit (2048 × 2048, 16 MB as CMYK).
+/// than the whole image has: aboeldahab Art's own limit (2048 × 2048, 16 MB as CMYK).
 pub const MAX_JPEG_TILE_PIXELS: u64 = 1 << 22;
 
 /// Most steps reading the JPEG headers of a TIFF's strips or tiles may take (a byte looked at, a
-/// segment passed over or a strip offset read): VectorCraft's own limit.
+/// segment passed over or a strip offset read): aboeldahab Art's own limit.
 const MAX_JPEG_HEADER_STEPS: u64 = 1 << 24;
 
 /// The width and height of the image TIFF or BigTIFF `bytes` are shown as when it is too large for
@@ -768,7 +768,7 @@ fn has_legacy_cmyk_samples(d: &mut ShownDecoder<'_>, extras: &[u16]) -> bool {
 }
 
 /// Most samples a pixel of a TIFF is read with, its color and extra samples included, as the
-/// file's SamplesPerPixel counts them: VectorCraft's own limit.
+/// file's SamplesPerPixel counts them: aboeldahab Art's own limit.
 const MAX_EXTRA_SAMPLES_PIXEL: usize = 64;
 
 /// The bytes a pixel of the 8-bit inks and the alpha that [`extra_samples_tiff_inks`] makes.
@@ -2131,7 +2131,7 @@ fn most_held<R: std::io::Read + std::io::Seek>(d: &mut tiff::decoder::Decoder<R>
 
 /// The first line of a TIFF's ImageDescription whose other lines hold the clipping path of the file
 /// it was made from, as JSON, and the keyword of the PNG text chunk that holds one.
-pub const CLIP_KEYWORD: &str = "VectorCraft clip";
+pub const CLIP_KEYWORD: &str = "aboeldahab Art clip";
 
 /// Store an unturned CMYK TIFF for Open or Place. Use [`turned_cmyk`] for rotated or flipped images.
 /// Keep the original bytes when each pixel's inks are stored together in the first image, the one
@@ -4880,7 +4880,7 @@ mod tests {
             img.write_data(&[0; 4]).unwrap();
             out.into_inner()
         };
-        let psd_marker = "VectorCraft PSD spot channels\n";
+        let psd_marker = "aboeldahab Art PSD spot channels\n";
         assert!(!oversized_shown_metadata(&file(psd_marker, over, false)));
         assert!(oversized_shown_metadata(&file("A normal TIFF\n", over, false)));
         assert!(oversized_shown_metadata(&file(psd_marker, crate::separated::MAX_DESCRIPTION, false)));

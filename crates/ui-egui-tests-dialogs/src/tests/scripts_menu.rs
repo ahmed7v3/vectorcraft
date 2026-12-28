@@ -200,7 +200,7 @@ fn the_read_after_a_script_that_left_the_folder_asks_for_a_frame() {
     // The reads' lanes wait until the test runs them, so the test knows when the read has ended.
     let jobs = Arc::new(ManualJobs::new());
     let held = crate::testing::ui_context();
-    Host::builder(AppInfo { id: "vectorcraft", name: "VectorCraft", version: "0" }).jobs(jobs.clone()).install(&held);
+    Host::builder(AppInfo { id: "vectorcraft", name: "aboeldahab Art", version: "0" }).jobs(jobs.clone()).install(&held);
     *app.ui_ctx_mut() = Some(held.clone());
     let gone = write(&dir, "gone.js", DRAW);
     scripts_menu::refresh(&app, &held);

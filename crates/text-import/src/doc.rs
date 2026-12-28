@@ -1,5 +1,5 @@
 //! Placing a Word 97-2003 document (`.doc`): its main text set as area type with the character and
-//! paragraph formatting VectorCraft has, read as \[MS-DOC\] describes the Word Binary File Format
+//! paragraph formatting aboeldahab Art has, read as \[MS-DOC\] describes the Word Binary File Format
 //! (<https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/262caa01-60a5-479e-b710-1e966936a524>)
 //! from the compound file \[MS-CFB\] describes
 //! (<https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/53989ce4-7b05-4f8d-829b-d08d6148375b>).
@@ -26,7 +26,7 @@
 //!   placed. A text box whose anchor can't be read is placed after those with one, among those in a
 //!   group in the order the document lists them all, with a warning.
 //!   When the text boxes can't be read, the main text is placed without them. These rules are
-//!   VectorCraft's own.
+//!   aboeldahab Art's own.
 //! - Notes: the text of the footnotes and then of the endnotes is placed after the text boxes, each
 //!   note from a new paragraph, in the order of their references ([`notes`]). The references of
 //!   automatically numbered notes, and the places of the numbers in the notes' own text, are placed
@@ -34,7 +34,7 @@
 //!   restarts the document gives the notes of each section ([`numbers`]). A note
 //!   referred to in hidden or deleted text or in a field's instructions, or at the start of a field
 //!   without a result, is left out with that reference. When the notes of one kind can't be read,
-//!   the rest is placed without them. This order is VectorCraft's own.
+//!   the rest is placed without them. This order is aboeldahab Art's own.
 //! - Headers and footers: the text of each header and footer the document's sections use is placed
 //!   once after the notes, each from a new paragraph ([`headers`]): section after section, first the
 //!   headers and then the footers, of the first page, of odd pages (every page, when even pages have
@@ -43,7 +43,7 @@
 //!   boxes. A section whose text is hidden or deleted counts like any other. The text of the headers'
 //!   and footers' text boxes follows, by the rules of the main text's text boxes. A page number is a
 //!   field and is placed as its result, as other fields are. When the headers and footers can't be
-//!   read, the rest is placed without them. These rules are VectorCraft's own.
+//!   read, the rest is placed without them. These rules are aboeldahab Art's own.
 //! - Character formatting: the font (`sprmCRgFtc0`, named by the font table SttbfFfn), the size,
 //!   bold, italic, underline (every style but none), strikethrough and double strikethrough, all
 //!   caps, small caps, superscript and subscript, raised and lowered text (`sprmCHpsPos`) and the
@@ -58,7 +58,7 @@
 //!   shows them as any type in such a font. A symbol is left out when the font table has no name for
 //!   its font, or its code is a control character or half of a surrogate pair. Characters with
 //!   `sprmCSymbol` that aren't special, or aren't a U+0028, are placed as the text they are, with a
-//!   warning. These rules on fonts, caps, codes and other characters are VectorCraft's own.
+//!   warning. These rules on fonts, caps, codes and other characters are aboeldahab Art's own.
 //! - Paragraph formatting: alignment (`sprmPJc80`, then `sprmPJc`: start and end follow the
 //!   direction, and the kashida alignments are justified with Short, Medium or Long kashidas), the
 //!   left and right indents (the physical ones Word 97 writes, unless the logical ones later
@@ -351,7 +351,7 @@ impl Fib {
         if field(2)? < 0x00C1 {
             return Err(bad(
                 cmd,
-                "the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document",
+                "the Word document was saved by Word 6.0 or Word 95, which aboeldahab Art doesn't read; save it as a Word 97-2003 document",
             ));
         }
         let flags = field(10)?;

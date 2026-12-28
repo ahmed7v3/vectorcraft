@@ -70,7 +70,7 @@ fn restarted(dir: &Path, sets: &Value, check: fn(&mut VectorcraftApp, &egui::Con
     std::thread::scope(|scope| {
         scope.spawn(|| {
             let ctx = crate::testing::ui_context();
-            Host::builder(AppInfo { id: "vectorcraft", name: "VectorCraft", version: "0" }).jobs(Arc::new(ManualJobs::new())).install(&ctx);
+            Host::builder(AppInfo { id: "vectorcraft", name: "aboeldahab Art", version: "0" }).jobs(Arc::new(ManualJobs::new())).install(&ctx);
             let mut app = app(dir);
             *app.ui_ctx_mut() = Some(ctx.clone());
             app.ui.shortcut_sets = serde_json::from_value(sets.clone()).unwrap();

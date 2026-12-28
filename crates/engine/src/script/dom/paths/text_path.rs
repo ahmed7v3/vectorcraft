@@ -8,7 +8,7 @@
 //! are the type path's own, which the paint commands change with `typePaths: true`. The members it
 //! shares with `PathItem` are the ones of [`super`].
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - `textPath` throws for point type, and an error that says it is not available yet for type in
 //!   perspective. A `TextPath` throws `Stale page item` once its frame is deleted or reverted or its
 //!   type is point type.

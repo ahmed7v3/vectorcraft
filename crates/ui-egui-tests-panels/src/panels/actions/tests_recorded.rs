@@ -185,7 +185,7 @@ fn a_recorded_step_cut_by_the_value_cap_is_left_out() {
 
 /// A recorded menu item comes in as the command that its menu command string names, whatever its
 /// label's language, else as the command that its label stands for. One for a file command, a
-/// clipboard paste, an artboard command that needs its artboard or a menu item VectorCraft doesn't
+/// clipboard paste, an artboard command that needs its artboard or a menu item aboeldahab Art doesn't
 /// know is left out and listed by the item's label, or by the step's label when that is blank or
 /// longer than 1,024 bytes. One whose menu command string is longer than that is left out too.
 #[test]

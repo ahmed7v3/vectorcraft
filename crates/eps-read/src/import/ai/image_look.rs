@@ -91,7 +91,7 @@ pub fn checks_needed(appearance: &Appearance) -> usize {
     if needed > MAX_IMAGE_CHECKS { usize::MAX } else { needed }
 }
 
-/// Does VectorCraft draw each Gaussian Blur of `appearance` on `object`, an image, moved, turned and
+/// Does aboeldahab Art draw each Gaussian Blur of `appearance` on `object`, an image, moved, turned and
 /// scaled with the art by the Transforms listed after it, as the file does? It doesn't for a blur
 /// before a Transform that makes copies when the image has a linked opacity mask, one that is turned
 /// off too, as it then blurs the copies together, each by the same radius, or for a blur that the Transforms scale past the

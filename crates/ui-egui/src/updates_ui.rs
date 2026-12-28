@@ -11,9 +11,9 @@ use craft::update::stack_dialogs::{CheckChoice, UpdateCheckDialog, UpdatePromptD
 #[cfg(not(target_arch = "wasm32"))]
 use craft::update::updater::{Action, Status, Updater};
 
-/// Whether this build checks for, downloads and installs VectorCraft's releases itself. A nightly
+/// Whether this build checks for, downloads and installs aboeldahab Art's releases itself. A nightly
 /// does not: ArtCraft Launcher manages its updates, and the updater keeps its records, downloads
-/// and logs in the stable app's folders (`%LOCALAPPDATA%\VectorCraft` on Windows), which the
+/// and logs in the stable app's folders (`%LOCALAPPDATA%\aboeldahab Art` on Windows), which the
 /// profile fence refuses.
 #[cfg(not(target_arch = "wasm32"))]
 const fn app_updates_allowed_for(identity: crate::os_window::LaunchIdentity) -> bool {
@@ -123,8 +123,8 @@ pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
                 // One notice is enough: a second Check while it is open shows nothing new.
                 if !h.is_open::<HostedAlert>() {
                     h.open(HostedAlert::new(Alert::new(
-                        tl!("VectorCraft Updates").to_string(),
-                        tl!("VectorCraft Nightly's updates come from ArtCraft Launcher.").to_string(),
+                        tl!("aboeldahab Art Updates").to_string(),
+                        tl!("aboeldahab Art Nightly's updates come from ArtCraft Launcher.").to_string(),
                     )));
                 }
             });
@@ -145,7 +145,7 @@ pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
     #[cfg(target_arch = "wasm32")]
     dialogs.with(|h| {
         h.open(HostedAlert::new(Alert::new(
-            tl!("VectorCraft Updates").to_string(),
+            tl!("aboeldahab Art Updates").to_string(),
             tl!("Update check is not supported in the web browser.").to_string(),
         )));
     });

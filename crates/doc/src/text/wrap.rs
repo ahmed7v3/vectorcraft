@@ -40,7 +40,7 @@ pub const MAX_WRAP_WORK: usize = 2_000_000;
 
 /// The most [`wrap_outline_units`] of art that takes the text wrap options of the object it replaces
 /// ([`Node::take_text_wrap`]). Each area type object below copies the outline, so this leaves
-/// [`MAX_WRAP_WORK`] room for more than 90 of them. It is a limit of VectorCraft's own.
+/// [`MAX_WRAP_WORK`] room for more than 90 of them. It is a limit of aboeldahab Art's own.
 pub const MAX_TAKEN_WRAP: usize = 20_000;
 
 /// The most anchors the members of a clipping path hold together for [`overlap_area`] to intersect

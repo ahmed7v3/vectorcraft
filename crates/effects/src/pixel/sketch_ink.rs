@@ -5,7 +5,7 @@
 //! the edges boldly and sketches the midtones with diagonal strokes, Photocopy copies large dark
 //! areas only around their edges, Stamp simplifies the image to solid black and white as a rubber
 //! stamp would, with the outlines of its lighter areas). Visual approximations, not reproductions of a proprietary algorithm; the ranges
-//! and defaults are chosen for VectorCraft.
+//! and defaults are chosen for aboeldahab Art.
 //!
 //! All three keep the object's coverage, so they paint nothing outside it. Their sizes are in
 //! document points, whatever the raster's resolution.

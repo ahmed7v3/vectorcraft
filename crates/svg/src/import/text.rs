@@ -2398,7 +2398,7 @@ impl Ctx {
                 }
             });
             // A centred or right-aligned line on an open path that runs past the path's end only by
-            // the tracking after its last character, as VectorCraft writes tracked type it aligns
+            // the tracking after its last character, as aboeldahab Art writes tracked type it aligns
             // without that tracking, reads back aligned as it was: the layout leaves that tracking
             // out again, so the line starts where the reader starts it (`s0`) and keeps its last
             // character. Right aligned, its span ends where the line does less that tracking;
@@ -3133,7 +3133,7 @@ fn places_characters(x: &[Option<f64>], breaks: &[Break]) -> bool {
 
 /// Lines of point type `obj` where a reader draws them. `text-anchor` aligns a line's whole
 /// advance, with the spaces at its end and the letter spacing after its last character (SVG
-/// export anchors lines so). VectorCraft leaves that tracking out
+/// export anchors lines so). aboeldahab Art leaves that tracking out
 /// ([`vectorcraft_text::LineInfo::trailing`]), and also the spaces at the end of a right-to-left
 /// line, which it draws left of the line, or after a right-to-left character. Each line moves by
 /// how far the edge or middle it is aligned by is from that of its advance: the type moves when

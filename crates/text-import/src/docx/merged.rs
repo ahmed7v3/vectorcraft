@@ -24,7 +24,7 @@
 //!   after it starts the rest of a set merged across. The first cell of a set merged across that the set
 //!   above covers, with the columns of all its cells, stays in it when it is deleted, so that the set goes
 //!   on below. A deleted row, or one whose cells are all deleted, is no row: the cells above and below it
-//!   are next to each other. These are VectorCraft's own rules.
+//!   are next to each other. These are aboeldahab Art's own rules.
 //!
 //! - <https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.verticalmerge>
 //! - <https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.horizontalmerge>

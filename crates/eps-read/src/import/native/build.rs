@@ -312,7 +312,7 @@ fn nothing_waits_on_page(structure: &Structure) -> bool {
 
 /// Does the text document of `data` (read as `structure`) make the type of every text object, those
 /// that don't show included, with at least one that shows, and none of them type that a look draws? An
-/// empty frame or path in data VectorCraft wrote counts as made.
+/// empty frame or path in data aboeldahab Art wrote counts as made.
 /// Neither may the type of an opacity mask's art be left out, nor that of a pattern that paints an object,
 /// nor that of a symbol with an instance that shows ([`symbol_type_made`]). The type of the key objects of
 /// blends that wait for it isn't looked at: a blend whose keys don't get theirs keeps its drawn steps, the
@@ -356,7 +356,7 @@ fn type_all_made(structure: &Structure, data: &[u8], text: &mut ReadText) -> boo
     let mut stories = read.stories(&infos);
     leave_later_frames(&infos, &broken, &mut stories);
     let made = make_slots(&infos, &stories, template, structure.to_doc, &mut read.notes, |_| false);
-    // Page type goes into no empty frame of data VectorCraft wrote ([`slot_content`]).
+    // Page type goes into no empty frame of data aboeldahab Art wrote ([`slot_content`]).
     // This only asks whether the slot is one, so what the frame leaves out isn't noted.
     let empty = |info: &SlotInfo, story: &Story| {
         let mut unused = super::plan::TypeNotes::default();
@@ -571,7 +571,7 @@ fn unlinked_scale(visible: Option<&Document>, small: Option<&Document>, unit: f6
     if visible.is_none() || small.is_some() { unit } else { 1.0 }
 }
 
-/// Puts the wrap offsets in the opacity masks of `nodes`, which VectorCraft writes at their own size,
+/// Puts the wrap offsets in the opacity masks of `nodes`, which aboeldahab Art writes at their own size,
 /// into the units of the document read, `to_units` times as large. The document is scaled once it is
 /// read, and these offsets with it.
 fn wrap_offsets_to_units<'a>(nodes: impl Iterator<Item = &'a mut Node>, to_units: f64) {
@@ -1090,7 +1090,7 @@ pub(super) fn build_weighing(
         let in_masks = mask_type.in_masks(&doc, &read);
         let kept = kept.chain(in_masks.iter().copied());
         // The symbols' type is made at their own scale and that of patterns' tiles without one, and the
-        // styles are defined at the art's. On a large canvas VectorCraft wrote, whose symbols are at
+        // styles are defined at the art's. On a large canvas aboeldahab Art wrote, whose symbols are at
         // their own size, the styles are in the units of the canvas whatever type in a symbol they set.
         let scale = crate::import::ate::art_scale(to_doc);
         let in_symbols = symbol_objects(&doc);
@@ -3305,7 +3305,7 @@ fn reid_page_art_masks(doc: &mut Document, source: &Node) -> Node {
     copy
 }
 
-/// The page's shown and hidden type, the boxes of the symbol instances' type, and whether VectorCraft wrote the
+/// The page's shown and hidden type, the boxes of the symbol instances' type, and whether aboeldahab Art wrote the
 /// file's editing data.
 type PageType<'a> = ([&'a [Vec<Arc<Node>>]; 2], &'a InstanceType, bool);
 
@@ -3314,7 +3314,7 @@ type PageType<'a> = ([&'a [Vec<Arc<Node>>]; 2], &'a InstanceType, bool);
 /// aren't requested, each slot takes its own made type. A shown text object of a blank story has no
 /// type to make, so it doesn't stop that: it takes only page type that no made type takes
 /// ([`made_only`]). When there are blank stories, the type isn't all made if a blank story's slot
-/// takes page type or no made type has words. In editing data VectorCraft wrote (`own_data`), type the
+/// takes page type or no made type has words. In editing data aboeldahab Art wrote (`own_data`), type the
 /// text document can't hold is outlines on the layers, so a blank story's slot takes no page type.
 /// The comparison uses `own` to get the shown page text
 /// outside placed files and visible symbol instances' type. Type laid out again
@@ -3371,7 +3371,7 @@ fn only_empty_shown(infos: &[SlotInfo], read: &mut StoryReads<'_>) -> bool {
 /// Has only the page the outlines of type of `doc`, whose layers' text slots are `infos`: is there a
 /// text object that shows, one in the opacity masks of what shows or one in a pattern that paints an
 /// object? The type of symbols isn't looked at: those whose type shows are left out one by one. In
-/// editing data VectorCraft wrote (`own_data`, read from `data`), a blank story's has no outlines.
+/// editing data aboeldahab Art wrote (`own_data`, read from `data`), a blank story's has no outlines.
 fn outlines_on_page(
     doc: &Document,
     infos: &[SlotInfo],
@@ -3443,7 +3443,7 @@ fn add_threads(doc: &mut Document, threads: Vec<(u32, Vec<NodeId>)>, frames: &BT
 
 /// The slots of blank stories (nothing but spaces and line ends) that neither the text document nor
 /// the page fills: blank point type draws nothing and has nothing to keep, so it is left out without
-/// a note, as VectorCraft's Type tool discards empty point type (#85, #154); blank area type and
+/// a note, as aboeldahab Art's Type tool discards empty point type (#85, #154); blank area type and
 /// type on a path come in as an empty text object with their frame or path, as the Type tool keeps
 /// such an empty frame, also where the page's type went to another text object (`Merged`). An empty
 /// frame draws nothing, so the page can't show it: it is kept without being weighed against the
@@ -4228,7 +4228,7 @@ pub(super) fn scale_style(style: &mut vectorcraft_doc::GraphicStyle, scale: f64,
 }
 
 /// What scales the effects of editing data between its units and the document's points. `own`: the
-/// data is VectorCraft's own, which holds the default Precision of a Pathfinder effect whatever its
+/// data is aboeldahab Art's own, which holds the default Precision of a Pathfinder effect whatever its
 /// canvas's scale is ([`scale_own_effect`]). Other data holds every length in its units.
 pub(crate) fn data_effect_scaling(own: bool) -> fn(&mut vectorcraft_doc::Effect, f64) {
     if own { scale_own_effect } else { vectorcraft_effects::scale_effect }
@@ -4265,7 +4265,7 @@ fn document_scaling(own: bool) -> Scaling {
 }
 
 /// A document read in units of `1/k` points drawn at its size: [`scale_document`], and its wrapped
-/// type laid out again. Unless `own_size` (data VectorCraft wrote, whose symbols and opacity masks
+/// type laid out again. Unless `own_size` (data aboeldahab Art wrote, whose symbols and opacity masks
 /// that don't move with their object are at their own size), also the art of those masks on the
 /// layers and its symbols ([`scale_read_symbols`]), with a note in `notes` when a blend of theirs is
 /// its steps from then on. The scaled strokes are kept within the ranges a document takes
@@ -4515,7 +4515,7 @@ const PAGE_TYPE_AS_OUTLINES: &str = "text objects of the page are outlines on th
 const UNSEEN_MARGIN: f64 = 5e-5;
 
 /// Clear the marks in `nodes` and say which marked objects show and print, by id: none on a template
-/// layer, which no page draws. An `exported` page is one VectorCraft wrote ([`Page::ExportedArt`]),
+/// layer, which no page draws. An `exported` page is one aboeldahab Art wrote ([`Page::ExportedArt`]),
 /// which doesn't have what is at 0% opacity, itself or by an object or layer around it.
 fn unmark(nodes: &mut [Arc<Node>], shown: bool, prints: bool, exported: bool, found: &mut Vec<(NodeId, Option<Rect>)>) {
     for n in nodes {
@@ -5895,7 +5895,7 @@ mod candidate_tests {
         }
     }
 
-    /// The Precision of a Pathfinder effect is in the document's points in VectorCraft's own data, set
+    /// The Precision of a Pathfinder effect is in the document's points in aboeldahab Art's own data, set
     /// or missing, and in the data's units in other files, as an effect's other lengths are in both.
     #[test]
     fn only_other_apps_data_scales_a_pathfinder_precision() {
@@ -6321,7 +6321,7 @@ mod candidate_tests {
     }
 
     /// Layers read in the units of a page scaled up to points take the art of their opacity masks
-    /// with them, a mask that doesn't move with its object included, except in data VectorCraft
+    /// with them, a mask that doesn't move with its object included, except in data aboeldahab Art
     /// wrote, where that mask's art is at its own size.
     #[test]
     fn scaling_a_read_document_scales_unlinked_opacity_masks() {

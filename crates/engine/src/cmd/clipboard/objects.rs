@@ -1,15 +1,15 @@
-//! VectorCraft objects as craft-objects payloads, the format other Craft apps copy and paste.
+//! aboeldahab Art objects as craft-objects payloads, the format other Craft apps copy and paste.
 //!
 //! Copy ([`to_objects`]) writes the objects in source page points (the source artboard's top-left
-//! at the origin) with no transforms, as VectorCraft holds them. What the format's core can't
+//! at the origin) with no transforms, as aboeldahab Art holds them. What the format's core can't
 //! carry (effects, brushes, width profiles, opacity masks, patterns, live objects, ...) is listed
-//! in the node's `requires` under a VectorCraft name no reader knows, so every reader draws the
+//! in the node's `requires` under an aboeldahab Art name no reader knows, so every reader draws the
 //! node's fallback: the node expanded as Object › Expand expands it, or, where that still holds
 //! something the core can't carry, a rendered PNG. A node without a fallback can't have `requires`, so
 //! a copy with an object that draws something and gets no fallback, in itself or in an object that
 //! holds it, goes without this format, and other apps paste one of the copy's other formats.
 //!
-//! Paste ([`from_objects`]) bakes each node's transform into its geometry (VectorCraft has no
+//! Paste ([`from_objects`]) bakes each node's transform into its geometry (aboeldahab Art has no
 //! per-node transform; images keep theirs) and returns a [`Clipboard`] the existing paste path
 //! takes as it takes a same-app copy.
 
@@ -184,7 +184,7 @@ fn to_objects(clip: &Clipboard) -> Payload {
 }
 
 pub(super) fn to_objects_with_limit(clip: &Clipboard, offer_limit: usize) -> Option<Payload> {
-    // Another app draws the objects as their document does (VectorCraft's own copy keeps the fills).
+    // Another app draws the objects as their document does (aboeldahab Art's own copy keeps the fills).
     let drawn = clip.dont_fill_open_paths.then(|| clip.with_document(&clip.own_document().with_open_fills_hidden()));
     let writer = write::Writer::new(drawn.as_ref().unwrap_or(clip), offer_limit);
     let _profiles = vectorcraft_render::keep_cmyk_profiles();

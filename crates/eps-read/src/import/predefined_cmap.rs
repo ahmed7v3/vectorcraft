@@ -84,7 +84,7 @@ impl CMapCodes {
         };
         let mut at = 0;
         while let Some(&first) = bytes.get(at) {
-            // VectorCraft reads a 0x0D byte as a paragraph break and a 0x09 byte as a tab in every
+            // aboeldahab Art reads a 0x0D byte as a paragraph break and a 0x09 byte as a tab in every
             // CMap, as in other fonts' strings, including the row-and-cell CMaps, whose code space
             // has no one-byte codes.
             if let Some(control) = control(first) {
@@ -266,7 +266,7 @@ fn unicode_codes(s: &[u8], form: Unicode, mut out: impl FnMut(&[u8], Option<char
     }
 }
 
-/// Predefined CMap `name` among those VectorCraft carries, leaving out the Identity CMaps, whose
+/// Predefined CMap `name` among those aboeldahab Art carries, leaving out the Identity CMaps, whose
 /// codes are CIDs of no known character collection.
 fn predefined(name: &str) -> Option<CMapName<'_>> {
     match CMapName::from_bytes(name.as_bytes()) {
@@ -275,7 +275,7 @@ fn predefined(name: &str) -> Option<CMapName<'_>> {
     }
 }
 
-/// Adobe's predefined CMaps that VectorCraft doesn't carry, by name without `-H` or `-V`
+/// Adobe's predefined CMaps that aboeldahab Art doesn't carry, by name without `-H` or `-V`
 /// (<https://github.com/adobe-type-tools/cmap-resources>): the nearest carried CMap with the same
 /// code space, and whether each byte of a row-and-cell code gets its high bit set first (the EUC
 /// form of the same code; `GB-H`, `CNS1-H` and `KSC-H` have no one-byte codes, their code space
@@ -304,8 +304,8 @@ pub(super) fn read_by_near(cmap: &str) -> bool {
 }
 
 /// Predefined CMap `cmap`'s codes to CIDs, and its character collection's CID → Unicode CMap. A
-/// vertical CMap's codes are read with its horizontal CMap when VectorCraft carries that: the two
-/// differ only in the CIDs of vertical glyph forms. A CMap VectorCraft doesn't carry is read with
+/// vertical CMap's codes are read with its horizontal CMap when aboeldahab Art carries that: the two
+/// differ only in the CIDs of vertical glyph forms. A CMap aboeldahab Art doesn't carry is read with
 /// its [`stand_in`].
 fn cid_codes(cmap: &str) -> Option<CMapCodes> {
     let horizontal = cmap.strip_suffix('V').map(|stem| format!("{stem}H"));
@@ -321,7 +321,7 @@ fn cid_codes(cmap: &str) -> Option<CMapCodes> {
 }
 
 /// A predefined CMap that a CMap of the file extends with `usecmap`: its code space, and the CIDs of
-/// its codes, looked up in the CMap VectorCraft carries for it.
+/// its codes, looked up in the CMap aboeldahab Art carries for it.
 pub(super) struct ParentCMap {
     /// The carried CMap; `None` when no carried CMap has its CIDs.
     cids: Option<Rc<CMap>>,
@@ -473,7 +473,7 @@ fn carried(cmap: &str) -> Option<(String, CodeForm, bool)> {
                 "UniGB" => ("UniGB-UTF16-H", true),
                 "UniCNS" => ("UniCNS-UTF16-H", true),
                 "UniKS" => ("UniKS-UTF16-H", true),
-                // Adobe-Japan2 and Adobe-KR: VectorCraft carries no CMap to their CIDs.
+                // Adobe-Japan2 and Adobe-KR: aboeldahab Art carries no CMap to their CIDs.
                 _ => return None,
             };
             (name, CodeForm::Unicode(form), exact)
@@ -510,7 +510,7 @@ fn parent_space(cmap: &str) -> Option<CodeSpace> {
     }
 }
 
-/// The CMap VectorCraft carries as `name`.
+/// The CMap aboeldahab Art carries as `name`.
 pub(super) fn read_carried(name: &str) -> Option<CMap> {
     CMap::parse(load_embedded(predefined(name)?)?, load_embedded)
 }
@@ -628,7 +628,7 @@ fn code_len(space: CodeSpace, bytes: &[u8]) -> Option<u8> {
 }
 
 /// Whether `cmap` names a predefined CMap: a predefined Unicode CMap ([`unicode_cmap`]), one of the
-/// predefined CMaps VectorCraft carries ([`predefined`]) or one of the others ([`stand_in`]), in
+/// predefined CMaps aboeldahab Art carries ([`predefined`]) or one of the others ([`stand_in`]), in
 /// its horizontal (`-H`) or vertical (`-V`) form. The Identity CMaps are not among them.
 pub(super) fn known(cmap: &str) -> bool {
     let vertical_of_predefined = || cmap.strip_suffix('V').is_some_and(|stem| predefined(&format!("{stem}H")).is_some());

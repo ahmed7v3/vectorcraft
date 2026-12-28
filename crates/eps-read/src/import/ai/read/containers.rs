@@ -73,7 +73,7 @@ impl<'a> Reader<'a> {
                 self.make_no_checks();
             }
             // A layer's art starts from the default transparency, not from that of the art before
-            // it: a placed file writes no `Xy` when it has none of its own. VectorCraft's data
+            // it: a placed file writes no `Xy` when it has none of its own. aboeldahab Art's data
             // leaves out an `Xy` that the art before the layer set.
             if !self.symbols_own_size {
                 let plain = GState::default();
@@ -1667,7 +1667,7 @@ impl<'a> Reader<'a> {
     /// Under the even-odd rule a point is in the clip when it is inside an odd number of the parts. Under the nonzero
     /// winding number rule the letters together wind once, in the direction of PostScript outlines as the first text object
     /// is placed, and each subpath winds once in the direction of its area, or with the letters where that is 0. These
-    /// windings are VectorCraft's own rule: the file has no outlines of the type. Linked type with both
+    /// windings are aboeldahab Art's own rule: the file has no outlines of the type. Linked type with both
     /// mirrored and other frames can't clip under this rule where the bounds of a subpath overlap a frame that winds against that
     /// direction.
     ///
@@ -3087,7 +3087,7 @@ impl<'a> Reader<'a> {
     }
 
     /// The opacity mask of a layer of `children`, clipped or not (`clip`), whose art is one group that
-    /// VectorCraft marked as all of it ([`LayerMark::Art`]): the group's objects take its place, and the
+    /// aboeldahab Art marked as all of it ([`LayerMark::Art`]): the group's objects take its place, and the
     /// layer clips as the group did. `None`, leaving the group as it is, when the layer holds more than
     /// the group, when the group has settings of its own besides the mask or the file refers to it, when
     /// something in it wasn't read, which the group is known by, and while it may be an Objects on Path
@@ -5243,7 +5243,7 @@ fn cut_fits(letters: &[Node], paths: &[PathData]) -> bool {
 /// The kind of art left out with its dictionary, whose type `ty` the reader doesn't know.
 fn art_left_out(ty: &str) -> String {
     let ty: String = ty.chars().take(24).collect();
-    format!("art in a part of the file that VectorCraft doesn't know (`{ty}`)")
+    format!("art in a part of the file that aboeldahab Art doesn't know (`{ty}`)")
 }
 
 /// The note for clipping paths too many to nest that were read as one ([`Reader::clip_intersection`]).

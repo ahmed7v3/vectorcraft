@@ -506,7 +506,7 @@ impl Align {
 }
 
 impl Document {
-    /// Rewrite linked file locations in both raster images and placed VectorCraft documents,
+    /// Rewrite linked file locations in both raster images and placed aboeldahab Art documents,
     /// including those inside symbols, patterns, opacity masks and [`Document::mounted_art`]. Used to
     /// make packages portable.
     pub fn update_links(&mut self, mut f: impl FnMut(&mut LinkInfo)) {

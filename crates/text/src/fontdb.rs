@@ -181,7 +181,7 @@ pub struct FontDb {
     type1_cache: Mutex<Option<Type1Search>>,
 }
 
-/// A Type 1 search kept: the catalog's completed scans and the changes of VectorCraft's own font
+/// A Type 1 search kept: the catalog's completed scans and the changes of aboeldahab Art's own font
 /// folders then, and the fonts found.
 #[cfg(not(target_arch = "wasm32"))]
 type Type1Search = ((u64, u64), Arc<Vec<type1::Type1Names>>);

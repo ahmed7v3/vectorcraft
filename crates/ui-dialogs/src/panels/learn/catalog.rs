@@ -1,4 +1,4 @@
-//! The Learn panel's tutorials, VectorCraft's own short lessons, grouped by skill. The English source text
+//! The Learn panel's tutorials, aboeldahab Art's own short lessons, grouped by skill. The English source text
 //! is stable for command results; the interface translates it where it is drawn.
 
 /// One step of a tutorial: what to do, and the tool it chooses or the command it runs, if any.
@@ -89,7 +89,7 @@ const fn command(text: &'static str, id: &'static str) -> Step {
 pub const SKILLS: &[Skill] = &[
     Skill {
         id: "essentials",
-        title: tl_later!("Best of VectorCraft"),
+        title: tl_later!("Best of aboeldahab Art"),
         tutorials: &[
             Tutorial {
                 id: "draw-and-color",

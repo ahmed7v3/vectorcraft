@@ -6,7 +6,7 @@
 //!   (`g`, `k`, `Xa`: a process colour; `x`, `Xx`: a spot colour; `Xk`: a global process colour), a
 //!   gradient (`Bb` … `flag (gradient) … Bg` … `BB`) or a pattern (`(pattern) … p`). `Xs` and `Xz`
 //!   paint with Registration, which every document has.
-//! - In data VectorCraft wrote, a pattern's matrix is where the swatch places the pattern: it moves,
+//! - In data aboeldahab Art wrote, a pattern's matrix is where the swatch places the pattern: it moves,
 //!   turns and scales the tile, in the pattern's space (y up, the tile's lower left corner its
 //!   origin). In other data a pattern swatch is unplaced, whatever its matrix.
 //! - A swatch without a name (version 7 files write none) is named by its spot colour, gradient or

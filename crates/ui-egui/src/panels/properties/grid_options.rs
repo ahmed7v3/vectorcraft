@@ -38,7 +38,7 @@ fn settings(app: &mut VectorcraftApp, ui: &mut Ui) {
     let mut changes: Vec<(&'static str, Value)> = Vec::new();
     let shown = &*app;
     let prefs = &shown.session.prefs;
-    // The grid on the canvas: a VectorCraft document keeps the one it was saved with until a size is set.
+    // The grid on the canvas: an aboeldahab Art document keeps the one it was saved with until a size is set.
     let grid = shown.session.active().map_or_else(|| prefs.grid(), |st| st.doc.grid.clone());
     let caption = |ui: &mut Ui, text: &'static str| {
         Text::new(text).role(TypeRole::Caption).shade(Shade::Muted).show(ui);

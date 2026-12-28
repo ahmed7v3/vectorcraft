@@ -37,7 +37,7 @@
 //! A large canvas file holds its art at a fraction of its size, and a record's distance with it. The
 //! distance is read in the units the art is read in. Where the art is read at that fraction and drawn
 //! larger once it is read, a blend that would then make another number of steps is its drawn steps
-//! again ([`DrawnSteps`]): VectorCraft counts Smooth Color's steps from the keys' sizes in points
+//! again ([`DrawnSteps`]): aboeldahab Art counts Smooth Color's steps from the keys' sizes in points
 //! too, so a small blend can make more steps at its own size. A blend in a symbol is read live too: its
 //! drawn steps are kept under the ids its art has in the document, and put back in the same way.
 //!
@@ -87,7 +87,7 @@ const PLACE_TOLERANCE: f64 = 0.5;
 /// How far a step's colour (each channel, 0 to 1) may be from the drawn one.
 const COLOR_TOLERANCE: f32 = 0.02;
 /// The note for a blend that keeps its drawn steps.
-pub(crate) const DRAWN: &str = "a blend VectorCraft couldn't read as a live blend comes in as its drawn steps";
+pub(crate) const DRAWN: &str = "a blend aboeldahab Art couldn't read as a live blend comes in as its drawn steps";
 
 #[cfg(any(test, feature = "work-count"))]
 thread_local! {
@@ -729,7 +729,7 @@ impl DrawnSteps {
     /// before it is drawn so. So is a blend whose count changes with its keys, when a blend among them
     /// is its steps again. One of those without remembered steps is the steps it makes itself, copied by
     /// `reid`, with its keys as they are then; where it would lay out more objects than there is `room`
-    /// for, it stays live, with all it holds. With `own_size` (the layers of data VectorCraft wrote), the art of
+    /// for, it stays live, with all it holds. With `own_size` (the layers of data aboeldahab Art wrote), the art of
     /// a mask that doesn't move with its object is at its size already, unless it is marked as compact.
     /// Is there one? The steps are as the file nests them: the caller holds the document to its caps
     /// after.

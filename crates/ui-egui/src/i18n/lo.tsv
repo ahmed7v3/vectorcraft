@@ -2,7 +2,7 @@
 # (empty context = a plain UI string; `@id` = a command id; `@plural` and `@msgplural` = "one|other"
 # in English and one form in Lao, which has no plural).
 #
-# Clean-room: written from the meaning of VectorCraft's English labels in ordinary Lao
+# Clean-room: written from the meaning of aboeldahab Art's English labels in ordinary Lao
 # vocabulary; no other application's Lao localization was copied. Translated and reviewed by
 # @bounkirdni-2025 (Bone NI), a native Lao speaker. The rows under "Not reviewed yet" still need a
 # Lao speaker's review, and so do the later corrections: one word each for artboard and layer, menu
@@ -31,7 +31,7 @@
 	Edge Width	ຄວາມກວ້າງຂອບ
 	Edge Brightness	ຄວາມສະຫວ່າງຂອບ
 	Smoothness	ຄວາມລຽບ
-	About VectorCraft	ກ່ຽວກັບ VectorCraft
+	About aboeldahab Art	ກ່ຽວກັບ aboeldahab Art
 	All Scripts	ທຸກສະຄຣິບ
 	Anchors:	ຈຸດຍຶດ:
 	Any Kind	ທຸກປະເພດ
@@ -86,7 +86,7 @@
 	Medium Dark	ມືດປານກາງ
 	Medium Light	ສະຫວ່າງປານກາງ
 	Light	ສະຫວ່າງ
-	Quit VectorCraft	ອອກຈາກ VectorCraft
+	Quit aboeldahab Art	ອອກຈາກ aboeldahab Art
 	File	ໄຟລ໌
 	New…	ສ້າງໃໝ່…
 	New from Template…	ສ້າງໃໝ່ຈາກແມ່ແບບ…
@@ -666,10 +666,10 @@
 	Symbol Libraries	ຄັງສັນຍະລັກ
 	Help	ຊ່ວຍເຫຼືອ
 	ArtCraft Website	ເວັບໄຊ ArtCraft
-	VectorCraft on getartcraft.com	VectorCraft ເທິງ getartcraft.com
-	VectorCraft on GitHub	VectorCraft ເທິງ GitHub
+	aboeldahab Art on getartcraft.com	aboeldahab Art ເທິງ getartcraft.com
+	aboeldahab Art on GitHub	aboeldahab Art ເທິງ GitHub
 	Search Commands…	ຄົ້ນຫາຄຳສັ່ງ…
-	VectorCraft Help…	ຄວາມຊ່ວຍເຫຼືອ VectorCraft…
+	aboeldahab Art Help…	ຄວາມຊ່ວຍເຫຼືອ aboeldahab Art…
 	Preview	ສະແດງຕົວຢ່າງ
 	Show Edges	ສະແດງຂອບ
 	Show Corner Widget	ສະແດງວິດເຈັດມຸມ
@@ -851,7 +851,7 @@
 	Appearance Panel	ແຜງຮູບຮ່າງລັກສະນະ
 	Appearance of Black	ຮູບແບບການສະແດງສີດຳ
 	Appearance panel	ແຜງຮູບຮ່າງລັກສະນະ
-	Applies the next time VectorCraft starts.	ຈະມີຜົນໃນຄັ້ງຕໍ່ໄປທີ່ VectorCraft ເລີ່ມເຮັດວຽກ.
+	Applies the next time aboeldahab Art starts.	ຈະມີຜົນໃນຄັ້ງຕໍ່ໄປທີ່ aboeldahab Art ເລີ່ມເຮັດວຽກ.
 	Applies when the linked file is relinked or updated.	ມີຜົນເມື່ອໄຟລ໌ທີ່ເຊື່ອມໂຍງຖືກເຊື່ອມຕໍ່ໃໝ່ ຫຼື ອັບເດດ.
 	Apply Brush	ນຳໃຊ້ແປງ
 	Apply Character Style	ນຳໃຊ້ຮູບແບບຕົວອັກສອນ
@@ -957,7 +957,7 @@
 	Check Script	ກວດສອບສະຄຣິບ
 	Check Script…	ກວດສອບສະຄຣິບ…
 	Copy Report	ສຳເນົາລາຍງານ
-	VectorCraft read this script without running it.	VectorCraft ອ່ານສະຄຣິບນີ້ໂດຍບໍ່ໄດ້ດຳເນີນການ.
+	aboeldahab Art read this script without running it.	aboeldahab Art ອ່ານສະຄຣິບນີ້ໂດຍບໍ່ໄດ້ດຳເນີນການ.
 	Needs nothing beyond plain JavaScript	ບໍ່ຕ້ອງການຫຍັງນອກຈາກ JavaScript ທຳມະດາ
 	Needs the script language's own objects or directives	ຕ້ອງການວັດຖຸ ຫຼື ຄຳສັ່ງຊີ້ນຳສະເພາະຂອງພາສາສະຄຣິບ
 	Needs the document model	ຕ້ອງການໂມເດວເອກະສານ
@@ -1760,7 +1760,7 @@
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	ນຳເຂົ້າຊຸດປຸ່ມລັດ
 	Import Shortcut Set…	ນຳເຂົ້າຊຸດປຸ່ມລັດ…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	ແຕ່ລະລາຍການຂອງໄຟລ໌ຈະຖືກຈັບຄູ່ກັບເຄື່ອງມື, ຄຳສັ່ງ ຫຼື ແຜງຂອງ VectorCraft. ກວດສອບຄູ່ທີ່ກົງກັນ ແລະ ກຳນົດລາຍການທີ່ເຫຼືອ.
+	Each entry of the file is matched to an aboeldahab Art tool, command or panel. Check the matches and answer what is left.	ແຕ່ລະລາຍການຂອງໄຟລ໌ຈະຖືກຈັບຄູ່ກັບເຄື່ອງມື, ຄຳສັ່ງ ຫຼື ແຜງຂອງ aboeldahab Art. ກວດສອບຄູ່ທີ່ກົງກັນ ແລະ ກຳນົດລາຍການທີ່ເຫຼືອ.
 	Keys	ປຸ່ມ
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	ໄຟລ໌ບັນທຶກປຸ່ມ ແລະ ປຸ່ມປ່ຽນສະຖານະເປັນລະຫັດ. ກວດສອບຄວາມໝາຍທີ່ສະເໜີ ແລະ ກຳນົດລະຫັດທີ່ຍັງບໍ່ທັນຮູ້ຈັກ.
 	Click, then press the key this code stands for (Esc cancels)	ກົດ, ຈາກນັ້ນກົດປຸ່ມທີ່ລະຫັດນີ້ຕາງໜ້າ (Esc ເພື່ອຍົກເລີກ)
@@ -1771,7 +1771,7 @@
 	Shortcuts	ປຸ່ມລັດ
 	Shortcut	ປຸ່ມລັດ
 	In the File	ຢູ່ໃນໄຟລ໌
-	In VectorCraft	ຢູ່ໃນ VectorCraft
+	In aboeldahab Art	ຢູ່ໃນ aboeldahab Art
 	Needs Attention Only	ສະເພາະທີ່ຕ້ອງກວດສອບ
 	Ready	ພ້ອມແລ້ວ
 	Needs a choice	ຕ້ອງມີການເລືອກ
@@ -1780,7 +1780,7 @@
 	Tools take a single key (optionally with Shift)	ເຄື່ອງມືໃຊ້ພຽງປຸ່ມດຽວ (ສາມາດໃຊ້ຮ່ວມກັບ Shift ໄດ້)
 	A later row takes this shortcut	ແຖວຕໍ່ໄປໃຊ້ປຸ່ມລັດນີ້ແລ້ວ
 	Same item as a later row	ລາຍການດຽວກັນກັບແຖວຕໍ່ໄປ
-	Start from VectorCraft Defaults	ເລີ່ມຈາກຄ່າເລີ່ມຕົ້ນຂອງ VectorCraft
+	Start from aboeldahab Art Defaults	ເລີ່ມຈາກຄ່າເລີ່ມຕົ້ນຂອງ aboeldahab Art
 	Add to the Current Shortcuts	ເພີ່ມໃສ່ປຸ່ມລັດປັດຈຸບັນ
 	Remember My Choices	ຈື່ການເລືອກຂອງຂ້ອຍໄວ້
 	{ready} of {total} ready	ພ້ອມແລ້ວ {ready} ຈາກ {total}
@@ -2484,7 +2484,7 @@
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	ບໍ່ສາມາດອ່ານໄດ້ {n} ໂຟລເດີ ຫຼື ໄຟລ໌
 	The search stopped at its limit: search a smaller folder.	ການຄົ້ນຫາຢຸດລົງຍ້ອນຮອດຂີດຈຳກັດ: ກະລຸນາຄົ້ນຫາໃນໂຟລເດີທີ່ນ້ອຍລົງ.
 	Copy only fonts you own or are licensed to install.	ສຳເນົາສະເພາະຟອນທີ່ທ່ານເປັນເຈົ້າຂອງ ຫຼື ມີໃບອະນຸຍາດຕິດຕັ້ງເທົ່ານັ້ນ.
-	VectorCraft copies the fonts to {folder}.	VectorCraft ຈະສຳເນົາຟອນໄປຍັງ {folder}.
+	aboeldahab Art copies the fonts to {folder}.	aboeldahab Art ຈະສຳເນົາຟອນໄປຍັງ {folder}.
 	Registry name:	ຊື່ລົງທະບຽນ:
 	Release Compound Shape	ຍົກເລີກຮູບຮ່າງປະສົມ
 	Release Opacity Mask	ຍົກເລີກໜ້າກາກຄວາມໂປ່ງໃສ
@@ -2560,7 +2560,7 @@
 	Reverse Path Direction On	ເປີດການກັບທິດທາງເສັ້ນພາດ
 	Revert to the saved version of “{name}”?	ກັບໄປໃຊ້ລຸ້ນທີ່ບັນທຶກໄວ້ຂອງ “{name}” ບໍ່?
 	Replace “{name}”, the file this document was opened from?	ປ່ຽນແທນ “{name}” ເຊິ່ງເປັນໄຟລ໌ຕົ້ນສະບັບທີ່ເປີດເອກະສານນີ້ມາບໍ່?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	ການເປີດໄຟລ໌ນີ້ໄດ້ຕັດສິ່ງທີ່ VectorCraft ຍັງບໍ່ຮອງຮັບ ({what}) ອອກ, ດັ່ງນັ້ນການຂຽນທັບຈະເຮັດໃຫ້ຂໍ້ມູນດັ່ງກ່າວສູນຫາຍຖາວອນ. ກະລຸນາບັນທຶກເປັນຊື່ອື່ນເພື່ອຮັກສາໄວ້.
+	Opening it left out what aboeldahab Art can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	ການເປີດໄຟລ໌ນີ້ໄດ້ຕັດສິ່ງທີ່ aboeldahab Art ຍັງບໍ່ຮອງຮັບ ({what}) ອອກ, ດັ່ງນັ້ນການຂຽນທັບຈະເຮັດໃຫ້ຂໍ້ມູນດັ່ງກ່າວສູນຫາຍຖາວອນ. ກະລຸນາບັນທຶກເປັນຊື່ອື່ນເພື່ອຮັກສາໄວ້.
 	Right Grid:	ຕາໜ່າງເບື້ອງຂວາ:
 	Right Indent	ຫຍໍ້ໜ້າເບື້ອງຂວາ
 	Right Plane	ລະນາບເບື້ອງຂວາ
@@ -3063,7 +3063,7 @@
 	Variation:	ຮູບແບບປ່ຽນແປງ:
 	Vector Halftone	ຮາຟໂທນເວັກເຕີ (Vector Halftone)
 	Vector illustration — fast, open, scriptable.	ພາບປະກອບເວັກເຕີ — ວ່ອງໄວ, ເປີດກວ້າງ, ຂຽນສະຄຣິບໄດ້.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft ບໍ່ໄດ້ປິດຢ່າງປົກກະຕິໃນຄັ້ງຜ່ານມາ. ເອກະສານເຫຼົ່ານີ້ມີການປ່ຽນແປງທີ່ຍັງບໍ່ທັນບັນທຶກ:
+	aboeldahab Art didn't quit normally last time. These documents had unsaved changes:	aboeldahab Art ບໍ່ໄດ້ປິດຢ່າງປົກກະຕິໃນຄັ້ງຜ່ານມາ. ເອກະສານເຫຼົ່ານີ້ມີການປ່ຽນແປງທີ່ຍັງບໍ່ທັນບັນທຶກ:
 	Vectors	ເວັກເຕີ
 	Version {version} — open-source vector illustration in pure Rust.	ເວີຊັນ {version} — ໂປຣແກຣມພາບປະກອບເວັກເຕີແບບໂອເພນຊອຣ໌ສ ພັດທະນາດ້ວຍພາສາ Rust ແທ້ໆ.
 	Version:	ເວີຊັນ:
@@ -3083,7 +3083,7 @@
 	Web Shift	ເລື່ອນສຳລັບເວັບ
 	Web Snap:	ດູດຕິດສຳລັບເວັບ:
 	Weight:	ຄວາມໜາ:
-	Welcome to VectorCraft	ຍິນດີຕ້ອນຮັບສູ່ VectorCraft
+	Welcome to aboeldahab Art	ຍິນດີຕ້ອນຮັບສູ່ aboeldahab Art
 	When pasting text	ເມື່ອວາງຂໍ້ຄວາມ
 	White	ຂາວ
 	Widget Position:	ຕຳແໜ່ງວິດເຈັດ:
@@ -3602,7 +3602,7 @@ axis	Both	ທັງສອງດ້ານ
 	Drag to float the toolbar	ລາກເພື່ອແຍກແຖບເຄື່ອງມື
 	Float Tool Group	ແຍກກຸ່ມເຄື່ອງມື
 	Services	ບໍລິການ
-	Hide VectorCraft	ເຊື່ອງ VectorCraft
+	Hide aboeldahab Art	ເຊື່ອງ aboeldahab Art
 	Zoom	ຊູມ
 	Bring All to Front	ນຳທັງໝົດມາໄວ້ທາງໜ້າສຸດ
 	Settings	ການຕັ້ງຄ່າ
@@ -3611,7 +3611,7 @@ theme	Appearance	ຮູບລັກສະນະ
 	On: one locked object showing the document, updated when it changes.	ເປີດ: ສະແດງເອກະສານເປັນວັດຖຸດຽວທີ່ຖືກລັອກ ແລະ ຈະອັບເດດເມື່ອເອກະສານປ່ຽນແປງ.
 	Off: an editable copy of its art, embedded in this document.	ປິດ: ສຳເນົາງານສິລະປະທີ່ສາມາດແກ້ໄຂໄດ້ ເຊິ່ງຖືກຝັງໄວ້ໃນເອກະສານນີ້.
 	Images: link to the file instead of only embedding it.	ຮູບພາບ: ເຊື່ອມໂຍງໄປຫາໄຟລ໌ແທນການຝັງພຽງຢ່າງດຽວ.
-	VectorCraft documents: one locked object, updated when the file changes.	ເອກະສານ VectorCraft: ເປັນວັດຖຸດຽວທີ່ຖືກລັອກ ແລະ ຈະອັບເດດເມື່ອໄຟລ໌ປ່ຽນແປງ.
+	aboeldahab Art documents: one locked object, updated when the file changes.	ເອກະສານ aboeldahab Art: ເປັນວັດຖຸດຽວທີ່ຖືກລັອກ ແລະ ຈະອັບເດດເມື່ອໄຟລ໌ປ່ຽນແປງ.
 	A file dialog is open: choose there first	ກ່ອງຂໍ້ຄວາມເລືອກໄຟລ໌ກຳລັງເປີດຢູ່: ກະລຸນາເລືອກຈາກບ່ອນນັ້ນກ່ອນ
 	The document was closed while its file dialog was open	ເອກະສານຖືກປິດໃນຂະນະທີ່ກ່ອງຂໍ້ຄວາມເລືອກໄຟລ໌ຍັງເປີດຢູ່
 	The dialog was closed before its file dialog answered	ກ່ອງຂໍ້ຄວາມຖືກປິດກ່ອນທີ່ກ່ອງຂໍ້ຄວາມເລືອກໄຟລ໌ຈະຕອບສະໜອງ
@@ -3674,13 +3674,13 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	its type is to come in as outlines, which only its page has	ຂໍ້ຄວາມຖືກຕັ້ງໃຫ້ນຳເຂົ້າເປັນເສັ້ນໂຄງຮ່າງ ເຊິ່ງມີສະເພາະໃນໜ້ານີ້ເທົ່ານັ້ນ
 @msg	{_1} files	ໄຟລ໌ {_1}
 @msg	A browser with WebGPU or WebGL2 is required.	ຕ້ອງການບຣາວເຊີທີ່ຮອງຮັບ WebGPU ຫຼື WebGL2.
-@msg	Loading VectorCraft…	ກຳລັງໂຫຼດ VectorCraft…
+@msg	Loading aboeldahab Art…	ກຳລັງໂຫຼດ aboeldahab Art…
 @msg	Reload the page to go on (changes not saved yet may be lost).	ໂຫຼດໜ້າເວັບໃໝ່ເພື່ອສືບຕໍ່ (ການປ່ຽນແປງທີ່ຍັງບໍ່ທັນບັນທຶກອາດຈະສູນຫາຍ).
 @msg	The graphics were lost and couldn't be restarted.	ກຣາຟິກສູນຫາຍ ແລະ ບໍ່ສາມາດເລີ່ມຕົ້ນໃໝ່ໄດ້.
 @msg	The graphics were lost and have been restarted	ກຣາຟິກສູນຫາຍ ແລະ ໄດ້ເລີ່ມຕົ້ນໃໝ່ແລ້ວ
-@msg	VectorCraft failed to start: {e}	VectorCraft ບໍ່ສາມາດເລີ່ມຕົ້ນໄດ້: {e}
+@msg	aboeldahab Art failed to start: {e}	aboeldahab Art ບໍ່ສາມາດເລີ່ມຕົ້ນໄດ້: {e}
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	ການປ່ຽນແປງທີ່ຍັງບໍ່ທັນບັນທຶກຖືກເກັບໄວ້ໃນບຣາວເຊີນີ້: ໂຫຼດໜ້າເວັບໃໝ່ເພື່ອເອົາຄືນມາ.
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	ໜ່ວຍປະມວນຜົນກຣາຟິກທີ່ລອງໃຊ້ກ່ອນໜ້ານີ້ບໍ່ສາມາດສະແດງໜ້າຕ່າງໄດ້ VectorCraft ຈຶ່ງເລີ່ມໃໝ່ເທິງ {summary}
+@msg	The graphics processor tried first couldn't show the window, so aboeldahab Art started again on {summary}	ໜ່ວຍປະມວນຜົນກຣາຟິກທີ່ລອງໃຊ້ກ່ອນໜ້ານີ້ບໍ່ສາມາດສະແດງໜ້າຕ່າງໄດ້ aboeldahab Art ຈຶ່ງເລີ່ມໃໝ່ເທິງ {summary}
 @msg	not a DXF drawing	ບໍ່ແມ່ນໄຟລ໌ແບບແຕ້ມ DXF
 @msg	scale must be a number from {_1} to {_2}, not {s}	ມາດຕາສ່ວນຕ້ອງເປັນຕົວເລກແຕ່ {_1} ຫາ {_2}, ບໍ່ແມ່ນ {s}
 @msg	the artboard to fit must be a positive size up to {_1} pt	ອາດບອດທີ່ຈະປັບໃຫ້ພໍດີຕ້ອງມີຂະໜາດເປັນຄ່າບວກບໍ່ເກີນ {_1} pt
@@ -3949,10 +3949,10 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	it has more than {MAX_NODES} objects	ມີວັດຖຸຫຼາຍກວ່າ {MAX_NODES} ຊິ້ນ
 @msg	it has no layers	ບໍ່ມີເລເຢີ
 @msg	it has too many values in a row	ມີຄ່າຫຼາຍເກີນໄປໃນແຖວດຽວ
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	ມີ {_1} ເຊິ່ງ VectorCraft ຍັງບໍ່ທັນຮອງຮັບການອ່ານ
+@msg	it has {_1}, which aboeldahab Art doesn't read from it yet	ມີ {_1} ເຊິ່ງ aboeldahab Art ຍັງບໍ່ທັນຮອງຮັບການອ່ານ
 @msg	its objects are nested too deeply	ວັດຖຸຊ້ອນກັນເລິກເກີນໄປ
 @msg	its section ending with `%{end}` doesn't end	ສ່ວນທີ່ລົງທ້າຍດ້ວຍ `%{end}` ບໍ່ສິ້ນສຸດ
-@msg	an image VectorCraft can't read was left out	ຮູບພາບທີ່ VectorCraft ບໍ່ສາມາດອ່ານໄດ້ຖືກຕັດອອກ
+@msg	an image aboeldahab Art can't read was left out	ຮູບພາບທີ່ aboeldahab Art ບໍ່ສາມາດອ່ານໄດ້ຖືກຕັດອອກ
 @msg	an image whose data is cut short was left out	ຮູບພາບທີ່ຂໍ້ມູນຖືກຕັດຂາດຖືກຕັດອອກ
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	ຮູບພາບທີ່ເຊື່ອມໂຍງຈະສະແດງຕົວຢ່າງຄວາມລະອຽດຕ່ຳທີ່ບັນທຶກໃນໄຟລ໌ ຈົນກວ່າຈະພົບໄຟລ໌ຕົ້ນສະບັບ: ກະລຸນາເຊື່ອມໂຍງໃໝ່ໃນແຜງລິ້ງ
 @msg	area type in frames too short for a line of the font it shows in got taller frames ({_1}): their type wouldn't show otherwise	ຂໍ້ຄວາມໃນກອບທີ່ສັ້ນກວ່າໜຶ່ງແຖວຂອງຟອນຖືກຂະຫຍາຍກອບໃຫ້ສູງຂຶ້ນ ({_1}) ບໍ່ດັ່ງນັ້ນຂໍ້ຄວາມຈະບໍ່ສະແດງຜົນ
@@ -3968,7 +3968,7 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	a PostScript error ({name} in `{op}`: {at})	ເກີດຂໍ້ຜິດພາດ PostScript ({name} ໃນ `{op}`: {at})
 @msg	a PostScript error ({name} in `{op}`: {at}), in {procs}	ເກີດຂໍ້ຜິດພາດ PostScript ({name} ໃນ `{op}`: {at}), ທີ່ {procs}
 @msg	a PostScript error ({name})	ເກີດຂໍ້ຜິດພາດ PostScript ({name})
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	ມີການໃຊ້ `{at}` ເຊິ່ງຕົວອ່ານ PostScript ຂອງ VectorCraft ບໍ່ຮູ້ຈັກ
+@msg	it uses `{at}`, which aboeldahab Art's PostScript reader doesn't know	ມີການໃຊ້ `{at}` ເຊິ່ງຕົວອ່ານ PostScript ຂອງ aboeldahab Art ບໍ່ຮູ້ຈັກ
 @msg	the file was read up to an error ({why}): what follows it was left out	ອ່ານໄຟລ໌ໄດ້ຈົນຮອດຈຸດທີ່ເກີດຂໍ້ຜິດພາດ ({why}): ເນື້ອຫາຫຼັງຈາກນັ້ນຖືກຕັດອອກ
 @msg	this file's PostScript couldn't be read ({why}): {what}	ບໍ່ສາມາດອ່ານ PostScript ຂອງໄຟລ໌ນີ້ໄດ້ ({why}): {what}
 @msg	it has no page	ບໍ່ມີໜ້າ
@@ -3983,7 +3983,7 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	its Windows metafile preview was opened instead, which may simplify the art	ເປີດຕົວຢ່າງ Windows metafile ແທນ ເຊິ່ງອາດເຮັດໃຫ້ງານສິລະປະຖືກຫຼຸດລາຍລະອຽດລົງ
 @msg	its preview was placed instead, at screen resolution	ນຳຮູບຕົວຢ່າງມາຈັດວາງແທນ ດ້ວຍຄວາມລະອຽດໜ້າຈໍ
 @msg	shadings of more than 4096 patches or triangles were left out	ການໄລ່ເງົາທີ່ມີຫຼາຍກວ່າ 4096 ແຜ່ນ ຫຼື ສາມຫຼ່ຽມຖືກຕັດອອກ
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	ມີການໃຊ້ `{at}` ເຊິ່ງຕົວອ່ານ PostScript ຂອງ VectorCraft ບໍ່ຮູ້ຈັກ, ໃນ {procs}
+@msg	it uses `{at}`, which aboeldahab Art's PostScript reader doesn't know, in {procs}	ມີການໃຊ້ `{at}` ເຊິ່ງຕົວອ່ານ PostScript ຂອງ aboeldahab Art ບໍ່ຮູ້ຈັກ, ໃນ {procs}
 @msg	the export region is not finite	ພື້ນທີ່ສົ່ງອອກບໍ່ມີຂອບເຂດທີ່ແນ່ນອນ
 @msg	a page out of range	ໜ້າຢູ່ນອກຂອບເຂດ
 @msg	a page's placement is not finite	ຕຳແໜ່ງການຈັດວາງຂອງໜ້າບໍ່ມີຂອບເຂດທີ່ແນ່ນອນ
@@ -3992,10 +3992,10 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	the preview image is empty	ຮູບສະແດງຕົວຢ່າງວ່າງເປົ່າ
 @msg	the thumbnail image is malformed	ຮູບຫຍໍ້ມີຮູບແບບບໍ່ຖືກຕ້ອງ
 @msg	can't encode the document: {0}	ບໍ່ສາມາດເຂົ້າລະຫັດເອກະສານໄດ້: {0}
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	ບໍ່ສາມາດບັນທຶກເປັນເວີຊັນ {0} ໄດ້: VectorCraft ຮອງຮັບການຂຽນເວີຊັນ {MIN_VERSION} ຫາ {VERSION}
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	ໄຟລ໌ເວີຊັນ {0} ໃໝ່ກວ່າເວີຊັນທີ່ VectorCraft ນີ້ຮອງຮັບ ({VERSION})
+@msg	can't save version {0}: aboeldahab Art writes versions {MIN_VERSION} to {VERSION}	ບໍ່ສາມາດບັນທຶກເປັນເວີຊັນ {0} ໄດ້: aboeldahab Art ຮອງຮັບການຂຽນເວີຊັນ {MIN_VERSION} ຫາ {VERSION}
+@msg	file version {0} is newer than this aboeldahab Art supports ({VERSION})	ໄຟລ໌ເວີຊັນ {0} ໃໝ່ກວ່າເວີຊັນທີ່ aboeldahab Art ນີ້ຮອງຮັບ ({VERSION})
 @msg	invalid image data for `{0}`	ຂໍ້ມູນຮູບພາບບໍ່ຖືກຕ້ອງສຳລັບ `{0}`
-@msg	not a VectorCraft file: {0}	ບໍ່ແມ່ນໄຟລ໌ VectorCraft: {0}
+@msg	not an aboeldahab Art file: {0}	ບໍ່ແມ່ນໄຟລ໌ aboeldahab Art: {0}
 @msg	the compressed file unpacks to more than {_1} MB	ໄຟລ໌ທີ່ບີບອັດເມື່ອຂະຫຍາຍອອກຈະມີຂະໜາດເກີນ {_1} MB
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	ໄຟລ໌ເວີຊັນ {0} ບໍ່ສາມາດບີບອັດໄດ້: ມີພຽງເວີຊັນ {COMPRESSED_SINCE} ຂຶ້ນໄປເທົ່ານັ້ນທີ່ສາມາດເປີດໄຟລ໌ບີບອັດໄດ້
 @msg	a bitmap is empty	ບິດແມັບວ່າງເປົ່າ
@@ -4042,7 +4042,7 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	plug-in output: {0}	ຜົນອອກຂອງປລັກອິນ: {0}
 @msg	plug-in parameters: {0}	ພາຣາມິເຕີຂອງປລັກອິນ: {0}
 @msg	plug-in trapped: {0}	ປລັກອິນຖືກດັກຈັບຂໍ້ຜິດພາດ: {0}
-@msg	is not an image VectorCraft reads	ບໍ່ແມ່ນຮູບພາບທີ່ VectorCraft ຮອງຮັບການອ່ານ
+@msg	is not an image aboeldahab Art reads	ບໍ່ແມ່ນຮູບພາບທີ່ aboeldahab Art ຮອງຮັບການອ່ານ
 @msg	not found	ບໍ່ພົບ
 @msg	SVG parse error: {0}	ເກີດຂໍ້ຜິດພາດໃນການແຍກແຍະ SVG: {0}
 @msg	decimals must be {_1}–{_2} (got {_3})	ຕຳແໜ່ງທົດສະນິຍົມຕ້ອງຢູ່ລະຫວ່າງ {_1}–{_2} (ໄດ້ຮັບຄ່າ {_3})
@@ -4203,9 +4203,9 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	no dialog open	ບໍ່ມີກ່ອງຂໍ້ຄວາມເປີດຢູ່
 @msg	no file reader	ບໍ່ມີຕົວອ່ານໄຟລ໌
 @msg	no file writer	ບໍ່ມີຕົວຂຽນໄຟລ໌
-@msg	not a VectorCraft shortcut set (missing `overrides`)	ບໍ່ແມ່ນຊຸດປຸ່ມລັດຂອງ VectorCraft (ຂາດຫາຍ `overrides`)
+@msg	not an aboeldahab Art shortcut set (missing `overrides`)	ບໍ່ແມ່ນຊຸດປຸ່ມລັດຂອງ aboeldahab Art (ຂາດຫາຍ `overrides`)
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	ບໍ່ແມ່ນຊຸດປຸ່ມລັດ: ຂໍ້ຄວາມບໍ່ໄດ້ເລີ່ມຕົ້ນດ້ວຍຊື່ສະແລຊ ແລະ ວົງເລັບປີກກາເປີດ
-@msg	This shortcut file is in a form VectorCraft can't read.	ໄຟລ໌ປຸ່ມລັດນີ້ຢູ່ໃນຮູບແບບທີ່ VectorCraft ບໍ່ສາມາດອ່ານໄດ້.
+@msg	This shortcut file is in a form aboeldahab Art can't read.	ໄຟລ໌ປຸ່ມລັດນີ້ຢູ່ໃນຮູບແບບທີ່ aboeldahab Art ບໍ່ສາມາດອ່ານໄດ້.
 @msg	shortcut for `{k}` must be a string	ປຸ່ມລັດສຳລັບ `{k}` ຕ້ອງເປັນສະຕຣິງຂໍ້ຄວາມ
 @msg	tool shortcuts must be a single key (optionally with Shift)	ປຸ່ມລັດເຄື່ອງມືຕ້ອງເປັນປຸ່ມດຽວ (ອາດໃຊ້ຮ່ວມກັບ Shift ໄດ້)
 @msg	unknown preset (one of {_1})	ບໍ່ຮູ້ຈັກຄ່າຕັ້ງໄວ້ລ່ວງໜ້າ (ໜຶ່ງໃນ {_1})
@@ -4225,13 +4225,13 @@ theme	Appearance	ຮູບລັກສະນະ
 @msg	unknown workspace (one of {_1})	ບໍ່ຮູ້ຈັກພື້ນທີ່ເຮັດວຽກ (ໜຶ່ງໃນ {_1})
 @msg	workspace name can't be empty	ຊື່ພື້ນທີ່ເຮັດວຽກບໍ່ສາມາດປະຫວ່າງໄວ້ໄດ້
 @msg	No fonts are missing in this document	ບໍ່ມີຟອນຂາດຫາຍໃນເອກະສານນີ້
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft ບໍ່ຄົ້ນຫາໃນໂຟນເດີຂອງແອັບອື່ນ ຫຼື ຂອງລະບົບ: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft ບໍ່ຄົ້ນຫາໃນໂຟນເດີທີ່ແບ່ງປັນ ຫຼື ສາທາລະນະໃນໂຟນເດີ Users: {path}
+@msg	aboeldahab Art doesn't search other apps' or the system's folders: {path}	aboeldahab Art ບໍ່ຄົ້ນຫາໃນໂຟນເດີຂອງແອັບອື່ນ ຫຼື ຂອງລະບົບ: {path}
+@msg	aboeldahab Art doesn't search the Shared or Public folder in Users: {path}	aboeldahab Art ບໍ່ຄົ້ນຫາໃນໂຟນເດີທີ່ແບ່ງປັນ ຫຼື ສາທາລະນະໃນໂຟນເດີ Users: {path}
 @msg	{path} is not a folder	{path} ບໍ່ແມ່ນໂຟນເດີ
 @msg	the search couldn't start: try again in a moment	ບໍ່ສາມາດເລີ່ມການຄົ້ນຫາໄດ້: ກະລຸນາລອງໃໝ່ອີກຈັກໜ່ອຍ
 @msg	searching a folder isn't available on the web	ການຄົ້ນຫາໂຟນເດີບໍ່ສາມາດໃຊ້ງານໄດ້ເທິງເວັບ
 @msg	every search thread stopped on an internal error (please report this bug)	ທຸກເທຣດການຄົ້ນຫາຢຸດຕິລົງຍ້ອນຂໍ້ຜິດພາດພາຍໃນ (ກະລຸນາລາຍງານຂໍ້ຜິດພາດນີ້)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	ໂຟນເດີ Fonts ຂອງ VectorCraft ບໍ່ໄດ້ຕັ້ງຄ່າຢູ່ນີ້: ແອັບເດັສທັອບ ແລະ vectorcraft-cli ເປັນຜູ້ກຳນົດ
+@msg	aboeldahab Art's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	ໂຟນເດີ Fonts ຂອງ aboeldahab Art ບໍ່ໄດ້ຕັ້ງຄ່າຢູ່ນີ້: ແອັບເດັສທັອບ ແລະ vectorcraft-cli ເປັນຜູ້ກຳນົດ
 @msg	choose the font files to add	ເລືອກໄຟລ໌ຟອນທີ່ຈະເພີ່ມ
 @msgplural	{n} font file is now in {folder}|{n} font files are now in {folder}	ໄຟລ໌ຟອນ {n} ໄຟລ໌ຕອນນີ້ຢູ່ໃນ {folder} ແລ້ວ
 @msgplural	{n} font file is now in {folder}; {failed} couldn't be added: {reason}|{n} font files are now in {folder}; {failed} couldn't be added: {reason}	ໄຟລ໌ຟອນ {n} ໄຟລ໌ຕອນນີ້ຢູ່ໃນ {folder} ແລ້ວ; ບໍ່ສາມາດເພີ່ມໄດ້ {failed} ໄຟລ໌: {reason}
@@ -4437,7 +4437,7 @@ lighting	Light	ແຫຼ່ງກຳເນີດແສງ
 	Artistic	ສິລະປະ
 	Film Grain…	ເກຣນຟິລ໌ມ…
 	Highlight Area	ພື້ນທີ່ໄຮໄລ້
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	ໄຟລ໌ທີ່ບີບອັດເມື່ອຂະຫຍາຍອອກຈະເກີນຂະໜາດທີ່ VectorCraft ອ່ານໄດ້ (ເອກະສານ {_1} MB, ຮູບພາບລະ {_2} MB)
+@msg	the compressed file unpacks to more than aboeldahab Art reads ({_1} MB of document, {_2} MB per image)	ໄຟລ໌ທີ່ບີບອັດເມື່ອຂະຫຍາຍອອກຈະເກີນຂະໜາດທີ່ aboeldahab Art ອ່ານໄດ້ (ເອກະສານ {_1} MB, ຮູບພາບລະ {_2} MB)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	ເອກະສານໃຫຍ່ເກີນໄປທີ່ຈະບັນທຶກແບບບີບອັດໄດ້ ({0}): ກະລຸນາບັນທຶກໂດຍປິດການບີບອັດ
 @msg	the file stopped being read (please report this bug)	ການອ່ານໄຟລ໌ຢຸດຕິລົງ (ກະລຸນາລາຍງານຂໍ້ຜິດພາດນີ້)
 	Concentric Dividers:	ເສັ້ນແບ່ງວົງມົນຮ່ວມສູນ:

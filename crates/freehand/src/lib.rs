@@ -1,6 +1,6 @@
 //! Reader for Macromedia / Aldus FreeHand drawings (`.fh*`, and FreeHand templates `.ft*`):
 //! the AGD container, the record stream of FreeHand 8 through MX (11), and the subset of the
-//! document model VectorCraft imports.
+//! document model aboeldahab Art imports.
 //!
 //! The byte layout is the one described for this crate (see the README). Nothing here writes
 //! FreeHand files. Product versions older than 8 are recognised and refused.

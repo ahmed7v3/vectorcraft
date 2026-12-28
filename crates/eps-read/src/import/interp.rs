@@ -231,7 +231,7 @@ pub(crate) struct Interp<'a> {
     /// The program is in the legacy Illustrator format: its group operators `u` … `U` (at the top
     /// level, whatever its prolog defines them as) are groups (see the module docs of `import`).
     pub illustrator: bool,
-    /// One of VectorCraft's own writers wrote the program. It writes `Interpolate false` for the
+    /// One of aboeldahab Art's own writers wrote the program. It writes `Interpolate false` for the
     /// document's pixelated images and nothing for the others, so an image without the entry is
     /// smoothed, as it was in the document.
     pub own_writer: bool,
@@ -333,7 +333,7 @@ impl<'a> Interp<'a> {
         // The standard encodings are also instances of the Encoding category, the same arrays
         // (PLRM 3rd ed., §3.9.2 and `findencoding`, <https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf>).
         let encodings = new_dict();
-        let (product, version) = (Shared::new(b"VectorCraft".to_vec()), Shared::new(b"3010".to_vec()));
+        let (product, version) = (Shared::new(b"aboeldahab Art".to_vec()), Shared::new(b"3010".to_vec()));
         let own_strings = [product.clone(), version.clone()];
         let (product, version, revision) = (Obj::Str(product), Obj::Str(version), Obj::Int(1));
         {

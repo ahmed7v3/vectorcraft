@@ -18,7 +18,7 @@
 //! of the box they map from with Distort Appearance on when it matches their bounds with strokes
 //! (`AIDeformArtWidthKey`, `AIDeformArtHeightKey`), the contents (`X=` … `X+`, then
 //! `(AIDeformArtKey)`) and the kind (`AIDeformStyle`: 1 a warp, 2 a mesh, 3 a top object). Then the
-//! distorted art on plain lines, and the plugin's `XP`. VectorCraft writes Keep Stroke Weight
+//! distorted art on plain lines, and the plugin's `XP`. aboeldahab Art writes Keep Stroke Weight
 //! (`VectorCraftKeepStrokeWeight`) when it is on. In files without the key, the reader recognizes
 //! the option by the drawn art. In Edit Contents, the group holds the contents and the dictionary
 //! holds the mesh. If a mesh or top object draws its contents at the right size but in a different
@@ -53,7 +53,7 @@ pub const PLUGIN: &str = "Adobe Deform Plugin"; // brand-ok: the plugin name the
 /// The editing-data key for Keep Stroke Weight.
 pub const KEEP_STROKE_WEIGHT_KEY: &str = "VectorCraftKeepStrokeWeight";
 /// The note for an envelope that keeps its drawn art.
-pub const DRAWN: &str = "an envelope VectorCraft couldn't read as a live envelope comes in as its drawn art";
+pub const DRAWN: &str = "an envelope aboeldahab Art couldn't read as a live envelope comes in as its drawn art";
 /// The note for an envelope of type, which keeps its drawn art with its type hidden (unless the
 /// text document gives the type nothing, which a note of its own then says).
 pub const TYPE_DRAWN: &str = "type in an envelope comes in as the envelope's drawn art, not as editable type";
@@ -90,7 +90,7 @@ pub(crate) const MAX_PAGE_COMPARISONS: usize = 4 * (MAX_CHECKED + MAX_DASH_CHECK
 /// their drawn looks.
 pub const MAX_DASH_CHECKS: usize = 256;
 /// The most that geometry effects make in one reading of a file's editing data to compare objects with
-/// their drawn looks, all its comparisons together ([`EffectWork::work_out`]): VectorCraft's own limit,
+/// their drawn looks, all its comparisons together ([`EffectWork::work_out`]): aboeldahab Art's own limit,
 /// 16 times what they may make of one path. An object that needs more than is left keeps its drawn
 /// look. Data read again, for its color mode say, starts with all of it, as with [`MAX_CHECKED`]: what
 /// an earlier reading spent doesn't keep an object from opening live. Each drawing of an object counts,
@@ -161,7 +161,7 @@ impl CopyChecks {
 
 /// How many copies the visible Transform effects of `appearance` have, on the whole object; each
 /// effect copies what those before it made. One with Transform Objects off counts, though
-/// VectorCraft draws no copy for it: its drawn look may, so it isn't read without a check.
+/// aboeldahab Art draws no copy for it: its drawn look may, so it isn't read without a check.
 pub fn copies(appearance: &Appearance) -> usize {
     copies_by(&appearance.effects)
 }
@@ -292,7 +292,7 @@ fn dash_entries(path: &PathData, pattern: &[f64], aligned: bool) -> usize {
 /// How much one reading of a file's editing data checks objects whose effect moves an opacity mask,
 /// gradients, patterns or other effects along with their outline against their drawn looks (apart
 /// from [`MAX_CHECKED`]): each such object counts once, and so does each object in it that has one
-/// of these or paints under a mask or an effect in it. VectorCraft's own limit. More keep their
+/// of these or paints under a mask or an effect in it. aboeldahab Art's own limit. More keep their
 /// drawn looks.
 pub(crate) const MAX_MOVE_CHECKS: usize = 512;
 /// The fewest pixels an object must ink in a comparison for a fault in it to show
@@ -516,7 +516,7 @@ const PAINTED_SLACK: f64 = 1e-4;
 /// visual bounds. Those are exact for miter joins (a tip counts where the miter limit keeps it) and
 /// round joins, and an upper bound for bevel joins, miters the limit cuts, width profiles and
 /// square-capped dashes; a contour of zero length, which paints nothing in the files' drawn art,
-/// doesn't count, even where VectorCraft draws it as the dot of a round or projecting cap. Effects
+/// doesn't count, even where aboeldahab Art draws it as the dot of a round or projecting cap. Effects
 /// on the type object itself do not count. `None` when nothing in it has bounds.
 fn painted_outlines(outlines: &Node) -> Option<Rect> {
     outlines.children().into_iter().flatten().fold(None, |acc, piece| {
@@ -993,7 +993,7 @@ fn alone(node: &Node, layer: NodeId, shared: &Shared<'_>) -> Document {
 }
 
 /// How many pixels long the lengths that make a stroke what it is ([`WeighedStroke::least`]) must be
-/// where it is compared with its drawn look: VectorCraft's own limit. In a thinner line or a finer
+/// where it is compared with its drawn look: aboeldahab Art's own limit. In a thinner line or a finer
 /// dash pattern, widths or dashes unlike the look's differ too little to tell apart.
 const MIN_WIDTH_PIXELS: f64 = 2.0;
 
@@ -1692,7 +1692,7 @@ pub struct WarpedType {
     pub(super) dashed: Vec<DashedLook>,
     /// How many of [`MAX_DASH_CHECKS`] the layers left for [`Self::dashed`].
     pub(super) dash_checks: usize,
-    /// The objects other than type in the art of opacity masks that VectorCraft may draw a little apart
+    /// The objects other than type in the art of opacity masks that aboeldahab Art may draw a little apart
     /// from their drawn looks, by id, each with that look: those with dashes aligned to corners or a
     /// centered width array, those whose Transform makes copies, images with a Warp or Transforms and groups
     /// with drawn looks put back in them. Whether a mask shows, and so whether the page shows the
@@ -1868,7 +1868,7 @@ impl WarpedType {
             put_type(n, &texts);
             super::clip_by_type(n, &self.type_clips, &typed, &mut |_| ());
         }
-        // A warp that VectorCraft's own warp doesn't draw as its drawn art may still draw as the
+        // A warp that aboeldahab Art's own warp doesn't draw as its drawn art may still draw as the
         // grid the file saves for it: then it opens as a mesh envelope on that grid.
         let on_grid = saved_grid(&obj, &before, &inner, scale);
         // With Distort Appearance, a file's envelope may map its type from its glyphs grown by half

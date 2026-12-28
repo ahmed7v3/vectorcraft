@@ -87,7 +87,7 @@ struct WindowsClipboardFocus;
 #[cfg(any(windows, test))]
 impl egui::plugin::Plugin for WindowsClipboardFocus {
     fn debug_name(&self) -> &'static str {
-        "VectorCraft clipboard focus"
+        "aboeldahab Art clipboard focus"
     }
 
     fn on_end_pass(&mut self, ui: &mut egui::Ui) {
@@ -1029,7 +1029,7 @@ fn generated_pictures_go_to_the_pictures_folder_or_beside_their_records() {
 }
 
 /// The folder of the account list and which Craft apps use it. A copy with `portable` settings keeps the list beside
-/// them, in the folder the other portable Craft apps there use, also where only VectorCraft's own rule finds the copy
+/// them, in the folder the other portable Craft apps there use, also where only aboeldahab Art's own rule finds the copy
 /// portable: by `VectorCraft.portable`, or beside an AppImage.
 fn sign_in_folder(suite: paths::Resolved, portable: Option<std::path::PathBuf>) -> (Option<std::path::PathBuf>, Installation) {
     match (suite.rule, portable.as_deref().and_then(std::path::Path::parent)) {
@@ -1043,8 +1043,8 @@ fn sign_in_folder(suite: paths::Resolved, portable: Option<std::path::PathBuf>) 
 #[test]
 fn a_portable_copy_keeps_its_sign_in_in_its_own_folder() {
     let resolved = |dir: &str, rule| paths::Resolved { dir: Some(dir.into()), rule };
-    let portable = || Some(std::path::PathBuf::from("/usb/VectorCraft/VectorCraftData"));
-    let beside = || Some(std::path::Path::new("/usb/VectorCraft").join(paths::PORTABLE_DIR));
+    let portable = || Some(std::path::PathBuf::from("/usb/aboeldahab Art/VectorCraftData"));
+    let beside = || Some(std::path::Path::new("/usb/aboeldahab Art").join(paths::PORTABLE_DIR));
     assert_eq!(sign_in_folder(resolved("/home/artcraft", paths::Rule::Platform), None), (Some("/home/artcraft".into()), Installation::Shared));
     assert_eq!(sign_in_folder(resolved("/home/artcraft", paths::Rule::Platform), portable()), (beside(), Installation::PortableFolder));
     assert_eq!(sign_in_folder(resolved("/usb/suite", paths::Rule::Portable), portable()), (Some("/usb/suite".into()), Installation::PortableFolder));

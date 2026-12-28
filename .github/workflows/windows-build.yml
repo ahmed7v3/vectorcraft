@@ -1,0 +1,70 @@
+name: Windows build
+
+# Builds aboeldahab Art for Windows on a GitHub-hosted runner and uploads the executables as a
+# downloadable artifact, so no Rust toolchain is needed on your own computer.
+#
+# To use it: fork this repository, open the Actions tab, pick "Windows build" and press
+# "Run workflow". When the run finishes, the artifact "aboeldahab-Art-windows-x64" is at the bottom
+# of the run page. Download it, unzip it, and run vectorcraft.exe.
+#
+# The build recipe mirrors packaging/windows/package.ps1 (stable channel, static C runtime, the
+# icon and VERSIONINFO embedded), so the executables are the same ones that packaging step uses.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      # The stable build, whatever the caller's environment says.
+      VECTORCRAFT_BUILD_CHANNEL: stable
+      VECTORCRAFT_PACKAGED: "1"
+      # Fail, rather than warn, when the icon or the VERSIONINFO cannot be embedded.
+      VECTORCRAFT_REQUIRE_WINRES: "1"
+      # Static C runtime: the executables need no Visual C++ redistributable.
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Rust toolchain rust-toolchain.toml asks for
+        shell: pwsh
+        run: rustup show
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Build the app and the command line
+        run: cargo build --release --locked --target x86_64-pc-windows-msvc -p vectorcraft -p vectorcraft-cli
+
+      - name: Collect the executables
+        shell: pwsh
+        run: |
+          $out = "dist/aboeldahab-Art-windows-x64"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $bin = "target/x86_64-pc-windows-msvc/release"
+          Copy-Item "$bin/vectorcraft.exe" $out
+          Copy-Item "$bin/vectorcraft-cli.exe" $out
+          # Redistributing the binaries needs the licenses and the NOTICE beside them.
+          Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE $out
+          Get-ChildItem $out | Format-Table Name, Length
+
+      - name: Upload the artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aboeldahab-Art-windows-x64
+          path: dist/aboeldahab-Art-windows-x64
+          if-no-files-found: error
+          retention-days: 30

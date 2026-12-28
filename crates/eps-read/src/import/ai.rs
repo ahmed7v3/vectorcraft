@@ -445,8 +445,8 @@ pub(super) fn unread_error<'a>(unread: impl Iterator<Item = &'a String>) -> Stri
     let (ops, other): (Vec<&str>, Vec<&str>) = kinds.into_iter().partition(|k| k.starts_with('`'));
     let mut list: BTreeSet<String> = other.into_iter().map(String::from).collect();
     if !ops.is_empty() {
-        list.insert(format!("operators VectorCraft doesn't know ({})", ops.join(", ")));
+        list.insert(format!("operators aboeldahab Art doesn't know ({})", ops.join(", ")));
     }
     let list: Vec<&str> = list.iter().map(String::as_str).collect();
-    format!("it has {}, which VectorCraft doesn't read from it yet", join_and(&list))
+    format!("it has {}, which aboeldahab Art doesn't read from it yet", join_and(&list))
 }

@@ -230,9 +230,9 @@ pub struct Prefs {
     /// sooner. Off, every key runs on its press and the dialog shows no Hold column.
     pub hold_shortcuts: bool,
     /// Seconds a key with a hold shortcut must stay down before the hold shortcut runs (Hold
-    /// Shortcut Delay, 0.2 to 1.0). VectorCraft's own default, 0.35.
+    /// Shortcut Delay, 0.2 to 1.0). aboeldahab Art's own default, 0.35.
     pub key_hold_delay: f64,
-    /// Escape Deselects (VectorCraft's own, off by default): a plain Escape that has nothing else
+    /// Escape Deselects (aboeldahab Art's own, off by default): a plain Escape that has nothing else
     /// to end (a tool's edit, a drag, a mode, a rotated view or a full screen mode) deselects.
     pub escape_deselects: bool,
     /// With View › Show Bounding Box on, the bounding box stays visible while a drag moves the
@@ -240,17 +240,17 @@ pub struct Prefs {
     /// default), it hides during a move and while a shape is drawn, except that a Selection tool
     /// move with Real-time Drawing off still moves the box.
     pub bounding_box_while_moving_and_drawing: bool,
-    /// General › Keep Bounding Box Square to the Page (VectorCraft's own, off by default): the
+    /// General › Keep Bounding Box Square to the Page (aboeldahab Art's own, off by default): the
     /// bounding box, its handles, the reference point and the tools that act along the box are
     /// square to the page, also after a rotation. Objects keep the angle of their box, so turning
     /// it off shows the turned boxes again.
     pub bounding_box_stays_square: bool,
-    /// General › Repeat › Show a Center Handle on Radial Repeats (VectorCraft's own, off by
+    /// General › Repeat › Show a Center Handle on Radial Repeats (aboeldahab Art's own, off by
     /// default). A selected radial repeat whose radius is above 0 shows a handle at the center of
     /// its circle. A drag that moves the center takes one undo step (`object.repeat.options` with
     /// `center`), and the instance count and radius stay the same.
     pub radial_repeat_center_handle: bool,
-    /// General › Repeat › Select Only the Shapes When Releasing a Repeater (VectorCraft's own, off
+    /// General › Repeat › Select Only the Shapes When Releasing a Repeater (aboeldahab Art's own, off
     /// by default): the default of `object.repeat.release`'s `selectShapesOnly` param. On, Release
     /// selects each Repeater's shapes and leaves its boundary unselected. Off, it selects the
     /// shapes and the boundary, or the group that keeps the Repeater's effects or transparency.
@@ -291,7 +291,7 @@ pub struct Prefs {
     pub ctrl_click_selects_behind: bool,
     pub keep_drawing_tool_during_selection_hold: bool,
     pub zoom_to_selection: bool,
-    /// Selection & Anchor Display › Arrow Keys Nudge Artwork After a Click in the Layers Panel (VectorCraft's own, off
+    /// Selection & Anchor Display › Arrow Keys Nudge Artwork After a Click in the Layers Panel (aboeldahab Art's own, off
     /// by default): a click on a row of the Layers panel leaves the arrow keys with the canvas, where they nudge the
     /// selected art. Off, they move the highlight through the rows. A click there that selects art leaves them with the
     /// canvas either way, and a click after it on the square or circle of a row with no art to select leaves them there
@@ -340,14 +340,14 @@ pub struct Prefs {
     pub baseline_shift_increment: f64,
     pub show_east_asian_options: bool,
     pub show_indic_options: bool,
-    /// Type › Preview Warichu Settings as Values Change (VectorCraft's own, off by default): Warichu
+    /// Type › Preview Warichu Settings as Values Change (aboeldahab Art's own, off by default): Warichu
     /// Settings opens with its Preview box on. The dialog's Preview box writes it back when the
     /// dialog closes.
     pub warichu_preview: bool,
     pub type_selection_by_path_only: bool,
     pub font_names_in_english: bool,
     pub auto_size_area_type: bool,
-    /// Keep Point Type in Place When Changing Alignment (VectorCraft's own, off by default): the
+    /// Keep Point Type in Place When Changing Alignment (aboeldahab Art's own, off by default): the
     /// alignment buttons and shortcuts and the Paragraph panel's Reset Panel move point type so its
     /// longest line stays where it is (`text.setStyle`'s `keepPosition`); off, it stays on its anchor.
     pub keep_point_type_in_place: bool,
@@ -381,7 +381,7 @@ pub struct Prefs {
     /// Numbers Without Units Are Points: a number typed with no unit into a length field in picas
     /// is read in points (on by default; the reference app dims it unless a unit is Picas).
     pub numbers_without_units_are_points: bool,
-    /// Smaller Steps for X, Y, W and H in Large Units (VectorCraft's own, off by default): X, Y, W and H in the
+    /// Smaller Steps for X, Y, W and H in Large Units (aboeldahab Art's own, off by default): X, Y, W and H in the
     /// Transform panel, the Properties panel, the Control bar and Crop Image step by 0.1 in Inches, Centimeters,
     /// Feet, Feet & Inches, Yards and Meters. Off, they step by one whole unit.
     /// The X and Y fields of selected ruler guides and the length fields in Artboard Options
@@ -729,7 +729,7 @@ pub struct Prefs {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub screen_export_presets: Vec<cmd::fileio::ScreenExportPreset>,
     // File Handling (continued)
-    /// Where Save as Template and New from Template start ("" = `Documents/VectorCraft Templates`).
+    /// Where Save as Template and New from Template start ("" = `Documents/aboeldahab Art Templates`).
     pub templates_folder: String,
     /// File Handling → Use System Defaults for Edit Original (#5236): Links panel › Edit Original
     /// opens a linked file in the system's default app for it; off, in the app that made it
@@ -753,7 +753,7 @@ pub struct Prefs {
     /// Preferences dialog field: resetting the preferences keeps it; `webExport.presets.*` edit it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub web_export_presets: Vec<cmd::webexport::WebPreset>,
-    /// The VectorCraft Options a native Save or Save As used last (Preview, Embed ICC Profiles,
+    /// The aboeldahab Art Options a native Save or Save As used last (Preview, Embed ICC Profiles,
     /// Create PDF-Compatible File…; not the artboards it picked, nor Use Compression, which its
     /// preference decides, nor the format version): `file.formatOptions` offers them for a
     /// document not yet saved as a native file. Not a Preferences dialog field.
@@ -831,7 +831,7 @@ pub struct Prefs {
     /// preferences keeps it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub import_matches: Vec<cmd::importmatches::ImportMatch>,
-    /// The values scripts store with `app.preferences` under keys that are not VectorCraft
+    /// The values scripts store with `app.preferences` under keys that are not aboeldahab Art
     /// preferences. Not a Preferences dialog field: it has no [`cmd::prefscmds::PREF_SPECS`] row,
     /// and resetting the preferences keeps it.
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
@@ -949,12 +949,12 @@ impl PartialEq for ScriptPreference {
     }
 }
 
-/// The default Hold Shortcut Delay, in seconds (VectorCraft's own value).
+/// The default Hold Shortcut Delay, in seconds (aboeldahab Art's own value).
 pub const KEY_HOLD_DELAY: f64 = 0.35;
 /// The range of the Hold Shortcut Delay, in seconds.
 pub const KEY_HOLD_DELAY_RANGE: (f64, f64) = (0.2, 1.0);
 
-/// The range of the Convert to Artboards Offset, in points (VectorCraft's own values).
+/// The range of the Convert to Artboards Offset, in points (aboeldahab Art's own values).
 pub const CONVERT_TO_ARTBOARDS_OFFSET_RANGE: (f64, f64) = (-1296.0, 1296.0);
 
 /// The version of the tool settings these preferences write ([`Prefs::tool_settings_version`]).

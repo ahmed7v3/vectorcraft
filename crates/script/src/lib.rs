@@ -1,4 +1,4 @@
-//! What a script of VectorCraft runs with, apart from the documents: its limits, its request, the
+//! What a script of aboeldahab Art runs with, apart from the documents: its limits, its request, the
 //! console, the files it reads and writes, its dialogs and ScriptUI windows, the source maps of its
 //! includes, and the parts of the object model that need no document.
 //!

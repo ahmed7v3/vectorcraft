@@ -139,7 +139,7 @@ fn receive(event: &NSAppleEventDescriptor, reply: &NSAppleEventDescriptor) {
         let request = EventRequest::new(event, sender);
         let queue = STATE.with_borrow(|state| state.queue.clone());
         let sent = queue.is_some_and(|queue| queue.send(request).is_ok());
-        if sent { Ok(answer) } else { Err(EventError::failed("VectorCraft is closing.")) }
+        if sent { Ok(answer) } else { Err(EventError::failed("aboeldahab Art is closing.")) }
     });
     match queued {
         Ok(answer) => {
@@ -167,7 +167,7 @@ pub fn answer() {
             Err(TryRecvError::Empty) => true,
             // The app dropped the event unanswered: its window closed.
             Err(TryRecvError::Disconnected) => {
-                ready.push((*suspended, Err(EventError::failed("VectorCraft is closing."))));
+                ready.push((*suspended, Err(EventError::failed("aboeldahab Art is closing."))));
                 false
             }
         });
@@ -538,7 +538,7 @@ mod tests {
             std::fs::create_dir_all(contents.join("Resources")).unwrap();
             std::fs::write(contents.join("Info.plist"), include_str!("../../../packaging/macos/Info.plist.in")).unwrap();
             std::fs::write(contents.join("Resources/VectorCraft.sdef"), vectorcraft_ui_egui::apple_events::DICTIONARY).unwrap();
-            let program = contents.join("MacOS/VectorCraft");
+            let program = contents.join("MacOS/aboeldahab Art");
             std::fs::copy(std::env::current_exe().unwrap(), &program).unwrap();
             let name = "mac_apple_events::tests::the_apps_handlers_stay_when_the_bundles_dictionary_loads";
             let output = std::process::Command::new(program).args(["--exact", name]).env(IN_BUNDLE, "1").output().unwrap();

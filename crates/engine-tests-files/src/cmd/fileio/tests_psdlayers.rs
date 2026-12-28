@@ -1,6 +1,6 @@
 //! Opening PSD and PSB files with their layers as layers (`document.open`'s `layers` and
 //! `hiddenLayers`): names, visibility, opacity, blend modes, groups, layer masks, clipped layers
-//! and blend modes VectorCraft lacks merged, 16-bit and PSB files, VectorCraft's own PSD export
+//! and blend modes aboeldahab Art lacks merged, 16-bit and PSB files, aboeldahab Art's own PSD export
 //! read back, and damaged files read without a panic. Placing them with their layers as objects
 //! (`file.place`'s `layers` and `hiddenLayers`), and `document.psdInfo`.
 

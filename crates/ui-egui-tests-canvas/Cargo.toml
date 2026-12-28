@@ -3,7 +3,7 @@ name = "vectorcraft-ui-egui-tests-canvas"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft interface tests that use the interface's public API and its test harness: canvas, tools, bars and the clipboard"
+description = "aboeldahab Art interface tests that use the interface's public API and its test harness: canvas, tools, bars and the clipboard"
 publish = false
 
 [lints]

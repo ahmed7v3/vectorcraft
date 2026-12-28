@@ -1,4 +1,4 @@
-//! Placed documents: a VectorCraft document placed linked (`file.place`'s default for one read
+//! Placed documents: an aboeldahab Art document placed linked (`file.place`'s default for one read
 //! from a file), drawn and output as vectors, saved with its preview, checked, updated and
 //! relinked when the file changes, and turned into an editable copy (Break Link, Expand). A PDF
 //! or `.ai` page places the same way.

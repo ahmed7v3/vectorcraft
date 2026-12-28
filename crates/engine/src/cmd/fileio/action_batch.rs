@@ -7,7 +7,7 @@
 //! <https://helpx.adobe.com/illustrator/desktop/automate-visualize-data/automate-actions/batch-options.html>
 //!
 //! The document that the files go into, their place in it, the group for each file, the single undo
-//! step and the choices the option does not work with ([`SameDocument`]) are VectorCraft's own rules.
+//! step and the choices the option does not work with ([`SameDocument`]) are aboeldahab Art's own rules.
 
 #[cfg(not(target_arch = "wasm32"))]
 use std::{
@@ -1673,7 +1673,7 @@ struct DatasetOutput {
 }
 
 /// Lists numbered step outputs and reserves artboard file names for saves with any artboard or
-/// exports with multiple artboards. Per-artboard names count for VectorCraft, template, AI and AIT
+/// exports with multiple artboards. Per-artboard names count for aboeldahab Art, template, AI and AIT
 /// saves unless the step gives `separateArtboards: false`, EPS saves of two or more artboards unless
 /// it gives `useArtboards: false`, and SVG, SVGZ, EPS, raster, DXF, EMF, WMF and AI exports unless
 /// the step writes one file ([`writes_one_file`]). A legacy AI save counts them for two or more

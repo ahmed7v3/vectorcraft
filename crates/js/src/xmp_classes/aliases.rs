@@ -82,7 +82,7 @@ pub(super) fn delete_alias(i: &mut Interp, _: Value, args: &[Value], _: bool) ->
     Ok(Value::Undefined)
 }
 
-/// `XMPMeta.deleteNamespace`: the namespace's aliases go with it. VectorCraft's own rule: a namespace
+/// `XMPMeta.deleteNamespace`: the namespace's aliases go with it. aboeldahab Art's own rule: a namespace
 /// every realm knows stays, since the packets written use some of them.
 pub(super) fn delete_namespace(i: &mut Interp, _: Value, args: &[Value], _: bool) -> JsResult<Value> {
     let what = "XMPMeta.deleteNamespace";

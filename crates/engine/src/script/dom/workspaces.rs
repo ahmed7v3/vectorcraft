@@ -3,7 +3,7 @@
 //! `switchWorkspace` and `deleteWorkspace` take a workspace's name, `resetWorkspace` takes nothing,
 //! and each gives a boolean.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! aboeldahab Art's own rules, which the help page does not state:
 //! - The methods run on a copy of the app's workspaces. The app makes the changes in order once the
 //!   run ends without an error, and a run that fails or is stopped changes no workspace.
 //! - They give `true` when the change can be made and `false`, with nothing changed, when it

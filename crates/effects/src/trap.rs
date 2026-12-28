@@ -27,7 +27,7 @@
 //! colour is the one with the higher CIE lightness (L*); between colours of equal lightness, the
 //! one with less ink.
 //!
-//! Gradients and patterns, by VectorCraft's own rules:
+//! Gradients and patterns, by aboeldahab Art's own rules:
 //!
 //! - A gradient counts as the average of its colors along the shared edge, as they look on white
 //!   paper, so the whole edge between two objects traps one way. A trap that spreads a gradient is
@@ -46,7 +46,7 @@
 //! Behaviour from the public descriptions only:
 //! <https://helpx.adobe.com/illustrator/using/trapping.html> and
 //! <https://helpx.adobe.com/illustrator/using/pathfinder-panel-overview.html> (feature names and
-//! option ranges; the defaults of 0.25 pt, 100% and 40% are VectorCraft's own choices, the pages
+//! option ranges; the defaults of 0.25 pt, 100% and 40% are aboeldahab Art's own choices, the pages
 //! give none).
 
 use std::collections::{BTreeSet, HashSet};

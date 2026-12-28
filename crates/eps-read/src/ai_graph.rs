@@ -25,7 +25,7 @@
 //!
 //! A graph's value axes are given by the axis its series are measured against (`Gy`'s `whichAxis`) and by
 //! `useBothAxis` (`Gd`), which has the axis without series show the other one's values (the
-//! specification's appendix A). What the specification leaves open is VectorCraft's own rule: `useBothAxis`
+//! specification's appendix A). What the specification leaves open is aboeldahab Art's own rule: `useBothAxis`
 //! gives a graph with every series on one axis its value axis on both sides, it shares the values alone and
 //! not the tick marks or the text beside the numbers, and the set values of an axis that isn't shown are
 //! kept with the graph.
@@ -82,7 +82,7 @@ const EDGE: f64 = 0.01;
 const SAME_PIE: f64 = 0.05;
 
 /// How far a pie's center may be from where the graph draws it, as a part of its row's share of the
-/// plot's width across and of the plot's height down. VectorCraft's own limit.
+/// plot's width across and of the plot's height down. aboeldahab Art's own limit.
 const PIE_PLACE: f64 = 0.05;
 
 /// Most values one `Gc` takes.

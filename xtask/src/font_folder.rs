@@ -101,7 +101,7 @@ fn check_program(program: &Path, folder_id: &str, packaged: bool) -> Result<(), 
     let path = program.display();
     let ids = File::open(program).and_then(|file| program_ids(file, 1024 * 1024)).map_err(|e| format!("{path}: {e}"))?;
     if ids.is_empty() {
-        return Err(format!("{path} has no font folder id (built before the font folder, or not a VectorCraft program)"));
+        return Err(format!("{path} has no font folder id (built before the font folder, or not an aboeldahab Art program)"));
     }
     for (id, has_tag) in ids {
         if id == list::EMBEDDED_ID {

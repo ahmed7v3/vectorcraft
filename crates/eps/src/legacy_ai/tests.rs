@@ -676,7 +676,7 @@ fn as_printed(doc: &Document, o: &LegacyAiOptions) -> Document {
     d
 }
 
-/// The legacy `.ai` `bytes` run as a PostScript program (VectorCraft's PostScript reader, with the
+/// The legacy `.ai` `bytes` run as a PostScript program (aboeldahab Art's PostScript reader, with the
 /// file's prolog) draws as `doc`, written with options `o` (its first artboard the file's), prints
 /// ([`as_printed`]): the same art in the same places, in the same colours. Both are drawn in the
 /// color mode the program's page opens in, since a CMYK document draws its colors as inks.
@@ -1647,7 +1647,7 @@ fn radials() -> Document {
 
 /// Every radial gradient instance has its highlight `Bh` (§3.5.5): `0 0 0 0 Bh` when it is at the
 /// center (§3.5.6), on fills, strokes, in groups, compound paths and clipping groups, and an
-/// off-center one within the gradient's circle. Linear instances have none. VectorCraft reads
+/// off-center one within the gradient's circle. Linear instances have none. aboeldahab Art reads
 /// back one linear and at least seven radial gradients, each with its stops, and the circle, the
 /// square and the off-center square in their place.
 #[test]
@@ -2947,7 +2947,7 @@ fn insert_aki_is_warned_as_left_out_of_text() {
 /// Kumi block recorded for later use, `TY` (§15.3.4). A text object with the alignment mark on
 /// some characters also writes `1 TV` before characters without it that come first. The marks read
 /// back on the same characters, and a block closes before its text object ends. Type with neither
-/// mark has neither operator. A file with the mark as `1 Tv`, as VectorCraft wrote it before, still
+/// mark has neither operator. A file with the mark as `1 Tv`, as aboeldahab Art wrote it before, still
 /// opens as horizontal type with the mark.
 #[test]
 fn vertical_roman_and_tate_chu_yoko_are_written_and_read_back() {
@@ -2994,7 +2994,7 @@ fn vertical_roman_and_tate_chu_yoko_are_written_and_read_back() {
     assert_eq!(flags(&read[1].1), [(s("D"), false, false)]);
     let before = text.replacen("1 TV\n", "", 1).replace("0 TV\n", "1 Tv\n").replace("1 TV\n", "0 Tv\n").replace("/TV {pop} bd", "/Tv {pop} bd");
     // The procedure set's name in the header is enough to know such a file by.
-    let no_creator = before.replace("%%Creator: VectorCraft ", "%%Creator: other ");
+    let no_creator = before.replace("%%Creator: aboeldahab Art ", "%%Creator: other ");
     assert_ne!(no_creator, before);
     for file in [&before, &no_creator] {
         let read = texts(&crate::import(file.as_bytes()).unwrap().document);

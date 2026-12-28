@@ -1,4 +1,4 @@
-//! A drawing's objects as VectorCraft art: paths, live rectangles and ellipses, groups, solid and
+//! A drawing's objects as aboeldahab Art art: paths, live rectangles and ellipses, groups, solid and
 //! gradient fills, strokes, and the spot colors they and the text use as swatches. Fills of tiles
 //! are made in [`super::tiles`] and [`super::vector_tiles`].
 
@@ -441,7 +441,7 @@ impl Builder {
             items.push(AppearanceItem::Stroke(self.arrowed_stroke(o, s, &mut path)));
         }
         // Without the winding flag, a curve of several subpaths is filled with holes where they
-        // overlap: VectorCraft's own choice of rule for it.
+        // overlap: aboeldahab Art's own choice of rule for it.
         let rule = if s.nonzero { FillRule::NonZero } else { FillRule::EvenOdd };
         // A clipping container's own loda fades only its own fill and outline, so do not attach a
         // mask to the clip path or to the objects it clips (R93).
@@ -709,7 +709,7 @@ impl Builder {
 /// The uncapped width of an outline in drawing points, using a hairline for a missing width.
 pub(super) fn outline_width(o: &cd::Outline, matrix: &cd::Matrix) -> f64 {
     // An outline scaled with its shape uses the square root of the matrix's area factor (R50).
-    // For unequal axis scales, that width is VectorCraft's own value.
+    // For unequal axis scales, that width is aboeldahab Art's own value.
     let width = if o.scale_with {
         let [a, b, c, d, _, _] = matrix.0;
         o.width * (a * d - b * c).abs().sqrt()

@@ -819,7 +819,7 @@ fn paints_past_the_swatch_limit_paste_without_their_links() {
     assert_eq!(past(spot_fill(0)), (None, vec![Feature::SpotColour]));
 }
 
-/// The format's gray is lightness (0 black, 1 white) and VectorCraft's is ink (0 white, 1 black):
+/// The format's gray is lightness (0 black, 1 white) and aboeldahab Art's is ink (0 white, 1 black):
 /// a payload's dark gray pastes as much ink, and much ink copies as a dark gray.
 #[test]
 fn gray_is_lightness_in_the_format_and_ink_in_vectorcraft() {

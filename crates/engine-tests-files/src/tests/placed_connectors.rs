@@ -1,4 +1,4 @@
-//! Smart Connectors in a placed VectorCraft file: File › Place without Link and Break Link attach
+//! Smart Connectors in a placed aboeldahab Art file: File › Place without Link and Break Link attach
 //! the copy of a connector to the copies of its objects.
 
 use std::sync::Arc;

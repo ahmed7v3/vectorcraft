@@ -1,7 +1,7 @@
 //! Writing metadata as a packet, in the layout `XMPMeta.serialize` is asked for
 //! (<https://extendscript.docsforadobe.dev/scripting-xmp/xmpscript-object-reference/>).
 //!
-//! VectorCraft's own rules: the indents apply to the elements and the comments of a packet and not
+//! aboeldahab Art's own rules: the indents apply to the elements and the comments of a packet and not
 //! to its wrapper, padding goes between the last element and the wrapper's trailer, and a read-only
 //! packet has only the padding asked for. In a [`Value::Other`] an element that holds elements alone
 //! has each of them on a line. One that also holds text, or has an attribute

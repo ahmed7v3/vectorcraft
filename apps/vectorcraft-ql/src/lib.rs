@@ -1,4 +1,4 @@
-//! VectorCraft's macOS Quick Look extensions (#663): the executables of the thumbnail and preview
+//! aboeldahab Art's macOS Quick Look extensions (#663): the executables of the thumbnail and preview
 //! app extensions inside `VectorCraft.app/Contents/PlugIns` (packaging/macos/quicklook).
 //!
 //! What a file shows is decided by `vectorcraft-quicklook` (`crates/quicklook`), the safe read

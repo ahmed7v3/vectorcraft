@@ -467,11 +467,11 @@ fn object_tags_without_an_object_before_them_tag_nothing() {
     }
     for bad in ["(x) (y) XT\n", "/id 3 XT\n", "XT\n"] {
         let err = read(stream7(&layer7("L", &format!("{a}f\n{bad}"))).as_bytes()).unwrap_err();
-        assert!(err.contains("operators VectorCraft doesn't know"), "{bad}: {err}");
+        assert!(err.contains("operators aboeldahab Art doesn't know"), "{bad}: {err}");
     }
     // Outside any layer too.
     let err = read(stream7(&format!("(x) (y) XT\n{}", layer7("L", &format!("{a}f\n")))).as_bytes()).unwrap_err();
-    assert!(err.contains("operators VectorCraft doesn't know"), "{err}");
+    assert!(err.contains("operators aboeldahab Art doesn't know"), "{err}");
 }
 
 /// A filled clipping path's tags are its own, and a clip group's tags after `Q` are the group's.
@@ -2035,7 +2035,7 @@ fn a_palette_pattern_swatch_takes_its_patterns_shown_name() {
     assert!(matches!(&doc.swatch("Dots").unwrap().paint, Paint::Pattern { pattern, .. } if pattern == "Dots"));
 }
 
-/// In data VectorCraft wrote, a pattern swatch's matrix places its pattern by the tile the file
+/// In data aboeldahab Art wrote, a pattern swatch's matrix places its pattern by the tile the file
 /// defines (8 high): twice as large from the tile's upper left corner. That goes for a palette read
 /// for a document that has another pattern of that name, with a higher tile, too. In other data the
 /// swatch is unplaced, as it is when the matrix flattens the pattern.
@@ -2102,8 +2102,8 @@ fn a_gradient_in_a_patterns_definition_is_placed_from_the_canvas() {
 
 /// An image in a pattern's definition is placed by a matrix written about the canvas point of art
 /// space's origin (here 7941, 7941), as the pattern's gradients are, in Illustrator's data and in
-/// VectorCraft's that says so: `[10 0 0 -10 -7941 7921]` spreads its 2 × 2 pixels over the 20 pt
-/// tile, which it would miss by about 7,900 pt read in plain art space. Data VectorCraft wrote
+/// aboeldahab Art's that says so: `[10 0 0 -10 -7941 7921]` spreads its 2 × 2 pixels over the 20 pt
+/// tile, which it would miss by about 7,900 pt read in plain art space. Data aboeldahab Art wrote
 /// before that, and other apps', have the matrix in the tile's own space, `[10 0 0 10 0 20]`.
 #[test]
 fn an_image_in_a_patterns_definition_is_placed_from_the_canvas() {
@@ -2151,7 +2151,7 @@ fn an_image_in_a_patterns_definition_is_placed_from_the_canvas() {
 /// @yoriswind's cases from #10321: an embedded or linked image in a pattern's tile, under creators
 /// with and without the mark, with no `%%Creator` and with no template box. Under this template box
 /// the canvas point of art space's origin is (7860, 8559). Written about it, as Illustrator writes
-/// it (`[2 1 1 -3 -7855 8566]`), and in the tile's own space, as VectorCraft's earlier saves did
+/// it (`[2 1 1 -3 -7855 8566]`), and in the tile's own space, as aboeldahab Art's earlier saves did
 /// (`[2 -1 1 3 5 -7]`), the image's pixel (0, 0) lands at (5, 7) in the pattern's y-down space,
 /// (2, 0) at (9, 9) and (0, 1) at (4, 10). Without a template box, or from a creator the reader
 /// doesn't take that way, the matrix is read in the tile's own space.
@@ -4908,7 +4908,7 @@ fn ai_variable_library_state() {
     let (vars, _) = read_library(&sample_variable_sets("none", &[]));
     assert!(!vars.locked);
     assert_eq!(vars.active_dataset.as_deref(), Some("ds_two"));
-    // A lock VectorCraft doesn't know reads as unlocked, with a note.
+    // A lock aboeldahab Art doesn't know reads as unlocked, with a note.
     let (vars, notes) = read_library(&sample_variable_sets("everything", &[]));
     assert!(!vars.locked);
     assert_eq!(notes, [partly_read(1)]);
@@ -5081,7 +5081,7 @@ fn ai_variable_library_edge_cases() {
         var("  ", "textcontent"),
         var(&"n".repeat(256), "textcontent"),
         xml_node(1, "variable", XmlValue::Str(""), &[("varName", XmlValue::Bool(true))], &[]),
-        // A trait VectorCraft doesn't know: unknown kind.
+        // A trait aboeldahab Art doesn't know: unknown kind.
         var("Fancy", "sparkle"),
         var("Shown", "visibility"),
         var("File", "fileref"),
@@ -6207,11 +6207,11 @@ fn images_with_alpha_channels() {
     assert!(art(&r.doc).is_empty() && r.warnings.iter().any(|w| w.contains("cut short")));
 }
 
-/// Editing data `data` opens without its one image and with the warning "an image VectorCraft can't read was left out" once.
+/// Editing data `data` opens without its one image and with the warning "an image aboeldahab Art can't read was left out" once.
 fn image_left_out_with_a_warning(data: &[u8]) {
     let r = read(data).unwrap();
     assert!(art(&r.doc).is_empty(), "{:#?}", art(&r.doc));
-    let left_out = r.warnings.iter().filter(|w| *w == "an image VectorCraft can't read was left out").count();
+    let left_out = r.warnings.iter().filter(|w| *w == "an image aboeldahab Art can't read was left out").count();
     assert_eq!(left_out, 1, "{:?}", r.warnings);
 }
 
@@ -6358,7 +6358,7 @@ fn a_version_7_linked_image_without_its_file_name_is_left_out_with_a_warning() {
         let a = art(&r.doc);
         assert_eq!(a.len(), body.matches(" XI\n").count(), "{what}: {:?}", r.warnings);
         assert!(a.iter().all(|n| matches!(&n.kind, NodeKind::Image(im) if im.link.is_none())), "{what}: the embedded images only");
-        let left_out = r.warnings.iter().filter(|w| *w == "an image VectorCraft can't read was left out").count();
+        let left_out = r.warnings.iter().filter(|w| *w == "an image aboeldahab Art can't read was left out").count();
         assert_eq!(left_out, 1, "{what}: {:?}", r.warnings);
         assert!(!r.warnings.iter().any(|w| w == read::LINKED_PLACEHOLDERS), "{what}: {:?}", r.warnings);
     }
@@ -8167,7 +8167,7 @@ fn art_in_an_unknown_dictionary_is_noted() {
 fn art_in_an_unknown_dictionary_in_an_opacity_mask_is_unread() {
     let square = format!("{RED}{}f\n", rect_path(0.0, 0.0, 10.0, 10.0));
     let mask = format!("/ArtDictionary :\n/Mask :\nX=\n{square}/ArtFrob :\nX=\n{square}X+\n;\nX+\n(Art) ,\n1 /Bool (Linked) ,\n; (AI9_Mask) ,\n;\n");
-    let kind = "art in a part of the file that VectorCraft doesn't know (`ArtFrob`)";
+    let kind = "art in a part of the file that aboeldahab Art doesn't know (`ArtFrob`)";
     let masked = format!("{square}{}", on_hidden_lines(&mask));
     let e = read(stream(&layer(&masked)).as_bytes()).unwrap_err();
     assert!(e.contains(kind), "{e}");
@@ -8375,7 +8375,7 @@ fn legacy_type_in_a_cjk_font_decodes_by_its_cmap() {
         ("UniGB-UTF8-H", "\\357\\277\\275\\377\\344\\270\\255", "\u{fffd}中"),
         ("UniJIS-UTF32-H", "\\000\\000e\\345", "日"),
         ("UniAKR-UTF16-H", "\\254\\000", "가"),
-        // CMaps VectorCraft doesn't carry: read with the nearest carried one, row-and-cell codes in
+        // CMaps aboeldahab Art doesn't carry: read with the nearest carried one, row-and-cell codes in
         // their EUC form (中 is 0x5650 in GB 2312, 한 0x4751 in KS X 1001), or byte by byte.
         ("78-RKSJ-H", "\\223\\372", "日"),
         ("RKSJ-V", "\\223\\372", "日"),
@@ -8404,7 +8404,7 @@ fn legacy_type_in_a_cjk_font_decodes_by_its_cmap() {
     assert_ne!(texts[cases.len() + 1].runs[0].style.font_style, test.1, "`UniFoo` is not a character collection");
 }
 
-/// Legacy type in a font whose CMap is read with the nearest one VectorCraft carries warns once
+/// Legacy type in a font whose CMap is read with the nearest one aboeldahab Art carries warns once
 /// that it may show other characters, unless it is hidden on `%_` lines or the nearest CMap gives
 /// the same characters.
 #[test]
@@ -8921,7 +8921,7 @@ fn legacy_type_keeps_its_spacing_hanging_punctuation_and_hyphenation() {
     assert_eq!(texts[1].para_at(0), two);
 }
 
-/// `Tg` (§15.3.4) turns binding punctuation on (1 and 3) or off (0 and 2); VectorCraft opens it on
+/// `Tg` (§15.3.4) turns binding punctuation on (1 and 3) or off (0 and 2); aboeldahab Art opens it on
 /// as Burasagari's Force setting. Each paragraph of point type and area type keeps the value in
 /// force at its first character, and it lasts into the next text object.
 #[test]
@@ -8947,7 +8947,7 @@ fn legacy_type_keeps_its_binding_punctuation() {
     assert_eq!(texts[0].para_at(0).burasagari, Burasagari::Forced, "area type");
 }
 
-/// `Tg` (§15.3.4) turns the repeat character on (2 and 3) or off (0 and 1), which VectorCraft opens
+/// `Tg` (§15.3.4) turns the repeat character on (2 and 3) or off (0 and 1), which aboeldahab Art opens
 /// as Kurikaeshi Moji Shori: with it on, a repeat mark that starts a line is laid out as the character
 /// it repeats. Each paragraph keeps the value in force at its first character, and it lasts into
 /// the next text object.
@@ -9672,7 +9672,7 @@ fn legacy_tab_stops_copied_into_paragraphs_are_capped() {
     assert!(paras[..1024].iter().all(|p| p.tabs.len() == 1024));
     assert!(paras[1024..].iter().all(|p| p.tabs.is_empty()));
     assert_eq!((paras[2046].justify, paras[2047].justify), (vectorcraft_doc::Justify::Left, vectorcraft_doc::Justify::Center));
-    assert_eq!(r.warnings, ["tab stops past VectorCraft's limits were left out"]);
+    assert_eq!(r.warnings, ["tab stops past aboeldahab Art's limits were left out"]);
 }
 
 /// `Te` (end render, §22.6) reads in a text object with no operands and with four, inside a tab
@@ -12448,12 +12448,12 @@ fn legacy_linked_area_frames_cap_their_copied_tab_stops() {
     let stops: Vec<usize> = frames.iter().map(|(_, f)| f.para_at(0).tabs.len()).collect();
     assert_eq!(stops.iter().filter(|&&n| n == 1024).count(), 1025);
     assert_eq!(stops.iter().filter(|&&n| n == 0).count(), 3071);
-    assert_eq!(r.warnings, ["tab stops past VectorCraft's limits were left out"]);
+    assert_eq!(r.warnings, ["tab stops past aboeldahab Art's limits were left out"]);
 }
 
 /// The warning when linked areas are left out.
-const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past VectorCraft's limits were left out";
-const STYLES_LEFT_OUT: &str = "fonts, kerning, dashes, patterns and swatch links of type past VectorCraft's limits were left out";
+const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past aboeldahab Art's limits were left out";
+const STYLES_LEFT_OUT: &str = "fonts, kerning, dashes, patterns and swatch links of type past aboeldahab Art's limits were left out";
 const DIRECTION_CHANGE_LEFT_OUT: &str = "type that changes writing direction inside a text object opens in the direction of its first character";
 
 /// The frames of linked areas times the characters of their story are kept to the reader's
@@ -13380,7 +13380,7 @@ fn a_symbol_defined_in_art_space_comes_in_as_one_defined_in_its_own_space() {
 }
 
 /// A layer's art starts from the default transparency: an object that writes none of its own, as a
-/// placed file does, doesn't take that of the last object of the layer before it. VectorCraft's data
+/// placed file does, doesn't take that of the last object of the layer before it. aboeldahab Art's data
 /// leaves out an `Xy` that the layer before set, so there the state goes on.
 #[test]
 fn a_layers_first_object_does_not_take_the_transparency_of_the_layer_before() {
@@ -13392,7 +13392,7 @@ fn a_layers_first_object_does_not_take_the_transparency_of_the_layer_before() {
     let look = |n: &Node| (n.opacity, n.blend, n.knockout_shape);
     let faded = (0.5, BlendMode::Multiply, true);
     let plain = (1.0, BlendMode::Normal, false);
-    for (what, data, want) in [("another program's", &file, plain), ("VectorCraft's", &own, faded)] {
+    for (what, data, want) in [("another program's", &file, plain), ("aboeldahab Art's", &own, faded)] {
         let doc = read(data.as_bytes()).unwrap_or_else(|e| panic!("{what}: {e}")).doc;
         let [first, second] = doc.layers.as_slice() else { panic!("{what}: {:#?}", doc.layers) };
         assert_eq!(look(&first.children().unwrap()[0]), faded, "{what}: the instance");
@@ -13485,7 +13485,7 @@ fn a_mesh_in_a_symbols_art_is_placed_from_the_canvas() {
 #[test]
 fn an_envelope_in_a_symbols_art_is_read_from_the_canvas() {
     // An envelope's grid in a symbol's art is read in the space a gradient mesh's corners are read
-    // in there. A grid and contents written in the symbol's own space, as earlier VectorCraft builds
+    // in there. A grid and contents written in the symbol's own space, as earlier aboeldahab Art builds
     // wrote them, don't meet there: the envelope opens as the art it draws.
     let drawn = format!("{RED}{}f\n", rect_path(30.0, 10.0, 170.0, 90.0));
     let env = envelope_of(&straight_mesh(1, 1, (120.0, 60.0)), ENVELOPE_KEYS, &envelope_content(), 2, &drawn);
@@ -13733,7 +13733,7 @@ fn a_dynamic_symbols_instance_keeps_its_changes() {
     assert_eq!((one.len(), one[0].path.len(), one[0].opacity), (1, 0, Some(0.5)));
 }
 
-/// Changes VectorCraft wrote stay on the parts that another app's changes to the same instance
+/// Changes aboeldahab Art wrote stay on the parts that another app's changes to the same instance
 /// don't name, and go from those they name.
 #[test]
 fn changes_vectorcraft_wrote_stay_on_the_parts_another_app_leaves() {
@@ -14558,7 +14558,7 @@ fn art_that_loses_its_mixed_inks_is_noted() {
     assert!(!r.mixed_inks, "a placed EPS with included bytes: {:?}", r.warnings);
 }
 
-/// `data` ([`stream`]) in RGB with the ICC profile `icc` in its document data. `own`: VectorCraft
+/// `data` ([`stream`]) in RGB with the ICC profile `icc` in its document data. `own`: aboeldahab Art
 /// wrote it, and does it say that its images are in the profile?
 fn with_icc(data: &[u8], icc: &[u8], own: Option<bool>) -> Vec<u8> {
     let mut encoded = String::new();
@@ -14591,7 +14591,7 @@ fn shown_images(doc: &Document) -> Vec<String> {
 
 /// The samples of an RGB image are numbers in the document's profile, so the image carries that
 /// profile, with the same pixels: on a layer, reduced, in a pattern's tile and in a symbol's art.
-/// An image in data VectorCraft wrote does when the data says so, as its older data can have sRGB
+/// An image in data aboeldahab Art wrote does when the data says so, as its older data can have sRGB
 /// samples. An image beside sRGB, and one that isn't RGB, stay as they are.
 #[test]
 fn rgb_images_carry_the_profile_the_document_is_tagged_with() {
@@ -14619,8 +14619,8 @@ fn rgb_images_carry_the_profile_the_document_is_tagged_with() {
         ("reduced", &large, None, DISPLAY_P3, true),
         ("in a pattern", &pattern, None, DISPLAY_P3, true),
         ("in a symbol", &symbol, None, DISPLAY_P3, true),
-        ("VectorCraft's, said to be in the profile", &rgb, Some(true), DISPLAY_P3, true),
-        ("VectorCraft's, not said to be in it", &rgb, Some(false), DISPLAY_P3, false),
+        ("aboeldahab Art's, said to be in the profile", &rgb, Some(true), DISPLAY_P3, true),
+        ("aboeldahab Art's, not said to be in it", &rgb, Some(false), DISPLAY_P3, false),
         ("beside sRGB", &rgb, None, SRGB, false),
         ("gray", &gray, None, DISPLAY_P3, false),
     ] {
@@ -15658,7 +15658,7 @@ fn an_undefined_highlight_is_a_gradient_without_one() {
 #[test]
 fn an_undefined_number_anywhere_else_is_still_an_operator_the_reader_doesnt_know() {
     let err = read(stream(&layer(&format!("{RED}-- 5 m\n0 10 L\n10 10 L\nf\n"))).as_bytes()).unwrap_err();
-    assert!(err.contains("operators VectorCraft doesn't know (`--`)"), "{err}");
+    assert!(err.contains("operators aboeldahab Art doesn't know (`--`)"), "{err}");
 }
 
 #[test]
@@ -19043,7 +19043,7 @@ fn a_path_with_an_effect_on_its_fill_in_a_brushs_art_stays_the_drawn_outline() {
 
 /// Only a Stroke Style filter's widths written as one centered array are held to the drawn look, and
 /// come in as it where it draws something else.
-/// A Stroke Offset stroke and widths written for each side, as VectorCraft saves them, stay live.
+/// A Stroke Offset stroke and widths written for each side, as aboeldahab Art saves them, stay live.
 #[test]
 fn only_centered_widths_on_a_plain_stroke_come_in_as_the_drawn_outline() {
     // GUARDS: every stroke with a profile went to its drawn look, so a Stroke Offset stroke and the
@@ -19151,7 +19151,7 @@ fn each_pathfinder_operation_on_a_group_draws_as_vectorcraft_draws_it() {
         };
         assert_eq!(e.params, params, "{command}");
         assert!(!r.warnings.iter().any(|w| w.contains("drawn look")), "{command}: {:?}", r.warnings);
-        // The same squares in a group made in VectorCraft, with the effect of that operation.
+        // The same squares in a group made in aboeldahab Art, with the effect of that operation.
         let square = |m: &Arc<Node>| {
             let bounds = m.geometric_bounds().unwrap();
             Arc::new(Node::path(m.id, craft_geom::shapes::rectangle(bounds), vectorcraft_doc::Appearance::basic(fill(m), Paint::None, 0.0)))
@@ -19202,7 +19202,7 @@ fn a_group_with_other_pathfinder_options_keeps_its_members_and_the_options() {
 }
 
 /// A Pathfinder effect listed after the stack of the group's chain applies after its paint, for the
-/// operations that draw another way there. In VectorCraft's own data one without a `DisplayString`,
+/// operations that draw another way there. In aboeldahab Art's own data one without a `DisplayString`,
 /// as earlier versions wrote each, applies to the members.
 #[test]
 fn a_pathfinder_effect_after_the_stack_applies_after_the_paint() {
@@ -19668,7 +19668,7 @@ fn an_object_with_a_free_distort_to_any_corners_comes_in_as_itself_with_it_live(
 }
 
 /// A Scribble's `Angle` turns its lines counterclockwise from level: at 30 they rise to the right, as
-/// in the file's drawn look. Data VectorCraft wrote before its header said so has the angle clockwise.
+/// in the file's drawn look. Data aboeldahab Art wrote before its header said so has the angle clockwise.
 #[test]
 fn a_scribbles_lines_rise_to_the_right_at_a_positive_angle() {
     // One line across the 40 × 30 rectangle.
@@ -20828,7 +20828,7 @@ fn an_object_with_copies_read_for_its_locks_keeps_its_drawn_look() {
 #[test]
 fn twist_and_a_scaling_transform_are_read_only_where_their_outline_is_known() {
     // GUARDS: Twist was read on strokes, and Transform scaling a stroked object, where the outline
-    // VectorCraft draws hasn't been checked.
+    // aboeldahab Art draws hasn't been checked.
     let object = |hidden: &str| {
         format!("0 Ae\nu\n{RED}{}f\nU\n%_Bb\n%_{}f\n%_0 BB\n1 (Bent) XW\n", rect_path(16.0, 16.0, 64.0, 54.0), hidden.replace('\n', "\n%_"))
     };
@@ -21493,7 +21493,7 @@ pub(super) fn envelope_content() -> String {
 }
 
 /// What envelope `kind` draws of [`envelope_content`]: the rectangle's edges, many points to a
-/// side, mapped as VectorCraft maps them, as a red path in art space.
+/// side, mapped as aboeldahab Art maps them, as a red path in art space.
 pub(super) fn drawn_content(kind: &vectorcraft_doc::live::EnvelopeKind) -> String {
     let rect = Rect::new(40.0, 20.0, 160.0, 80.0);
     drawn_box(kind, rect, rect)
@@ -21848,7 +21848,7 @@ fn a_top_object_envelope_opens_live_with_its_outline() {
 
 /// A top object whose saved grid has three patches across, its top edge one curve split into
 /// thirds, maps its contents along that one curve. In this synthetic file the drawn art is drawn by
-/// VectorCraft's own map of the unsplit curve, so the envelope opens live only when the split side
+/// aboeldahab Art's own map of the unsplit curve, so the envelope opens live only when the split side
 /// maps the same way, and the contents' first quarter ends a quarter of the way along the curve.
 #[test]
 fn a_top_object_whose_top_is_one_curve_split_in_thirds_opens_live() {
@@ -24360,7 +24360,7 @@ fn a_blend_on_a_large_canvas_is_live_where_its_steps_stay_as_many() {
     let mut s = structure(&large(&near), false);
     let blend = art(&s.doc).into_iter().next().expect("an object");
     assert!(matches!(blend.kind, NodeKind::Blend { .. }), "{:?} {:?}", blend.kind, s.warnings);
-    // In an opacity mask it is held to the size that mask is drawn at: in data VectorCraft wrote, one
+    // In an opacity mask it is held to the size that mask is drawn at: in data aboeldahab Art wrote, one
     // that doesn't move with its object is at its own size, unless it is marked as compact.
     for (own_size, linked, compact, back) in
         [(false, true, false, true), (false, false, false, true), (true, true, false, true), (true, false, false, false), (true, false, true, true)]
@@ -24659,7 +24659,7 @@ fn a_blend_in_the_look_of_warped_type_keeps_its_drawn_steps_on_a_larger_page() {
 
 /// A blend in a symbol's definition is live where it makes as many steps at the scale the symbols are
 /// drawn at, and otherwise the steps the file draws. Read at the size the file writes it at, it is
-/// live, whatever scale the file declares. A symbol VectorCraft wrote is at its own size.
+/// live, whatever scale the file declares. A symbol aboeldahab Art wrote is at its own size.
 #[test]
 fn a_blend_in_a_symbol_is_live_where_its_steps_stay_as_many() {
     use vectorcraft_doc::live::BlendSpacing;
@@ -24698,7 +24698,7 @@ fn a_blend_in_a_symbol_is_live_where_its_steps_stay_as_many() {
     }
 }
 
-/// The symbols of data VectorCraft wrote are at their own size: a blend in one stays live when the page
+/// The symbols of data aboeldahab Art wrote are at their own size: a blend in one stays live when the page
 /// is ten times as large as the layers, with no note, where the blend of a symbol that is drawn larger
 /// too becomes its drawn steps.
 #[test]
@@ -26031,7 +26031,7 @@ fn a_files_brushes_come_in_with_their_values_in_the_panels_order() {
     let lib = vectorcraft_brush::library(&r.doc);
     let names: Vec<&str> = lib.iter().map(|b| b.name.as_str()).collect();
     assert_eq!(names, ["Mop", "Nib", "Spray", "Ribbon"], "{:?}", r.warnings);
-    assert!(r.warnings.iter().any(|w| w == "brushes VectorCraft can't read yet were left out of the Brushes panel (1)"), "{:?}", r.warnings);
+    assert!(r.warnings.iter().any(|w| w == "brushes aboeldahab Art can't read yet were left out of the Brushes panel (1)"), "{:?}", r.warnings);
     use vectorcraft_brush::{BrushKind, Variation};
     let BrushKind::Calligraphic(c) = brush_named(&lib, "Nib") else { panic!("calligraphic") };
     assert_eq!((c.angle, c.roundness, c.size), (-10.0, 50.0, 4.0));
@@ -26217,7 +26217,7 @@ fn a_pattern_brush_with_settings_that_arent_read_is_noted() {
         r.warnings.iter().find(|w| w.contains("settings")).cloned()
     };
     let note = |numbers: &str, corner: &str| read_note(&format!("2 / Post art/ {corner}/ / / / 0 0/ 0 1 /  {numbers}"));
-    let noted = Some("Pattern brushes came in without the settings VectorCraft can't read yet (1)".to_string());
+    let noted = Some("Pattern brushes came in without the settings aboeldahab Art can't read yet (1)".to_string());
     assert_eq!(read_note("2 / Post art/ / / / / 3 2/ 0 1 /  1 0 0.5 0 1 0 0 0 0.5 0.5 0 0 0 0 0"), noted, "a field that isn't known");
     assert_eq!(read_note("1 / Post art/ / / / / 0 1 /  1 0 0.5 0 1 0 0 0"), None, "the older form doesn't have that field");
     assert_eq!(read_note("2 / Post art/ / / / / 0 0/ 0 1 / 3/  1 0 0.5 0 1 0 0 0 0.5 0.5 0 0 0 0 0"), noted, "a field past the newer form's");
@@ -26634,7 +26634,7 @@ fn a_brush_that_cant_be_read_leaves_the_layers_and_other_brushes() {
     assert!(r.warnings.iter().any(|w| w.ends_with("Brushes panel (6)")), "{:?}", r.warnings);
 }
 
-/// Files with brush objects and no brushes VectorCraft reads get an empty list, not the defaults.
+/// Files with brush objects and no brushes aboeldahab Art reads get an empty list, not the defaults.
 #[test]
 fn a_file_whose_brushes_are_all_left_out_has_none() {
     let r = read_ok(&format!("{}{}", plugin_object(PATTERN_BRUSH, "Fence", FENCE), layer("")));
@@ -28653,7 +28653,7 @@ fn art_brushed_paths_over_the_reshaping_limit_leave_work_for_later_paths() {
 
 /// An Art brushed path keeps its drawn look when the brush wouldn't draw it the way the file does:
 /// its settings are ones no stroke has or draw something else than its look, the brush's are ones
-/// VectorCraft doesn't draw as the file does, its art isn't read, or the brush isn't one the panel
+/// aboeldahab Art doesn't draw as the file does, its art isn't read, or the brush isn't one the panel
 /// keeps.
 #[test]
 fn an_art_brushed_path_the_brush_cant_draw_keeps_its_drawn_look() {
@@ -28735,7 +28735,7 @@ fn an_art_brushed_path_the_brush_cant_draw_keeps_its_drawn_look() {
         ("art not read", plugin_object(ART_BRUSH, "Ribbon", RIBBON), plain_style.clone()),
         ("no such brush", good.clone(), art_style("Other", 1.0, STRETCHED, "")),
     ];
-    // The brush's own settings, which the path shares, but VectorCraft doesn't draw as the file does.
+    // The brush's own settings, which the path shares, but aboeldahab Art doesn't draw as the file does.
     let own = [
         ("both brush and path: tints and shades, the look in other colors", &[(0, "2")][..]),
         ("both: hue shift", &[(0, "3")]),
@@ -29338,7 +29338,7 @@ fn a_graphs_settings_paint_nothing_and_its_drawn_art_paints_as_usual() {
 fn graph_operators_outside_a_graph_are_unknown() {
     for stray in ["Gs\n", "Go\n", "1 2 Gc\n"] {
         let err = read(stream7(&layer7("L", &format!("{}{stray}", rect_path(0.0, 0.0, 5.0, 5.0)))).as_bytes()).unwrap_err();
-        assert!(err.contains("operators VectorCraft doesn't know"), "{stray}: {err}");
+        assert!(err.contains("operators aboeldahab Art doesn't know"), "{stray}: {err}");
     }
     for (stray, op) in [("%_2 0 0 0 Go\n", "`Go`"), ("%_GS\n", "`GS`"), ("%_1 2 Gc\n", "`Gc`")] {
         let r = read(stream7(&layer7("L", &format!("{}f\n{stray}", rect_path(0.0, 0.0, 5.0, 5.0)))).as_bytes()).unwrap();

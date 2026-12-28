@@ -1,4 +1,4 @@
-//! The editing data written, then read back by VectorCraft's own reader ([`crate::ai_alone`]).
+//! The editing data written, then read back by aboeldahab Art's own reader ([`crate::ai_alone`]).
 
 use std::sync::Arc;
 
@@ -30675,7 +30675,7 @@ fn images_keep_their_transforms_and_the_effects_beside_them() {
     }
 }
 
-/// A Gaussian Blur before what VectorCraft draws before it, or in a way the file doesn't, isn't
+/// A Gaussian Blur before what aboeldahab Art draws before it, or in a way the file doesn't, isn't
 /// written on an image, and the save warns: before a Transform that scales more one way than the
 /// other, that makes copies of an image with a linked opacity mask or that scales the blur past the
 /// largest radius drawn, and a Warp.
@@ -30856,7 +30856,7 @@ fn an_image_whose_transform_draws_otherwise_than_its_look_keeps_its_look() {
 }
 
 /// An image opens as its drawn look where the file's Gaussian Blur before a Transform isn't one
-/// VectorCraft draws in that order: with the opacity mask of an image with copies linked in the file,
+/// aboeldahab Art draws in that order: with the opacity mask of an image with copies linked in the file,
 /// or the blur made so large there that the Transform scales it past the largest radius drawn. A blur
 /// scaled to just that radius is kept, at a raster effects resolution that rounds it in the file.
 #[test]
@@ -36953,7 +36953,7 @@ fn variable_font_instances_name_their_design_space() {
 /// Type in a static font whose PostScript name is also an installed variable font's named
 /// instance's names that instance's design vector and the variable font's version: the app that
 /// opens the file takes the name for the instance, and without them sets the variable font's
-/// default instance (#6756). VectorCraft's reader takes that record for the variable face, so the
+/// default instance (#6756). aboeldahab Art's reader takes that record for the variable face, so the
 /// save reports the change. A run that selects the static font's version keeps its static face,
 /// without a design vector or a loss warning.
 #[test]
@@ -37556,7 +37556,7 @@ fn same_envelope_kind(want: &vectorcraft_doc::live::EnvelopeKind, got: &vectorcr
 }
 
 /// A PDF-compatible `.ai`'s editing data keeps a warp, a mesh and a top object envelope live, with
-/// Edit Contents off and on: VectorCraft's reader opens each as the same envelope, its contents,
+/// Edit Contents off and on: aboeldahab Art's reader opens each as the same envelope, its contents,
 /// Fidelity, Edit Contents, Envelope Options and shape as saved, and its name, the drawn art saved
 /// with it drawing as the envelope does.
 #[test]
@@ -39605,7 +39605,7 @@ fn same_top_object_patch(a: &vectorcraft_doc::live::EnvelopeKind, b: &vectorcraf
 /// A top object whose top and bottom sides have different numbers of segments is written live, its
 /// side with fewer segments split into as many as the side across from it has, with Edit Contents off
 /// and on: two straight segments over one straight one, three over one, and two over one curve.
-/// VectorCraft's reader opens it as a top object with its corners on the same four points, the same
+/// aboeldahab Art's reader opens it as a top object with its corners on the same four points, the same
 /// patch, contents, Fidelity, Edit Contents and Envelope Options, and saved again it opens the same.
 #[test]
 fn a_top_object_with_uneven_sides_is_read_back_live() {

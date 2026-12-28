@@ -11,7 +11,7 @@ include!("../../tests/support/panels/actions/tests_recorded.rs");
 
 /// Load Actions… brings in each step recorded with values that has a reader, found by its internal
 /// name whatever its label, as the command and params that its values stand for. The set saves to
-/// VectorCraft's own file and loads back the same.
+/// aboeldahab Art's own file and loads back the same.
 #[test]
 fn recorded_steps_come_in_with_their_values() {
     let full_stroke = vec![

@@ -3,7 +3,7 @@ name = "vectorcraft-engine-tests-draw"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft engine tests that use only the engine's public API: paths, shapes, transforms and perspective"
+description = "aboeldahab Art engine tests that use only the engine's public API: paths, shapes, transforms and perspective"
 publish = false
 
 [lints]

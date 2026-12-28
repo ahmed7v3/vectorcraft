@@ -2,7 +2,7 @@
 //! [`read_file`].
 //!
 //! A file gives every pair of its 16 classes of characters the space the set does, also the space
-//! that the set's base preset gives a pair without a rule. Its classes are not VectorCraft's: a few
+//! that the set's base preset gives a pair without a rule. Its classes are not aboeldahab Art's: a few
 //! rules can't be told apart in it, and [`write_file`] reports them.
 
 use std::collections::BTreeSet;
@@ -168,7 +168,7 @@ const RANGES: &[(char, char, u8)] = &[
     ('￥', '￥', 9),
 ];
 
-/// A pair of class numbers with its space in thousandths of an em, and its priority in VectorCraft's
+/// A pair of class numbers with its space in thousandths of an em, and its priority in aboeldahab Art's
 /// order: `None` where the priority does nothing, and [`LAST_PRIORITY`] or more for the last ones.
 struct Element {
     before: u8,
@@ -272,7 +272,7 @@ fn elements(set: &MojikumiSet) -> Vec<Element> {
             if before >= LINE_EDGE && after == LINE_EDGE {
                 continue;
             }
-            // VectorCraft's rule for a line's start is also the one for a paragraph's.
+            // aboeldahab Art's rule for a line's start is also the one for a paragraph's.
             let (first, second) = (class(before, MojikumiClass::LineStart), class(after, MojikumiClass::LineEnd));
             let symbol = |a, b| SYMBOLS.contains(&a) && LATIN.contains(&b);
             if symbol(before, after) || symbol(after, before) {

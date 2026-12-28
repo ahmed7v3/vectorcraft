@@ -490,8 +490,8 @@ fn a_mode_drawn_only_nearly_is_a_warning() {
     // addOver, whose sum wraps around.
     let file = |n: usize| v2([0, 0, 50, 50], &[&[(0x08, be(&[34])), fg(0xFFFF, 0, 0)][..], &vec![(0x31, rect(0, 0, 9, 9)); n]].concat());
     let warnings = |n| import_pict(&file(n)).unwrap().warnings;
-    assert_eq!(warnings(1), ["1 drawing in a transfer mode that VectorCraft can only approximate may look different"]);
-    assert_eq!(warnings(2), ["2 drawings in a transfer mode that VectorCraft can only approximate may look different"]);
+    assert_eq!(warnings(1), ["1 drawing in a transfer mode that aboeldahab Art can only approximate may look different"]);
+    assert_eq!(warnings(2), ["2 drawings in a transfer mode that aboeldahab Art can only approximate may look different"]);
 }
 
 #[test]

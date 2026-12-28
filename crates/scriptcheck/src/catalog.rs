@@ -73,7 +73,7 @@ pub(crate) const EXTERNAL_CONSTRUCTOR_MEMBERS: &[&str] = &["call", "apply", "bin
 pub(crate) const XMP_LIBRARY: &str = "lib:AdobeXMPScript"; // brand-ok: the library name scripts load
 // https://extendscript.docsforadobe.dev/scripting-xmp/xmpscript-object-reference/
 pub(crate) const XMP: &[&str] = &["XMPMeta", "XMPFile", "XMPUtils", "XMPConst", "XMPDateTime"];
-/// The XMP objects VectorCraft's scripts have (`crates/js/src/xmp_classes.rs`), apart from `XMPFile`.
+/// The XMP objects aboeldahab Art's scripts have (`crates/js/src/xmp_classes.rs`), apart from `XMPFile`.
 pub(crate) const XMP_LANGUAGE: &[&str] = &["XMPMeta", "XMPUtils", "XMPConst", "XMPDateTime"];
 /// The XMP object that reads and writes files.
 pub(crate) const XMP_FILE: &str = "XMPFile";
@@ -107,7 +107,7 @@ pub(crate) const DOM_PRINT: &str = "print";
 // The member chains that give a document, whole and as the chains are written (`[]` for an index,
 // `()` for a call): https://ai-scripting.docsforadobe.dev/jsobjref/Application/ (`activeDocument`,
 // `documents`, `open`) and https://ai-scripting.docsforadobe.dev/jsobjref/Documents/ (`add`, `addDocument`,
-// `addDocumentNoUI`, `getByName`). `index` is not on that page; it comes from VectorCraft's own binding of
+// `addDocumentNoUI`, `getByName`). `index` is not on that page; it comes from aboeldahab Art's own binding of
 // the collection (`crates/engine/src/script/dom.rs`), which returns the document at a position or with a name.
 pub(crate) const DOM_DOCUMENTS: &[&str] = &[
     "activeDocument",

@@ -81,7 +81,7 @@ const PT_PER_MM: f64 = 72.0 / 25.4;
 /// Points a picture unit across and down. `craft_metafile` gives a placeable WMF with a box and an
 /// EMF with a frame in points, and other files in their logical units (WMF; pixels in a metric map
 /// mode) or device units (EMF). The file's frame and unit facts come from
-/// [`craft_metafile::PartReader::unit_facts`]; the fallback scales here are VectorCraft's policy.
+/// [`craft_metafile::PartReader::unit_facts`]; the fallback scales here are aboeldahab Art's policy.
 fn unit(facts: Option<UnitFacts>) -> (f64, f64) {
     match facts {
         Some(UnitFacts::WmfPlaceableFrame) => (1.0, 1.0),
@@ -946,9 +946,9 @@ impl Mapper {
         let n = lost.skipped;
         if n > 0 {
             let skipped = if n == 1 {
-                format!("{n} record of kinds VectorCraft doesn't read was skipped")
+                format!("{n} record of kinds aboeldahab Art doesn't read was skipped")
             } else {
-                format!("{n} records of kinds VectorCraft doesn't read were skipped")
+                format!("{n} records of kinds aboeldahab Art doesn't read were skipped")
             };
             self.warnings.push(skipped);
         }
@@ -973,7 +973,7 @@ impl Mapper {
         let n = lost.rops;
         if n > 0 {
             self.warnings.push(format!(
-                "{n} raster operation{} VectorCraft doesn't play (such as inverting what is below) {} drawn another way or left out",
+                "{n} raster operation{} aboeldahab Art doesn't play (such as inverting what is below) {} drawn another way or left out",
                 s(n),
                 was(n)
             ));
@@ -1331,7 +1331,7 @@ pub(crate) fn convert(pic: craft_metafile::Picture, blends: Vec<Option<craft_met
     let imported = m.finish(Kind::Wmf, lost);
     let mut p = crate::Picture { document: imported.document, warnings: imported.warnings };
     if p.document.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())) {
-        p.warnings.push("the picture draws nothing VectorCraft reads".to_string());
+        p.warnings.push("the picture draws nothing aboeldahab Art reads".to_string());
     }
     p
 }

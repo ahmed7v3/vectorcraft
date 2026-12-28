@@ -11,7 +11,7 @@ use crate::tests_folder::Folder;
 include!("../../../../ui-egui/src/tests/support/dialogs/missing_fonts/tests.rs");
 
 /// A PDF whose text opened as type says that it can open with its text as outlines, and where the
-/// Import PDF Text As preference is (`pdfOutlines`); a VectorCraft document does not.
+/// Import PDF Text As preference is (`pdfOutlines`); an aboeldahab Art document does not.
 #[test]
 fn a_pdf_with_editable_text_points_to_the_pdf_text_preference() {
     use vectorcraft_testkit::pdf::{PdfPage, first_extra, pdf_with};
@@ -32,7 +32,7 @@ fn a_pdf_with_editable_text_points_to_the_pdf_text_preference() {
     open(&mut app, &doc);
     pump(&mut app);
     assert_eq!(family(&app).as_deref(), Some("No Such Font Family"));
-    assert_eq!(fields(&app).unwrap()["pdfOutlines"], false, "a VectorCraft document");
+    assert_eq!(fields(&app).unwrap()["pdfOutlines"], false, "an aboeldahab Art document");
 }
 
 #[test]

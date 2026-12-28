@@ -19,7 +19,7 @@
 //! (1998), listed by PRONOM at https://www.nationalarchives.gov.uk/PRONOM/fmt/423. A file in that
 //! format whose program has its layers (`%AI5_BeginLayer`) comes in through them, as `native` reads
 //! an Illustrator EPS's editing copy (#1027), and one without layers (Illustrator 3) comes in
-//! through its art put on one layer, as its page when that can't be read. One VectorCraft wrote (its prolog the procedure set
+//! through its art put on one layer, as its page when that can't be read. One aboeldahab Art wrote (its prolog the procedure set
 //! [`crate::legacy_ai::PROCSET`], which prints its gradients flat and leaves its type out) comes in
 //! from those layers alone, without its page.
 //!
@@ -208,7 +208,7 @@ struct Dsc {
     /// In the legacy Illustrator format: its header has `%AI…` comments or names the app as the
     /// creator (see the module docs for the specification).
     illustrator: bool,
-    /// Its prolog is the one VectorCraft's legacy `.ai` writer includes
+    /// Its prolog is the one aboeldahab Art's legacy `.ai` writer includes
     /// ([`crate::legacy_ai::PROCSET`] in `%%DocumentSuppliedResources`).
     own_legacy: bool,
     /// The page header identifies our EPS writer. The editing program has its own creator.
@@ -242,7 +242,7 @@ impl Dsc {
             if value("%%DocumentSuppliedResources:").is_some_and(|v| v.strip_prefix("procset ") == Some(crate::legacy_ai::PROCSET)) {
                 own_legacy = true;
             }
-            own_eps |= value("%%Creator:").is_some_and(|creator| creator.starts_with("VectorCraft "));
+            own_eps |= value("%%Creator:").is_some_and(|creator| creator.starts_with("aboeldahab Art "));
             if let Some(v) = value("%%HiResBoundingBox:") {
                 if v.starts_with("(atend)") {
                     atend = true;
@@ -302,7 +302,7 @@ pub const POSTSCRIPT_ERRORS: &[(&str, &str)] = &[
 /// (`fault`).
 fn reason(e: &PsError, fault: Option<&Fault>) -> String {
     let what = match e {
-        PsError::Ps("undefined", at) => format!("it uses `{at}`, which VectorCraft's PostScript reader doesn't know"),
+        PsError::Ps("undefined", at) => format!("it uses `{at}`, which aboeldahab Art's PostScript reader doesn't know"),
         PsError::Ps(name, at) => {
             let detail = match fault.and_then(|f| f.op) {
                 Some(op) if at.is_empty() || at == op => format!("{name} in `{op}`"),
@@ -443,7 +443,7 @@ fn read_names(file: &EpsFile<'_>, editing_data: bool, trust: bool, names: NameEn
     let held = held_program(file, &dsc, editing_data)?;
     // The program to look for an editing copy in. One that is read in order has none.
     let copied = held.as_deref().filter(|_| editing_data);
-    // A legacy `.ai` VectorCraft wrote: its prolog prints the art plainly (gradients flat, no
+    // A legacy `.ai` aboeldahab Art wrote: its prolog prints the art plainly (gradients flat, no
     // type), and its program has all of it, which is read as the format (as before the file
     // printed).
     if let Some(ps) = copied.filter(|_| dsc.own_legacy)
@@ -466,7 +466,7 @@ fn read_names(file: &EpsFile<'_>, editing_data: bool, trust: bool, names: NameEn
             let Some(ps) = copied else { return Ok(ran.finish()) };
             return Ok(native::layered(ps, ran.finish(), page, trust, &dsc, ai_file, names)?);
         }
-        Ok(()) => "it draws nothing VectorCraft's PostScript reader can show".to_string(),
+        Ok(()) => "it draws nothing aboeldahab Art's PostScript reader can show".to_string(),
         Err(why) => why.clone(),
     };
     // A file in the legacy Illustrator format whose program can't be run (a `.ai` that names the

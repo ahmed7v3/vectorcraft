@@ -20,7 +20,7 @@ mod tests {
             let window = menus::plays_from_window_menu(&item.command);
             assert!(!in_app || item.path[0] == if window { "Window" } else { "View" }, "{item:?}");
             assert!(!item.label.ends_with('…'), "{item:?}");
-            assert!(!["VectorCraft", "File", "Help"].contains(&item.path[0].as_str()), "{item:?}");
+            assert!(!["aboeldahab Art", "File", "Help"].contains(&item.path[0].as_str()), "{item:?}");
             assert!(item.params.is_object(), "{item:?}");
         }
         let has = |command: &str| items.iter().any(|i| i.command == command);

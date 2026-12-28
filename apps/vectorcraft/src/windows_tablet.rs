@@ -29,7 +29,7 @@
 //! pen's release has the pen's last touch for that frame. A press that brings the app back opens the
 //! context itself: it starts at a pressure of 0 when the press before it was the pen's, and as a
 //! mouse's otherwise. As in [`crate::windows_wintab`], a finger wheel at 0 counts as none until the
-//! pen has reported another value since it came near or turned over. These rules are VectorCraft's
+//! pen has reported another value since it came near or turned over. These rules are aboeldahab Art's
 //! own.
 #![cfg_attr(any(not(windows), target_vendor = "win7"), allow(dead_code))]
 
@@ -48,7 +48,7 @@ const MK_LBUTTON: usize = 0x0001;
 
 /// For how long from its first frame a press waits for the pen's touch, with the pen's last reading
 /// above the tablet in the source, and for how long after a release the pen's lift is waited for: a
-/// frame can come before the tablet's next report. VectorCraft's own value.
+/// frame can come before the tablet's next report. aboeldahab Art's own value.
 const TOUCH_WAIT: Duration = Duration::from_millis(50);
 
 /// The tablet driver's Wintab context, as [`Router`] uses it.

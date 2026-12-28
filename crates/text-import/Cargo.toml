@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "VectorCraft readers of plain text, RTF and Word files as area type"
+description = "aboeldahab Art readers of plain text, RTF and Word files as area type"
 
 [lints]
 workspace = true

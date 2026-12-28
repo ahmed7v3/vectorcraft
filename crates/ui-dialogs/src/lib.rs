@@ -1,4 +1,4 @@
-//! Dialogs, panel code, and helpers for VectorCraft's egui frontend.
+//! Dialogs, panel code, and helpers for aboeldahab Art's egui frontend.
 //!
 //! This code reaches the app through [`HostApp`]. The `vectorcraft-ui-egui` crate implements the trait,
 //! re-exports items through modules such as `dialogs` and `panels`, and serves open dialogs each frame.

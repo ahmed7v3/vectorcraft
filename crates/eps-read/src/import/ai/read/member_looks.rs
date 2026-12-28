@@ -269,7 +269,7 @@ fn work(n: &Node, depth: usize, most: usize) -> usize {
     }
 }
 
-/// How many times as much work as its contents a live envelope takes to draw, about: VectorCraft's
+/// How many times as much work as its contents a live envelope takes to draw, about: aboeldahab Art's
 /// own number.
 const BENT: usize = 16;
 

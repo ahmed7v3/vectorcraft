@@ -4,7 +4,7 @@
 //! read on its own. A group is lettering when enough of it matches glyphs ([`read`]). The paper
 //! between letters, a label and the counter of a letter are not. Each place is read in one ink:
 //! a letter with its counter is one letter ([`settled`]). Which ink is read where, and the numbers
-//! below, are VectorCraft's own rules.
+//! below, are aboeldahab Art's own rules.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::Arc;

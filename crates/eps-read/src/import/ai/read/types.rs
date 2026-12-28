@@ -526,7 +526,7 @@ impl WrapPlaces {
     }
 }
 
-/// What VectorCraft's own entries in a group's dictionary say that it stands for.
+/// What aboeldahab Art's own entries in a group's dictionary say that it stands for.
 #[derive(Clone, Debug)]
 pub(super) enum LayerMark {
     /// All the art of a layer, whose opacity mask the group has ([`crate::ai_editing::LAYER_MASK_KEY`]).
@@ -1025,15 +1025,15 @@ pub(crate) const TYPE_STYLE_UNREAD: &str = "type whose appearance couldn't be ke
 /// The note for an object with no drawn look in the file whose style isn't read whole: it comes in without
 /// the effects that aren't read, or without the style where more of it isn't.
 pub(crate) const APPEARANCE_LEFT_OUT: &str =
-    "effects, fills or strokes that VectorCraft can't read and the file has no drawing of were left out of their objects";
+    "effects, fills or strokes that aboeldahab Art can't read and the file has no drawing of were left out of their objects";
 
 /// The note for an instance of a dynamic symbol with a change of its own that isn't read
 /// ([`super::dynamic`]).
-pub(crate) const INSTANCE_CHANGES_LEFT_OUT: &str = "changes to instances of dynamic symbols that VectorCraft can't read were left out";
+pub(crate) const INSTANCE_CHANGES_LEFT_OUT: &str = "changes to instances of dynamic symbols that aboeldahab Art can't read were left out";
 
 /// The note for a `/ForeignObject` (non-native art, the content of a placed PDF, which the editor
 /// shows but doesn't edit) whose PDF can't be read.
-pub const NON_NATIVE_ART_UNREAD: &str = "non-native art (a placed PDF's content) that VectorCraft can't read is left out";
+pub const NON_NATIVE_ART_UNREAD: &str = "non-native art (a placed PDF's content) that aboeldahab Art can't read is left out";
 
 /// The name of the group a `/ForeignObject`'s art comes in as.
 pub const NON_NATIVE_ART: &str = "Non-native art";

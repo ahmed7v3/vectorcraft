@@ -1214,7 +1214,7 @@ impl<'a> Reader<'a> {
         let object = put_back.as_ref().map_or(object, |p| &p.group);
         self.outlines.object_done(hidden);
         // A group with drawn looks put back in it is read only where it draws as its own drawn look:
-        // the file can draw its effect unlike VectorCraft's on outlines. The check is paid for in
+        // the file can draw its effect unlike aboeldahab Art's on outlines. The check is paid for in
         // [`super::member_looks::MAX_WORK`], and its Transform's copies in
         // [`crate::import::ai::CopyChecks`].
         let appearance = appearance.filter(|ap| {
@@ -1260,7 +1260,7 @@ impl<'a> Reader<'a> {
         // however many of them it has, one of those for dashes too when it shows aligned dashes, and one of
         // [`crate::import::ai::CopyChecks`] when a Transform of a fill or stroke makes copies, all of which
         // the look has to hold ([`holds_row_copies`]).
-        // A stroke with dashes aligned to corners and path ends, whose fitting is VectorCraft's own, is
+        // A stroke with dashes aligned to corners and path ends, whose fitting is aboeldahab Art's own, is
         // compared with its drawn look too, within checks of its own
         // ([`crate::import::ai::MAX_DASH_CHECKS`]) and without weighing the page: outside opacity
         // masks, the envelopes' checks and share of the page check stay theirs alone. Type with such
@@ -1268,7 +1268,7 @@ impl<'a> Reader<'a> {
         // ([`crate::import::ai::envelope::WarpedType::settle_dashed`]), and so does type with an Art
         // brush on a stroke that shows, within checks of its own
         // ([`crate::import::ai::brushed_type`]). A stroke with one centered
-        // width array, whose widths between its points are VectorCraft's own, takes one of the same
+        // width array, whose widths between its points are aboeldahab Art's own, takes one of the same
         // checks, where the comparison is fine enough to show its widths ([`varied_stroke`]). An
         // object other than type or an image whose Transform makes copies is checked the same way, within
         // [`crate::import::ai::CopyChecks`]; with such a stroke, it takes a check of each kind for its
@@ -1859,7 +1859,7 @@ fn tile_xf(space: Affine, matrix: Option<Affine>, tile: Rect) -> Affine {
 }
 
 /// Where a swatch places its pattern, whose tile is `tile`, from the `matrix` its cell in the palette
-/// has in data VectorCraft wrote: the matrix moves, turns and scales the pattern in its own space (y
+/// has in data aboeldahab Art wrote: the matrix moves, turns and scales the pattern in its own space (y
 /// up, the tile's lower left its origin), so the identity leaves it unplaced, as a matrix that can't
 /// be inverted does.
 pub(super) fn swatch_xf(matrix: Affine, tile: Rect) -> Affine {
@@ -2660,12 +2660,12 @@ fn shifts_box(p: &serde_json::Value) -> bool {
 }
 
 /// The largest Twist angle, in degrees either way, read as a live effect on an object that isn't a
-/// path or compound path with straight segments: VectorCraft's own limit. An object with a larger
+/// path or compound path with straight segments: aboeldahab Art's own limit. An object with a larger
 /// Twist keeps the file's drawn look.
 const MAX_TWIST: f64 = 90.0;
 
 /// The largest Twist angle, in degrees either way, read as a live effect on a path or compound path
-/// with straight segments: VectorCraft's own limit. One with a larger Twist keeps the file's drawn
+/// with straight segments: aboeldahab Art's own limit. One with a larger Twist keeps the file's drawn
 /// look.
 const MAX_STRAIGHT_TWIST: f64 = 180.0;
 
@@ -2839,7 +2839,7 @@ fn within_shares(
     if matches!(object.kind, NodeKind::Image(_)) { compare(spent) } else { spent.for_path(compare) }
 }
 
-/// Can VectorCraft draw `object` with `appearance`, whatever the widths of its strokes are, a little apart
+/// Can aboeldahab Art draw `object` with `appearance`, whatever the widths of its strokes are, a little apart
 /// from its drawn look: with dashes aligned to corners, as an image with a Warp or Transforms, as a path
 /// with a Warp or an effect that reshapes a fill or stroke, or with the copies of a Transform?
 fn draws_apart(object: &Node, appearance: &Appearance) -> bool {
@@ -4214,7 +4214,7 @@ fn styled(
     {
         params.insert("onArt".into(), true.into());
     }
-    // On objects other than type, Zig Zag, whose ridges are placed by VectorCraft's own rule, and
+    // On objects other than type, Zig Zag, whose ridges are placed by aboeldahab Art's own rule, and
     // Pucker & Bloat are kept only where they draw the outlines the drawn look has. A hidden one
     // draws nothing, so there is nothing to compare. With Zig Zag alone, what the look doesn't draw
     // isn't compared, and a path's or compound path's look that draws nothing is compared by its
@@ -4435,7 +4435,7 @@ pub fn reshapes_whole(object: &Node, appearance: &Appearance) -> bool {
 
 /// Does everything that `n`, a member of a group that Zig Zag or Pucker & Bloat reshapes, paints
 /// move with its outline: is it an object [`moves_alike`] takes, except that it and the members of
-/// its groups may have effects that only reshape their outlines ([`reshapes`])? VectorCraft draws a
+/// its groups may have effects that only reshape their outlines ([`reshapes`])? aboeldahab Art draws a
 /// member's own effects before the group's.
 fn reshapes_alike(n: &Node, depth: usize) -> bool {
     let group = matches!(n.kind, NodeKind::Group { .. });
@@ -4740,7 +4740,7 @@ fn pieces(path: &PathData, split: f64) -> usize {
     path.subpaths.iter().map(|s| (0..s.segment_count()).map(|i| segment(s, i)).sum::<usize>().max(1)).sum()
 }
 
-/// Does VectorCraft draw member `n` with its own effects before those of the group around it? A
+/// Does aboeldahab Art draw member `n` with its own effects before those of the group around it? A
 /// hidden member and a guide keep their plain outlines, which the group's bounds may still take in.
 fn drawn_reshaped(n: &Node) -> bool {
     n.visible && !matches!(n.kind, NodeKind::Path { guide: true, .. })
@@ -5490,7 +5490,7 @@ fn draws_look_outline(
 /// A graphic style's appearance from art style `st`, on no object: `None` when the style isn't one
 /// this reads or names a gradient or pattern the file does not define.
 /// A style that is one paint is its fill and stroke ([`crate::import::ai::style::ArtStyle::one_paint`]).
-/// A style keeps only its gradients' names and angles, so each one's gradient, by VectorCraft's own
+/// A style keeps only its gradients' names and angles, so each one's gradient, by aboeldahab Art's own
 /// rule, is fitted to the bounds of whatever object the style is applied to, at its angle.
 pub(super) fn appearance_from_art_style(
     st: &crate::import::ai::style::ArtStyle,
@@ -7323,7 +7323,7 @@ mod tests {
             }
             assert_eq!(styled(&square(3, Paint::None), &look, &st, &paints, checks).is_some(), on_a_path, "{effects:?} on a path");
         }
-        // A blur before what VectorCraft draws before it: a Transform that scales more one way than
+        // A blur before what aboeldahab Art draws before it: a Transform that scales more one way than
         // the other, and a Warp.
         let others: [Filters; 4] = [&[blur, narrowed], &[blur, moved, narrowed], &[blur, warp], &[blur, moved, warp]];
         for effects in others {

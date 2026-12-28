@@ -178,7 +178,7 @@ fn a_picture_bullet_that_cannot_be_placed_is_the_levels_character() {
 #[test]
 fn the_characters_placed_for_a_picture_bullet_tell_what_they_changed() {
     let dots = "the Word document's list bullets from a symbol font that no list bullet is like were placed as dots";
-    let digits = "the Word document's list numbers in a format VectorCraft doesn't have were written in Arabic digits";
+    let digits = "the Word document's list numbers in a format aboeldahab Art doesn't have were written in Arabic digits";
     let arrow = level(0, "\u{F0AE}", 0, "");
     let number = level(0, "%1.", 0, r#"<w:start w:val="1"/><w:numFmt w:val="hebrew1"/>"#);
     let one = item(0, &words("One"));

@@ -6,7 +6,7 @@
 //! written file: a type object's content becomes a `/P` marked-content sequence and all other
 //! painting becomes `/Artifact`. The marks are removed.
 //!
-//! The reading order is VectorCraft's own rule: the pages in order, on each page the type objects
+//! The reading order is aboeldahab Art's own rule: the pages in order, on each page the type objects
 //! from the bottom of the stack to the top, and the frames of a threaded story together, in thread
 //! order, where the first of them painted stands.
 //!
@@ -14,7 +14,7 @@
 //! `/Link` element for each link annotation, and [`finish`] adds the type objects to it. A type
 //! object in a linked object, or linked itself, is a `/Span` in the element of the innermost of its
 //! links. Such a link stands where the first of its type objects does, and the others follow it. A
-//! link over no type stands where its object is painted. These are VectorCraft's own rules.
+//! link over no type stands where its object is painted. These are aboeldahab Art's own rules.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;

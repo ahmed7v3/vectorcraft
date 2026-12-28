@@ -798,7 +798,7 @@ fn a_pdf_being_opened_counts_its_pages_in_the_progress_window() {
     assert_eq!(app.session.doc().unwrap().doc.artboards.len(), 4);
     start(&mut app, "/art/Big.vectorcraft", bytes("Big"));
     wait_read(&mut app);
-    assert!(app.opening.pending[0].pages.step().is_none(), "a VectorCraft document reports no pages");
+    assert!(app.opening.pending[0].pages.step().is_none(), "an aboeldahab Art document reports no pages");
     age(&mut app);
     progress(&mut app, &ctx);
     let texts = progress(&mut app, &ctx);

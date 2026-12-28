@@ -1,5 +1,5 @@
 //! Placing an RTF file: its text set as area type with the character and paragraph formatting
-//! VectorCraft has, read as the Rich Text Format (RTF) Specification 1.9.1 describes the format
+//! aboeldahab Art has, read as the Rich Text Format (RTF) Specification 1.9.1 describes the format
 //! (<https://officeprotocoldoc.z19.web.core.windows.net/files/Archive_References/%5BMSFT-RTF%5D.pdf>).
 //!
 //! - Text: `\par`, `\line` and `\sect` start a new paragraph, and so do `\row` and `\nestrow` (the ends
@@ -12,7 +12,7 @@
 //!   `\fcharset` stands for. A font that names none uses the document's: `\ansicpg`, else the
 //!   page of `\ansi`, `\mac`, `\pc` or `\pca`, else Windows-1252. `\fcharset0` is Windows-1252,
 //!   except in a Mac Roman document, where it is Mac Roman, and `\fcharset2` (a symbol font) is
-//!   Windows-1252 for the text set in it. A code page VectorCraft has no table for counts as not
+//!   Windows-1252 for the text set in it. A code page aboeldahab Art has no table for counts as not
 //!   named. In the East Asian code pages (932, 936, 949, 950) a lead byte and its trail byte are
 //!   one character, across two `\'hh` too; a lead byte without its trail byte is U+FFFD in the
 //!   formatting the lead byte has.
@@ -35,7 +35,7 @@
 //!   the note, or in both. It is 1, 2, 3 for footnotes and i, ii, iii for endnotes, counted
 //!   through the document. A note without one keeps the mark its text has and is not counted. A
 //!   note in hidden or deleted text, in another note, or in a group nested deeper than
-//!   [`MAX_GROUPS`] is left out with a warning. The order and the numbers are VectorCraft's own; a
+//!   [`MAX_GROUPS`] is left out with a warning. The order and the numbers are aboeldahab Art's own; a
 //!   file that gives its notes a starting number, restarts or another number format gets a warning
 //!   that its own numbering is left out.
 //! - Headers and footers: the text of each header and footer that a page of the document can show
@@ -44,7 +44,7 @@
 //!   page, of odd pages (every page, when even pages have none of their own) and of even pages. One
 //!   with the same text and formatting as an earlier one, and automatic numbers in the same places,
 //!   is not placed again. Their footnotes follow the footnotes of the document's text, and their
-//!   endnotes its endnotes. The order and which ones are placed are VectorCraft's own. Those that no
+//!   endnotes its endnotes. The order and which ones are placed are aboeldahab Art's own. Those that no
 //!   page shows, and those in notes or in other headers and footers, are left out with a warning.
 //! - Tracked changes: deleted text (`\deleted`) is left out with its notes and inserted text
 //!   (`\revised`) is kept, with a warning. The number or bullet of a list item is left out with an
@@ -248,7 +248,7 @@ fn numbered_kind(w: &str, v: i32) -> Option<usize> {
     other.then_some(kind)
 }
 
-/// The code page a control word names with parameter `n`, when VectorCraft reads it.
+/// The code page a control word names with parameter `n`, when aboeldahab Art reads it.
 fn readable_page(n: i32) -> Option<u16> {
     u16::try_from(n).ok().filter(|&page| is_text_code_page(page))
 }
@@ -488,7 +488,7 @@ struct Note {
 /// The character set a font table entry names for the 8-bit text set in its font.
 #[derive(Clone, Copy, Debug, Default)]
 struct FontSet {
-    /// `\cpg`, when it is a code page VectorCraft reads.
+    /// `\cpg`, when it is a code page aboeldahab Art reads.
     cpg: Option<u16>,
     /// `\fcharset`.
     charset: Option<i32>,
@@ -505,7 +505,7 @@ struct Reader {
     overflow_dests: Vec<(usize, Dest)>,
     /// The code page of the document's character set (`\ansi`, `\mac`, `\pc`, `\pca`).
     charset: Option<u16>,
-    /// The document's code page (`\ansicpg`), when it is one VectorCraft reads.
+    /// The document's code page (`\ansicpg`), when it is one aboeldahab Art reads.
     ansicpg: Option<u16>,
     /// Decodes the text's bytes; it holds a lead byte until its trail byte.
     decoder: TextDecoder,
@@ -1148,7 +1148,7 @@ impl Reader {
         {
             self.items += 1;
         }
-        // An ignorable destination (`\*`): VectorCraft reads none of the others but notes, which some
+        // An ignorable destination (`\*`): aboeldahab Art reads none of the others but notes, which some
         // writers mark so.
         if starred && w != "footnote" {
             self.set_dest(Dest::Skip);
@@ -1932,7 +1932,7 @@ mod tests {
         let footnotes = "the RTF file's own numbering of its footnotes was left out: they are numbered from 1";
         let endnotes = "the RTF file's own numbering of its endnotes was left out: they are numbered from i";
         for (words, warnings) in [
-            // The numbering VectorCraft gives, and words about notes that are not about numbers.
+            // The numbering aboeldahab Art gives, and words about notes that are not about numbers.
             (r"\ftnstart1\ftnrstcont\ftnnar\aftnstart1\aftnrstcont\aftnnrlc\sftnnar\saftnnrlc\ftnbj\sftntj", vec![]),
             (r"\ftnstart5", vec![footnotes]),
             (r"\ftnrestart", vec![footnotes]),

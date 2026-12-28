@@ -11,7 +11,7 @@
 //!   codes follow the order of the Brush Options menu: 0 Fixed, 1 Random, 2 Pressure, 3 Stylus
 //!   Wheel, 4 Tilt, 5 Bearing, 6 Rotation. A user's 6D Art Pen brushes (#372) vary the diameter
 //!   with 2, the roundness with 5 and the angle with 6, the angle over a whole turn, as the barrel
-//!   rotation turns the nib. VectorCraft reads no stylus wheel: 3 is read as Random when the value
+//!   rotation turns the nib. aboeldahab Art reads no stylus wheel: 3 is read as Random when the value
 //!   varies, as an unknown code is.
 //! - A path with a Calligraphic brush is a stroke in its art style ([`super::style`]): the filter
 //!   `(Adobe Calligraphic Brush Tool)`, its stroke's paint and weight (the weight scales the brush:
@@ -69,7 +69,7 @@
 //!   [`super::read`]), usually in a group after its frame, an unpainted rectangle around it. A frame
 //!   at the art's bounds isn't kept ([`without_frame`]); a wider one is.
 //!
-//! What isn't read keeps its default: an Art brush's settings that VectorCraft doesn't draw as the
+//! What isn't read keeps its default: an Art brush's settings that aboeldahab Art doesn't draw as the
 //! file does ([`art_options`]) apart from its colorization, a Pattern brush's options other than its
 //! scale and Tints, and a colorization whose code isn't read, which is left at None so the art keeps
 //! its own colors.
@@ -613,9 +613,9 @@ fn pen_width(s: &ArtSettings) -> Option<(Variation, f64, f64)> {
     variation(s[9]).filter(|m| m.follows_pen()).map(|m| (m, s[7], s[8]))
 }
 
-/// Do Art brush settings `s` need a path's drawn look to show that VectorCraft draws them as the file
-/// does: art scaled proportionately, whose size at the stroke's weight is VectorCraft's own, a width that
-/// follows the pen, or a `FoldAdjustment` of 0, which VectorCraft draws as 1?
+/// Do Art brush settings `s` need a path's drawn look to show that aboeldahab Art draws them as the file
+/// does: art scaled proportionately, whose size at the stroke's weight is aboeldahab Art's own, a width that
+/// follows the pen, or a `FoldAdjustment` of 0, which aboeldahab Art draws as 1?
 fn needs_look(s: &ArtSettings) -> bool {
     proportional(s) || pen_width(s).is_some() || s[13] == 0.0
 }
@@ -812,7 +812,7 @@ pub(super) fn drawn_apart<'a>(
 }
 
 /// Is `draft` an Art brush whose art, in `arts`, has strokes that may draw? How they stretch along the
-/// path is VectorCraft's own.
+/// path is aboeldahab Art's own.
 fn stroked(draft: &BrushDraft, arts: &HashMap<String, BrushArt>) -> bool {
     matches!(&draft.kind, DraftKind::Art { art, .. } if arts.get(art).is_some_and(|a| a.stroked))
 }
@@ -1133,8 +1133,8 @@ fn colorization(code: f64) -> Option<Colorization> {
     }
 }
 
-/// What an Art brush's settings give VectorCraft's Art brush, its guides apart ([`guides`]): `None`
-/// when VectorCraft doesn't draw them as the file does: a [`colorization`] or a width ([`art_width`])
+/// What an Art brush's settings give aboeldahab Art's Art brush, its guides apart ([`guides`]): `None`
+/// when aboeldahab Art doesn't draw them as the file does: a [`colorization`] or a width ([`art_width`])
 /// that isn't read, both Scale Proportionately and Stretch Between Guides, a flip, scale or
 /// `FoldAdjustment` that isn't 0 or 1, or a `Spacing` or `Adjustment` other than 0 and 1 (what other
 /// values change isn't known). A `FoldAdjustment` of 0 is drawn as 1 ([`needs_look`]).
@@ -1172,7 +1172,7 @@ fn art_options(s: &ArtSettings) -> Option<ArtBrush> {
 /// The width (%) of Art brush settings `s`, and for one that follows the pen ([`pen_width`]) its mode and
 /// its second width (%): the first is then the width where the pen reads the least. `None` for a width
 /// outside [`ArtBrush::WIDTH_RANGE`], a random one, a code that isn't known, and a `Scaling` that isn't
-/// half way between the two widths of the pen, as VectorCraft draws a path without samples of it.
+/// half way between the two widths of the pen, as aboeldahab Art draws a path without samples of it.
 fn art_width(s: &ArtSettings) -> Option<(f64, Option<(Variation, f64)>)> {
     let (least, most) = ArtBrush::WIDTH_RANGE;
     let percent = |factor: f64| Some(factor * 100.0).filter(|w| (least..=most).contains(w));
@@ -1552,12 +1552,12 @@ pub(super) fn settings_unread(drafts: &[BrushDraft], taken: &[Cell<bool>], art: 
 
 /// The note for the Art brushes [`settings_unread`] counts.
 pub(super) fn folds_unread_note(n: usize) -> String {
-    format!("Art brushes came in without their setting for corners and folds, which VectorCraft can't read yet ({n})")
+    format!("Art brushes came in without their setting for corners and folds, which aboeldahab Art can't read yet ({n})")
 }
 
 /// The note for the Pattern brushes [`settings_unread`] counts.
 pub(super) fn settings_unread_note(n: usize) -> String {
-    format!("Pattern brushes came in without the settings VectorCraft can't read yet ({n})")
+    format!("Pattern brushes came in without the settings aboeldahab Art can't read yet ({n})")
 }
 
 /// Do a Pattern brush's numbers `n` hold nothing past what is read, its scale and None or Tints? The
@@ -1692,7 +1692,7 @@ pub(super) fn finish_brushes_within(
 
 /// The note for brushes [`finish_brushes`] left out.
 pub(super) fn left_out_note(n: usize) -> String {
-    format!("brushes VectorCraft can't read yet were left out of the Brushes panel ({n})")
+    format!("brushes aboeldahab Art can't read yet were left out of the Brushes panel ({n})")
 }
 
 /// Is `n` a frame: an unnamed, unpainted rectangle with nothing of its own (shown, unlocked, at full
@@ -1801,7 +1801,7 @@ pub struct BrushRead {
     pub brush: Brush,
     /// A path whose art style names the brush, at the brush's own settings, can open with the brush on
     /// its stroke: a Calligraphic brush, or an Art brush whose art an Art brush draws as the file
-    /// does ([`art_bends`]) and whose settings VectorCraft draws as the file does ([`art_options`],
+    /// does ([`art_bends`]) and whose settings aboeldahab Art draws as the file does ([`art_options`],
     /// with guides that leave art between them: [`guides_fit`]). For a brush in Tints and Shades or one
     /// whose settings need the look ([`needs_look`]) or that has strokes in it, [`BrushesRead::style_reads`] also counts
     /// what each path written with it takes to compare; nothing is collected here for a brush no path has.

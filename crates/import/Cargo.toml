@@ -3,7 +3,7 @@ name = "vectorcraft-import"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft readers of images, PSD layers, .pcraft, Affinity, FreeHand and CDR files as images and documents"
+description = "aboeldahab Art readers of images, PSD layers, .pcraft, Affinity, FreeHand and CDR files as images and documents"
 
 [lints]
 workspace = true

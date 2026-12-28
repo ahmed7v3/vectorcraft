@@ -7,7 +7,7 @@
 //! object opacity. The same picture shown several times is one symbol, and pictures of the same
 //! file share its art.
 //!
-//! These placement rules are VectorCraft's own:
+//! These placement rules are aboeldahab Art's own:
 //!
 //! - A picture stands on the baseline of its line, and the line's leading makes room for it.
 //! - A picture larger than the frame leaves room for (its width less the paragraph's indents, which

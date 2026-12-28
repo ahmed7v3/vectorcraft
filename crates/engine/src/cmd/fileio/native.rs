@@ -29,7 +29,7 @@ pub const OPTIONS: &[FormatOption] = &[
         name: "version",
         ty: "integer",
         default: "5",
-        description: "the format version to write: 6 (the newest, which only a document with an infinite canvas needs), or 5, 4, 3, 2 or 1 for older VectorCraft versions (1 and 2 are never compressed; newer features they don't know are lost there; a document with an infinite canvas can't be written below 6). Default: 6 for a document with an infinite canvas, else 5",
+        description: "the format version to write: 6 (the newest, which only a document with an infinite canvas needs), or 5, 4, 3, 2 or 1 for older aboeldahab Art versions (1 and 2 are never compressed; newer features they don't know are lost there; a document with an infinite canvas can't be written below 6). Default: 6 for a document with an infinite canvas, else 5",
     },
     FormatOption {
         name: "preview",
@@ -120,7 +120,7 @@ pub const AI_OPTIONS: &[FormatOption] = &[
         name: "aiVersion",
         ty: "string",
         default: "\"pdf\"",
-        description: "pdf (a PDF-compatible .ai carrying the VectorCraft document), 16, 15 or 14 (the same file with its editing copy in the older form of that version, for apps that don't read the newer one: linked images are embedded; in 15 and 14, strokes with a gradient are written as filled outlines; in 14, artboard names are left out too, strokes with a width profile are written as filled outlines, strokes with an Art brush as the brush's art, type with a stroke of its own whose dashes are aligned to corners as its outlines, such strokes on paths and compound paths as filled outlines and gradient meshes with see-through points as their drawn look; in a CMYK document, 16 and 15, as the newer one, also write a stroke with an Art brush in Tints or in Tints and Shades as the brush's art where its RGB or Lab colors would mix to other colors in CMYK; each needs editingData and every artboard, at most 100 and together within 16,381 pt by 16,381 pt: an export refuses a choice that leaves some out, and a save writes them all; an error for a .ait template) or 7 (the legacy, PostScript-form .ai of version 7, which keeps layers, groups, compound paths and clipping groups in apps that read it; one file per artboard, transparent objects opaque; the other .ai options don't apply; an error for a .ait template)",
+        description: "pdf (a PDF-compatible .ai carrying the aboeldahab Art document), 16, 15 or 14 (the same file with its editing copy in the older form of that version, for apps that don't read the newer one: linked images are embedded; in 15 and 14, strokes with a gradient are written as filled outlines; in 14, artboard names are left out too, strokes with a width profile are written as filled outlines, strokes with an Art brush as the brush's art, type with a stroke of its own whose dashes are aligned to corners as its outlines, such strokes on paths and compound paths as filled outlines and gradient meshes with see-through points as their drawn look; in a CMYK document, 16 and 15, as the newer one, also write a stroke with an Art brush in Tints or in Tints and Shades as the brush's art where its RGB or Lab colors would mix to other colors in CMYK; each needs editingData and every artboard, at most 100 and together within 16,381 pt by 16,381 pt: an export refuses a choice that leaves some out, and a save writes them all; an error for a .ait template) or 7 (the legacy, PostScript-form .ai of version 7, which keeps layers, groups, compound paths and clipping groups in apps that read it; one file per artboard, transparent objects opaque; the other .ai options don't apply; an error for a .ait template)",
     },
     FormatOption {
         name: "transparentImages",
@@ -303,7 +303,7 @@ fn rounded(doc: &Document, version: u32, decimals: u8) -> Document {
 }
 
 /// The ICC files of the profiles `doc` is tagged with that were loaded from files (the built-in
-/// ones are there wherever VectorCraft runs).
+/// ones are there wherever aboeldahab Art runs).
 fn embedded_profiles(doc: &Document) -> BTreeMap<String, Vec<u8>> {
     [&doc.color_profiles.rgb, &doc.color_profiles.cmyk]
         .into_iter()

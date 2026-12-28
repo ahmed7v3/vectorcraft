@@ -3,7 +3,7 @@ name = "vectorcraft-engine-test-support"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft helpers that the engine's test crates share"
+description = "aboeldahab Art helpers that the engine's test crates share"
 publish = false
 
 [lints]

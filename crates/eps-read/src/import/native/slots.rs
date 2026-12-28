@@ -8,12 +8,12 @@ use vectorcraft_doc::text::{FileFont, FileFonts, MAX_FILE_FONTS};
 pub(super) const TEXT_LEFT_OUT: &str = "text objects whose type couldn't be read from the file's text document or its page are left out";
 
 /// The same for a file without a page to take shown type from.
-pub(super) const TYPE_LEFT_OUT: &str = "text objects of kinds VectorCraft doesn't read from the file's text document yet are left out";
+pub(super) const TYPE_LEFT_OUT: &str = "text objects of kinds aboeldahab Art doesn't read from the file's text document yet are left out";
 
 pub(super) const ART_LEFT_OUT: &str = "hidden layers have art this can't read";
 
 /// Art of layers that show, left out of a file that opens without its page. What it is follows.
-pub(crate) const SHOWN_ART_LEFT_OUT: &str = "art VectorCraft can't read from the file yet is left out";
+pub(crate) const SHOWN_ART_LEFT_OUT: &str = "art aboeldahab Art can't read from the file yet is left out";
 
 /// Symbols with type that isn't made, or that is to come in as outlines, and those that hold an instance
 /// of one, left out. Their names follow.
@@ -40,7 +40,7 @@ pub(super) const SHOWN_NOT_ON_PAGE: &str =
 /// Does this import note say that the file has something the document doesn't (hidden text, art or
 /// layers that could not be read, opacity masks left out of objects that are painted, the look of type
 /// whose art style wasn't read, an effect that isn't read and has no drawing, glyphs of a font it
-/// carries that aren't drawn, characters in a CMap VectorCraft doesn't have, which can be other ones
+/// carries that aren't drawn, characters in a CMap aboeldahab Art doesn't have, which can be other ones
 /// in the document, or the page's type that no text object takes or may not take)?
 /// Writing the document over the file would lose it for good.
 pub fn is_loss(note: &str) -> bool {

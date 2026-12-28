@@ -14,7 +14,7 @@
 //!   by themselves. The file doesn't say where a numbering starts again, so its text in `\pntext`
 //!   decides: when a number isn't the one there, the numbering goes on from that one. So it is for
 //!   the numbers in a table, which go down the columns. A text that isn't a number in the format
-//!   of `\pn`, or whose format VectorCraft's lists don't have, is placed as it is and counts as the
+//!   of `\pn`, or whose format aboeldahab Art's lists don't have, is placed as it is and counts as the
 //!   next number. One with other zeros before the number or letters in the other case is placed as it
 //!   is too, and the numbering goes on from it. The text of a bullet that `\pn` gives no character is
 //!   placed as it is.
@@ -46,7 +46,7 @@ use super::{Chars, Dest, Justify, MAX_RUNS, MAX_TABLE, Para, Reader, Script, tex
 /// units.
 const MAX_LEVEL_TEXT: usize = 1024;
 
-/// The control words of the `\pn` number formats that VectorCraft's lists don't have.
+/// The control words of the `\pn` number formats that aboeldahab Art's lists don't have.
 #[rustfmt::skip]
 const OTHER_FORMATS: &[&str] = &[
     "pncard", "pnord", "pnordt", "pnbidia", "pnbidib", "pnaiu", "pnaiud", "pnaiueo", "pnaiueod", "pnchosung", "pncnum", "pndbnum",
@@ -470,7 +470,7 @@ struct List {
     older: bool,
     /// It is a bullet of `\pn`.
     bullet: bool,
-    /// Its numbers are in a format VectorCraft doesn't have.
+    /// Its numbers are in a format aboeldahab Art doesn't have.
     other: bool,
 }
 
@@ -1608,7 +1608,7 @@ mod tests {
         let body: String = (1..=4).map(|ls| para(ls, 0, "go")).collect();
         let (story, warnings) = read(&file(&lists, "", &body));
         assert_eq!(shown(&story), ["- Step 1: go", "- %17.\tgo", "1. go", "- go"]);
-        assert_eq!(warnings, ["the RTF file's list numbers in a format VectorCraft doesn't have were written in Arabic digits"]);
+        assert_eq!(warnings, ["the RTF file's list numbers in a format aboeldahab Art doesn't have were written in Arabic digits"]);
         let red = Paint::solid(vectorcraft_color::Color::rgb8(255, 0, 0));
         let runs: Vec<_> =
             story.runs.iter().take(2).map(|r| (r.text.as_str(), r.style.font_style.as_str(), r.style.size, r.style.fill == red)).collect();
@@ -1770,7 +1770,7 @@ mod tests {
 
     #[test]
     fn an_older_number_kept_as_its_text_counts_and_gives_no_warning() {
-        let changed = "the RTF file's list numbers in a format VectorCraft doesn't have were written in Arabic digits";
+        let changed = "the RTF file's list numbers in a format aboeldahab Art doesn't have were written in Arabic digits";
         let item = |drawn: &str| format!(r"\pard{drawn}{{\*\pn\pnlvlbody\pnord\pnstart1{{\pntxta .}}}}x\par ");
         let (first, second) = (item(r"{\pntext 1st.\tab}"), item(r"{\pntext 2nd.\tab}"));
         let (story, warnings) = read(&file(&[], "", &format!("{first}{second}")));
@@ -1794,7 +1794,7 @@ mod tests {
     /// A marker that isn't shown is counted, and gives no warning about what its text changed.
     #[test]
     fn a_marker_that_is_left_out_gives_no_warning() {
-        let changed = "the RTF file's list numbers in a format VectorCraft doesn't have were written in Arabic digits";
+        let changed = "the RTF file's list numbers in a format aboeldahab Art doesn't have were written in Arabic digits";
         let picture = "the RTF file's picture bullets were left out, and the characters it has for them were placed";
         let lists = [
             level(r"\levelnfcn5", "", r"\'02\'00)"),
@@ -1836,7 +1836,7 @@ mod tests {
     /// The number of a note whose place is before a hidden paragraph mark comes after the mark.
     #[test]
     fn a_marker_whose_line_gets_its_text_after_a_hidden_paragraph_mark_gives_its_warning() {
-        let changed = "the RTF file's list numbers in a format VectorCraft doesn't have were written in Arabic digits";
+        let changed = "the RTF file's list numbers in a format aboeldahab Art doesn't have were written in Arabic digits";
         let picture = "the RTF file's picture bullets were left out, and the characters it has for them were placed";
         let lists = [level(r"\levelnfcn5", "", r"\'02\'00."), level(r"\levelnfcn23\levelpicture0", "", r"\'01 ")];
         let read = |body: &str| read(&file(&lists, "", body));

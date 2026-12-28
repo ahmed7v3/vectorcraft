@@ -6,7 +6,7 @@
 //! `selection` of its document gives the text range, as
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/Document/> describes it.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - One text range is selected at a time in a run: a run of characters in one text frame, or the
 //!   whole text of a story of two or more frames, which is what the Type tool can select. A range
 //!   that reaches over several frames and is not the whole story is refused.

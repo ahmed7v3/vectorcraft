@@ -10,7 +10,7 @@ use vectorcraft_text_import as text_import;
 
 use super::reader::Reader;
 
-/// A file format of VectorCraft, with what reads its files ([`Reader`]).
+/// A file format of aboeldahab Art, with what reads its files ([`Reader`]).
 pub type Format = vectorcraft_engine_base::Format<Reader>;
 
 pub(super) const ARTBOARD: FormatOption = FormatOption {
@@ -371,11 +371,11 @@ const _: () = {
     }
 };
 
-/// Every format VectorCraft reads or writes. Append-only: new formats go at the end.
+/// Every format aboeldahab Art reads or writes. Append-only: new formats go at the end.
 pub const FORMATS: &[Format] = &[
     Format {
         id: "vectorcraft",
-        label: "VectorCraft",
+        label: "aboeldahab Art",
         extensions: &[vectorcraft_format::EXTENSION, vectorcraft_format::LEGACY_EXTENSION],
         mime: "application/json",
         read: true,
@@ -542,7 +542,7 @@ pub const FORMATS: &[Format] = &[
     },
     Format {
         id: "template",
-        label: "VectorCraft Template",
+        label: "aboeldahab Art Template",
         extensions: &["vctemplate"],
         mime: "application/json",
         read: true,
@@ -840,7 +840,7 @@ pub const OPEN_EXTS: &[&str] = &[
 /// `.epsf`, `.ps`, Targa, PCX, Pixar, JPEG 2000, HEIC/HEIF, AVIF, JPEG XL, `.cdr` or `.cmx` type, nor one for the `.pns`, `.dib`, `.rle` and `.jpe`
 /// names of PNG, BMP and JPEG files, or the JFIF names `.jfif`, `.jfi` and `.jif` of JPEG files
 /// (File › Open and Place still read them all). On Linux the desktop entry's EPS and JPEG types
-/// (shared-mime-info's) also cover `.epsf` and `.jpe`, so file managers offer VectorCraft for them.
+/// (shared-mime-info's) also cover `.epsf` and `.jpe`, so file managers offer aboeldahab Art for them.
 /// The packaging declares no type for PICT pictures, CGM files or layered raster `.pcraft` documents
 /// either.
 pub const UNASSOCIATED_EXTS: &[&str] = &[
@@ -1164,7 +1164,7 @@ pub fn label_sort_key(label: &str) -> String {
     label.to_lowercase()
 }
 
-/// `filters` in the order dialogs list them: the VectorCraft format, then the others by name
+/// `filters` in the order dialogs list them: the aboeldahab Art format, then the others by name
 /// ([`label_sort_key`]). Filters of one name keep their order.
 pub(super) fn in_dialog_order(filters: impl IntoIterator<Item = DialogFilter>) -> Vec<DialogFilter> {
     let mut filters: Vec<DialogFilter> = filters.into_iter().collect();
@@ -1179,7 +1179,7 @@ pub fn open_filters() -> impl Iterator<Item = DialogFilter> {
 }
 
 /// File › Open's filters: "All readable files" first ([`open_extensions`] with
-/// [`TEXT_DOCUMENT_EXTS`]), then VectorCraft, then the other documents by name: the readable
+/// [`TEXT_DOCUMENT_EXTS`]), then aboeldahab Art, then the other documents by name: the readable
 /// formats, text, RTF and Word (`.docx` and `.doc`) and one per importer plug-in (under its name,
 /// with the extensions [`open_extensions`] takes from it). The files that are not documents follow
 /// as a group of their own, by name: swatch and graphic style libraries (which open in their library
@@ -1231,7 +1231,7 @@ pub fn library_open_filters(
     std::iter::once((library_label, library_exts)).chain(builtin_open_filters().filter(move |f| f.0 != library_label))
 }
 
-/// File → Place dialog filters: "All placeable files", then VectorCraft, then the other placeable
+/// File → Place dialog filters: "All placeable files", then aboeldahab Art, then the other placeable
 /// formats, text, RTF and Word (`.docx` and `.doc`) by name.
 pub fn place_filters() -> impl Iterator<Item = DialogFilter> {
     std::iter::once(("All placeable files", place_exts())).chain(in_dialog_order(placeable_filters()))

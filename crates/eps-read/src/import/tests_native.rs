@@ -1354,11 +1354,11 @@ fn unknown_operator_between_objects_falls_back() {
 fn unread_object_without_page_art_names_what_is_unread() {
     let art = native(&layer("Mixed", true, &os1_group(&format!("{}\nZZ", square(50, 10)))));
     let e = crate::ai_alone(&private(&art)).unwrap_err();
-    assert_eq!(e, "it has operators VectorCraft doesn't know (`ZZ`), which VectorCraft doesn't read from it yet");
+    assert_eq!(e, "it has operators aboeldahab Art doesn't know (`ZZ`), which aboeldahab Art doesn't read from it yet");
     let pattern = os1_group(&format!("(Absent) 0 0 1 1 0 0 0 0 0 [1 0 0 1 0 0] p\n{}", square_path(70, 10)));
     let art = native(&layer("Mixed", true, &format!("{}\n{pattern}", os1_group(&format!("{}\nZZ", square(50, 10))))));
     let e = crate::ai_alone(&private(&art)).unwrap_err();
-    assert_eq!(e, "it has operators VectorCraft doesn't know (`ZZ`) and pattern fills, which VectorCraft doesn't read from it yet");
+    assert_eq!(e, "it has operators aboeldahab Art doesn't know (`ZZ`) and pattern fills, which aboeldahab Art doesn't read from it yet");
 }
 
 /// The file with the editing copy `art` and no page: what can't be read is left out.
@@ -1473,7 +1473,7 @@ fn late_records_that_claim_an_unread_mask_owner_refuse_the_file() {
         let body = format!("{}{dictionary}{record}\n{}", os1_group(&square(20, 20)), square(80, 80));
         let art = native(&layer("Art", true, &body));
         let error = alone_leaving_out(&art).unwrap_err();
-        assert_eq!(error, "it has operators VectorCraft doesn't know (`ZZ`), which VectorCraft doesn't read from it yet", "{record}");
+        assert_eq!(error, "it has operators aboeldahab Art doesn't know (`ZZ`), which aboeldahab Art doesn't read from it yet", "{record}");
     }
 }
 
@@ -1491,7 +1491,7 @@ fn unread_opacity_masks_on_layers_and_clipping_paths_refuse_the_file() {
     ] {
         let art = native(&(layer("Live", true, &square(10, 10)) + &layer("Masked", true, &body)));
         let error = alone_leaving_out(&art).unwrap_err();
-        assert_eq!(error, "it has operators VectorCraft doesn't know (`ZZ`), which VectorCraft doesn't read from it yet", "{body}");
+        assert_eq!(error, "it has operators aboeldahab Art doesn't know (`ZZ`), which aboeldahab Art doesn't read from it yet", "{body}");
     }
 }
 
@@ -1505,7 +1505,7 @@ fn ruler_guides_do_not_count_as_remaining_art() {
     assert_eq!(guide_lines(&doc).len(), 1, "{notes:?}");
     let art = file(&format!("{guide}ZZ"));
     let error = alone_leaving_out(&art).unwrap_err();
-    assert_eq!(error, "it has operators VectorCraft doesn't know (`ZZ`), which VectorCraft doesn't read from it yet");
+    assert_eq!(error, "it has operators aboeldahab Art doesn't know (`ZZ`), which aboeldahab Art doesn't read from it yet");
 }
 
 /// The transparency written after an object that is left out isn't given to the group before it.
@@ -1554,7 +1554,7 @@ fn a_pattern_that_is_not_in_the_file_paints_with_nothing() {
 #[test]
 fn a_file_of_nothing_but_unread_art_does_not_open() {
     let e = alone_leaving_out(&native(&layer("Mixed", true, "ZZ"))).unwrap_err();
-    assert_eq!(e, "it has operators VectorCraft doesn't know (`ZZ`), which VectorCraft doesn't read from it yet");
+    assert_eq!(e, "it has operators aboeldahab Art doesn't know (`ZZ`), which aboeldahab Art doesn't read from it yet");
     let (_, notes) = alone_leaving_out(&native(&layer("Live", true, &square(10, 10)))).unwrap();
     assert_eq!(left_out_art(&notes), Vec::<&str>::new(), "{notes:?}");
 }
@@ -4523,7 +4523,7 @@ fn a_symbol_library_in_larger_units_comes_in_at_the_pages_size() {
     let points = board.replace("0 100 /Real", "0 1000 /Real").replace("100 0 /Real", "1000 0 /Real");
     let (d, warnings, _) = crate::layered_ai(&private(&library(&points)), in_points(pdf_part(10.0, 86.0), 10.0), vec![], false, true, 10.0).unwrap();
     assert_eq!(bar_bounds(&d), Some(craft_geom::Rect::new(-6.0, -1.0, 6.0, 1.0)), "{warnings:?}");
-    // A library VectorCraft wrote (its `%%Creator`) has its symbols at their own size, whatever its
+    // A library aboeldahab Art wrote (its `%%Creator`) has its symbols at their own size, whatever its
     // scale.
     let own =
         |setup: &str| library(setup).replacen("%!PS-Adobe-3.0 \n", &format!("%!PS-Adobe-3.0 \n%%Creator: {}\n", crate::ai_editing::CREATOR_TEXT), 1);
@@ -5940,7 +5940,7 @@ fn a_large_canvas_ai_keeps_its_symbols_at_the_pages_size() {
     }
 }
 
-/// A large canvas `.ai` that VectorCraft wrote (its `%%Creator`) has its symbols defined at their
+/// A large canvas `.ai` that aboeldahab Art wrote (its `%%Creator`) has its symbols defined at their
 /// own size, as its `.ai` save writes them: their art keeps that size, and the instance, scaled with
 /// the layers, draws the same box, however the file opens.
 #[test]
@@ -6595,7 +6595,7 @@ fn heading_type_at_scales(stories: &[(f64, &str)]) -> (Vec<vectorcraft_doc::Text
 }
 
 /// A paragraph style that only type in a symbol's art links is defined at the scale that type has in
-/// the symbol, so the linked paragraph has no overrides. In a large canvas file VectorCraft wrote,
+/// the symbol, so the linked paragraph has no overrides. In a large canvas file aboeldahab Art wrote,
 /// whose symbols are at their own size, the style is in the units of the canvas, ten times as large,
 /// and the paragraph keeps its own values.
 #[test]
@@ -9431,7 +9431,7 @@ fn threaded_frames_text(doc: &Document, k: usize) -> Vec<String> {
 }
 
 /// A blank story in an area frame, hidden or shown, comes in as a text object that keeps its frame
-/// and draws nothing (its spaces kept), as VectorCraft's Type tool keeps an empty frame (#85, #154).
+/// and draws nothing (its spaces kept), as aboeldahab Art's Type tool keeps an empty frame (#85, #154).
 /// As point type, hidden or shown, it draws nothing and has nothing to keep: it is left out, without
 /// a note that something wasn't read.
 #[test]
@@ -11828,7 +11828,7 @@ fn to_art(p: kurbo::Point) -> (f64, f64) {
     (p.x, 100.0 - p.y)
 }
 
-/// What the live envelope `envelope` (on the page axes) draws, as VectorCraft draws it: the
+/// What the live envelope `envelope` (on the page axes) draws, as aboeldahab Art draws it: the
 /// format's paths (each subpath filled on its own, in the color its type is drawn in) and the
 /// page's PostScript for them.
 fn drawn_envelope(envelope: &Node) -> (String, String) {
@@ -13271,7 +13271,7 @@ fn drawn_stroked_envelope(envelope: &Node) -> (String, String) {
 
 /// An envelope of type with a character stroke, Distort Appearance on, whose drawn art strokes the
 /// bent glyph outlines at the stroke's own weight (as `.ai` files draw the strokes of type in an
-/// envelope, however much the grid squeezes or stretches it) opens live: VectorCraft draws the
+/// envelope, however much the grid squeezes or stretches it) opens live: aboeldahab Art draws the
 /// stroke that way too (#6644).
 #[test]
 fn an_envelope_of_stroked_type_whose_drawn_art_strokes_the_bent_outlines_at_the_weight_opens_live() {
@@ -14549,7 +14549,7 @@ fn aligned_dash_path() -> kurbo::BezPath {
 }
 
 /// What [`aligned_dash_style`] draws along [`aligned_dash_path`], with its dashes aligned to corners
-/// and path ends by VectorCraft or (`aligned` false) not, as look operators in black.
+/// and path ends by aboeldahab Art or (`aligned` false) not, as look operators in black.
 fn aligned_dash_look(aligned: bool) -> String {
     use vectorcraft_color::{Color, Paint};
     use vectorcraft_doc::{Dash, LineCap, LineJoin, StrokeLayer};
@@ -14591,7 +14591,7 @@ fn dashed_paths(d: &Document) -> Vec<bool> {
 }
 
 /// A stroke whose dashes are aligned to corners and path ends comes in as the path with that stroke,
-/// editable, where VectorCraft's fitting draws as its drawn look.
+/// editable, where aboeldahab Art's fitting draws as its drawn look.
 #[test]
 fn dashes_aligned_to_corners_that_draw_as_the_look_come_in_live() {
     let (d, notes) = crate::ai_alone(&private(&aligned_dash_file(&aligned_dash_look(true)))).unwrap();
@@ -14709,7 +14709,7 @@ fn the_reads_apart_from_the_layers_check_no_aligned_dashes() {
 }
 
 /// A black stroke `width` units wide with butt caps, miter joins and width points `points` (their
-/// position along the path and both sides' share of the width), as VectorCraft holds it.
+/// position along the path and both sides' share of the width), as aboeldahab Art holds it.
 fn tapered_stroke(width: f64, points: &[(f64, f64)]) -> vectorcraft_doc::StrokeLayer {
     use vectorcraft_color::{Color, Paint};
     use vectorcraft_doc::{LineCap, LineJoin, StrokeLayer, WidthProfile};
@@ -14792,7 +14792,7 @@ fn tapered_paths(d: &Document) -> Vec<Strokes> {
 const TAPER: [(f64, f64); 2] = [(0.0, 1.0), (1.0, 0.2)];
 
 /// A stroke whose variable widths are written as one centered array comes in as the path with that
-/// stroke, editable, where VectorCraft draws it as its drawn look.
+/// stroke, editable, where aboeldahab Art draws it as its drawn look.
 #[test]
 fn centered_widths_that_draw_as_the_look_come_in_live() {
     // GUARDS: every object whose look draws something kept that look, its outline in place of the stroke.

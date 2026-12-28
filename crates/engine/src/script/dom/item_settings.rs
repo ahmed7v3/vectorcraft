@@ -7,7 +7,7 @@
 //! Assigning the value a member reads runs no command and does not throw, except as the
 //! `artworkKnockout` rule below says. `uuid` cannot be assigned.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - `artworkKnockout` is the Transparency panel's Knockout Group. It takes
 //!   `KnockoutState.ENABLED`, `DISABLED` and `INHERITED`. On a graph's series group whose graph
 //!   keeps another Knockout Group state, opacity, blend mode, isolated blending or knockout shape

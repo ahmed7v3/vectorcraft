@@ -808,7 +808,7 @@ fn quitting_asks_about_a_picture_and_the_next_start_finishes_it() {
     rig.click("Send for 5 credits");
     rig.until("the request", |rig| rig.service.count(GENERATE) == 1);
     assert!(matches!(rig.app.close_decision(), CloseDecision::Hold), "while it is sent");
-    assert!(rig.says("Quit VectorCraft"));
+    assert!(rig.says("Quit aboeldahab Art"));
     rig.click("Cancel");
     assert!(!rig.quits());
 
@@ -842,7 +842,7 @@ fn quitting_asks_about_the_picture_before_any_drawing_closes() {
         rig.settle();
     };
     assert!(matches!(rig.app.close_decision(), CloseDecision::Hold));
-    assert!(rig.says("Quit VectorCraft") && rig.app.closing.is_none(), "the drawing waits for the first answer");
+    assert!(rig.says("Quit aboeldahab Art") && rig.app.closing.is_none(), "the drawing waits for the first answer");
     rig.click("Quit");
     assert!(rig.app.closing.is_some(), "then the drawing with changes is asked about");
     answer(&mut rig, CloseAnswer::Cancel);

@@ -171,7 +171,7 @@ pub(super) fn em_along(g: &SGlyph, vertical: bool) -> f64 {
 }
 
 /// What a paragraph's Mojikumi set does to its characters. None, YakumonoHankaku,
-/// GyomatsuYakumonoHankaku, GyomatsuYakumonoZenkaku and YakumonoZenkaku follow VectorCraft's own
+/// GyomatsuYakumonoHankaku, GyomatsuYakumonoZenkaku and YakumonoZenkaku follow aboeldahab Art's own
 /// spacing rules, built on the help page's one-line description of each set
 /// (<https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/use-mojikumi-for-japanese-text-composition.html>).
 /// GyomatsuYakumonoZenkakuOrHankaku, TsumeGumi and BetaGumi also space the pairs of characters

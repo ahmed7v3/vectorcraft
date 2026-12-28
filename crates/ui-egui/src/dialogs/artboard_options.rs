@@ -11,7 +11,7 @@
 //! Under Global, Fade Region Outside Artboard and Update While Dragging set the application
 //! preferences `fadeRegionOutsideArtboard` and `artboardUpdateWhileDragging` for every document
 //! (https://web.archive.org/web/20210601162814/https://helpx.adobe.com/pdf/illustrator_reference.pdf, Artboard options).
-//! Convert to Artboards Offset below them, VectorCraft's own setting, is the preference `convertToArtboardsOffset`: how
+//! Convert to Artboards Offset below them, aboeldahab Art's own setting, is the preference `convertToArtboardsOffset`: how
 //! much Convert to Artboards grows or shrinks the artboards it makes.
 //! Sizing choices also go to the other selected artboards; fitting changes only the active
 //! artboard around stationary artwork.

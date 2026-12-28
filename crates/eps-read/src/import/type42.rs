@@ -22,7 +22,7 @@ use super::obj::Obj;
 pub(super) const MAX_FONT: usize = 32 << 20;
 
 /// Most tables a Type 42 font's TrueType font may list. Reading a glyph looks up several tables,
-/// and each lookup can go through the whole list. VectorCraft's own limit.
+/// and each lookup can go through the whole list. aboeldahab Art's own limit.
 pub(super) const MAX_TABLES: u16 = 256;
 
 /// The TrueType font of a Type 42 font's `sfnts` strings, or `None` when an element isn't a

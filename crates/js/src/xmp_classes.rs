@@ -31,13 +31,13 @@
 //!
 //! `serialize` and `serializeToArray` take the options, the padding, the indent, the newline and the
 //! base indent of a packet ([`crate::xmp::write`]). A padding of 0, the default, means the appropriate
-//! amount. VectorCraft's own rules for them: that amount is [`write::DEFAULT_PADDING`] characters in a
+//! amount. aboeldahab Art's own rules for them: that amount is [`write::DEFAULT_PADDING`] characters in a
 //! writable packet, which `putXMP` of an `XMPMeta` writes too, and none in a read-only one; an
 //! argument of `null` is one left out; an argument of another type or out of range throws; and an
 //! exact length counts the bytes of the packet in UTF-8, as `getPacketInfo().length` gives them. The
 //! reference gives no numbers for the options.
 //!
-//! VectorCraft's own rules: only a `.xmp` file opened with `OPEN_FOR_UPDATE` takes `putXMP`;
+//! aboeldahab Art's own rules: only a `.xmp` file opened with `OPEN_FOR_UPDATE` takes `putXMP`;
 //! `closeFile` always replaces the file through a temporary one when the folder may hold one, and
 //! with `CLOSE_UPDATE_SAFELY` it writes no other way, throwing and keeping the packet instead; an
 //! `XMPFile` is open only in the file run that opened it. Closing it successfully or beginning
@@ -1168,7 +1168,7 @@ thread_local! {
 }
 
 /// Sets the item of `items` in `specific` to `value`, or, when there is none, the one item in the
-/// language `generic` or a variant of it. VectorCraft's own rule: the `x-default` item is first; it
+/// language `generic` or a variant of it. aboeldahab Art's own rule: the `x-default` item is first; it
 /// is added with the value when there is none, and follows a change to an item that had the same
 /// text; a change to the `x-default` item also changes the items that had its text.
 fn set_lang(items: &mut Vec<Item>, generic: &str, specific: &str, value: String) {

@@ -2863,7 +2863,7 @@ impl<'p> Builder<'p> {
     /// that can't be told. The glyphs of one text object are one element with text knockout on, in which
     /// a later glyph replaces the earlier ones where it paints (ISO 32000-1, 9.3.8): a see-through stroke
     /// of an earlier glyph shows nothing under a later one. The line stays type with its replacement text
-    /// all the same, which is VectorCraft's own rule. `in_group`: in a knockout group of the file.
+    /// all the same, which is aboeldahab Art's own rule. `in_group`: in a knockout group of the file.
     fn note_covering_strokes(&mut self, glyphs: &[GlyphRun], opacity: f32, strokes: &LineStrokes, in_group: bool) {
         let opacities = strokes.opacities();
         if opacities.is_empty() || self.warnings.iter().any(|w| w == SPAN_STROKES_OVER_FILLS) {
@@ -2876,7 +2876,7 @@ impl<'p> Builder<'p> {
 
     /// Warn when the strokes at `over` among the `glyphs` of a line of ActualText spans, which come in over
     /// its type as outlines, are over glyphs of the line that cover them in the file, or when that can't be
-    /// told. The line keeps its replacement text whole, which is VectorCraft's own rule.
+    /// told. The line keeps its replacement text whole, which is aboeldahab Art's own rule.
     fn note_covering_outlines(&mut self, glyphs: &[GlyphRun], over: &[usize]) {
         if self.warnings.iter().any(|w| w == SPAN_OUTLINES_OVER_LETTERS) {
             return;
@@ -3108,7 +3108,7 @@ impl<'p> Builder<'p> {
         true
     }
 
-    /// Convert a hayro paint to a VectorCraft paint and opacity (`stroke`: for a stroke; `walked`:
+    /// Convert a hayro paint to an aboeldahab Art paint and opacity (`stroke`: for a stroke; `walked`:
     /// what it paints in the page's walk, which names its ink).
     pub(super) fn paint(&mut self, p: &craft::pdf::interpret::Paint<'_>, stroke: bool, walked: Option<Walked>) -> (Paint, f32) {
         let pattern = matches!(p, craft::pdf::interpret::Paint::Pattern(_));

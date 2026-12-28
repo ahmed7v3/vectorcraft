@@ -55,7 +55,7 @@ pub(crate) mod view;
 pub(crate) use control::DialogWork;
 pub use fonts::MAX_RECENT_FONTS;
 
-/// VectorCraft as the framework's services know it: the settings id, the name and the version.
+/// aboeldahab Art as the framework's services know it: the settings id, the name and the version.
 /// A nightly build gives its own name and feed version; the id stays the stable one, since the
 /// runtime keys a theme's `[apps.<id>]` pins on it.
 fn app_info() -> AppInfo {

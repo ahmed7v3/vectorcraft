@@ -6,7 +6,7 @@
 //! areas are high and dark areas low, Note Paper embosses it on grainy handmade paper, Plaster
 //! molds it from plaster with the dark areas raised, Torn Edges rebuilds it from ragged pieces of
 //! torn paper). Visual approximations, not reproductions of a proprietary algorithm; the ranges
-//! and defaults are chosen for VectorCraft.
+//! and defaults are chosen for aboeldahab Art.
 //!
 //! All five draw in grays and keep the object's coverage. Their sizes are in document points,
 //! whatever the raster's resolution. A see-through pixel inside the object's bounds counts as

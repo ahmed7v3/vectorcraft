@@ -45,17 +45,17 @@ pub fn editor_copy_published(ctx: &egui::Context) {
 /// or could not be: a later copy in another app changes it.
 type Held = Option<Vec<u8>>;
 
-/// VectorCraft's private flavour ([`PRIVATE`]) under each platform's name: a copy another
-/// VectorCraft process pastes exactly.
-pub static VECTORCRAFT_CLIP: ClipFormat = ClipFormat { mime: PRIVATE, macos: "com.storytold.vectorcraft.clip.v1", windows: "VectorCraft Clip v1" };
+/// aboeldahab Art's private flavour ([`PRIVATE`]) under each platform's name: a copy another
+/// aboeldahab Art process pastes exactly.
+pub static VECTORCRAFT_CLIP: ClipFormat = ClipFormat { mime: PRIVATE, macos: "com.storytold.vectorcraft.clip.v1", windows: "aboeldahab Art Clip v1" };
 
 /// Paths as a legacy `.ai` program ([`AICB`]) under the name other apps register on Windows. The
-/// macOS name is VectorCraft's own.
+/// macOS name is aboeldahab Art's own.
 static LEGACY_PATHS: ClipFormat = ClipFormat { mime: AICB, macos: "com.storytold.vectorcraft.legacy-paths", windows: "ADOBE AI3" }; // brand-ok: registered clipboard format
 
 /// FreeHand's own data ([`FREEHAND`]) under the names its versions register on Windows. FreeHand
 /// 9 copies as `FreeHand 9.0` and `FreeHand 8.0`; the names of the later versions follow the
-/// same pattern, and `FreeHand MX` is that app's name. The macOS names are VectorCraft's own.
+/// same pattern, and `FreeHand MX` is that app's name. The macOS names are aboeldahab Art's own.
 static FREEHAND_FORMATS: [ClipFormat; FREEHAND.len()] = [
     ClipFormat { mime: FREEHAND_11, macos: "com.storytold.vectorcraft.freehand-11", windows: "FreeHand 11.0" },
     ClipFormat { mime: FREEHAND_MX, macos: "com.storytold.vectorcraft.freehand-mx", windows: "FreeHand MX" },
@@ -85,7 +85,7 @@ pub fn register_formats() {
 }
 
 /// The system clipboard's size limits: craft-libs' defaults, which the other Craft apps copy and
-/// paste under too. The clipboard leaves VectorCraft's copy or the objects out of a Copy when
+/// paste under too. The clipboard leaves aboeldahab Art's copy or the objects out of a Copy when
 /// larger than `app_bytes`, and a paste reads either up to the same size, on Windows too.
 pub const CLIPBOARD_LIMITS: ClipboardLimits = ClipboardLimits::DEFAULT;
 
@@ -115,7 +115,7 @@ impl CopyNotes {
     }
 }
 
-/// What a Copy of `clip` offers, best first: VectorCraft's own copy ([`VECTORCRAFT_CLIP`]), the
+/// What a Copy of `clip` offers, best first: aboeldahab Art's own copy ([`VECTORCRAFT_CLIP`]), the
 /// Craft apps' objects ([`CRAFT_OBJECTS`]), then the engine's types in the engine's order
 /// ([`InternalClipboard::flavour_types`]: SVG, PDF, legacy paths, EMF and PNG, as Include SVG Code (`svg`), On
 /// Copy: PDF (`pdf`) and the system clipboard (`emf`) offer them, and text last: type's text, or
@@ -322,7 +322,7 @@ impl PassedOver {
     }
 }
 
-/// What a paste read from the system clipboard: a copy decoded from VectorCraft's private flavour
+/// What a paste read from the system clipboard: a copy decoded from aboeldahab Art's private flavour
 /// or the Craft apps' objects ([`COPIES`]), vector art read from its bytes, or another flavour to
 /// import.
 pub(crate) enum SystemPaste {
@@ -1439,7 +1439,7 @@ impl Publishing {
         }
     }
 
-    /// Text or a picture was copied in VectorCraft after the last import: Paste takes that.
+    /// Text or a picture was copied in aboeldahab Art after the last import: Paste takes that.
     fn replace_import(&mut self) {
         if let Some(imported) = &mut self.imported {
             imported.replaced = true;
@@ -1621,7 +1621,7 @@ impl VectorcraftApp {
 
     /// [`Self::publish_clipboard`], with the SVG left out when `svg_refused`.
     fn publish_clipboard_with(&mut self, cut: bool, svg_refused: bool) {
-        // Ruler guides copied alone stay in VectorCraft, but the Copy still replaces what the
+        // Ruler guides copied alone stay in aboeldahab Art, but the Copy still replaces what the
         // system clipboard held: it is emptied, so the next Paste takes the guides rather than
         // what another app copied before, and what another app copies after still wins (#3226).
         if !self.session.clipboard.has_art() {
@@ -2214,7 +2214,7 @@ impl VectorcraftApp {
     }
 
     /// Does the internal clipboard hold what a `clipboard.import*` command put there, with nothing
-    /// copied since, in VectorCraft or in another app? Paste then takes it and leaves the older copy
+    /// copied since, in aboeldahab Art or in another app? Paste then takes it and leaves the older copy
     /// on the system clipboard alone (#14769). An error when that can't be told
     /// ([`Self::nothing_copied_since_import`]).
     pub(crate) fn import_is_newest(&mut self) -> Result<bool, String> {
@@ -2304,7 +2304,7 @@ impl VectorcraftApp {
         }
     }
 
-    /// Work that reads VectorCraft's copy from another process or the Craft apps' objects
+    /// Work that reads aboeldahab Art's copy from another process or the Craft apps' objects
     /// ([`COPIES`]) off the UI thread and decodes it there; when neither decodes, the work reads
     /// the other formats ([`Self::read_system_flavour_later`]), and with none of those either it
     /// fails ([`UNREADABLE`]): the internal clipboard is not what the clipboard holds. `None` when no

@@ -1734,7 +1734,7 @@ enum Ems {
     None,
     /// Those without a character (over the Identity CMaps and the file's own).
     Blank,
-    /// All (down a column, or in a CMap VectorCraft can't read).
+    /// All (down a column, or in a CMap aboeldahab Art can't read).
     All,
 }
 
@@ -2107,7 +2107,7 @@ impl Interp<'_> {
     /// doesn't give: a Unicode CMap's codes are the characters, another CMap's are read by the CMap
     /// of that name and its character collection's CID → Unicode CMap (a code it doesn't map
     /// stands for none), set as type in the font of its CIDFont's name, vertical over a vertical
-    /// CMap (`WMode` 1). Control codes stand for no character. Type in a CMap VectorCraft can't
+    /// CMap (`WMode` 1). Control codes stand for no character. Type in a CMap aboeldahab Art can't
     /// read is left out, with a warning, each of its codes moving the point one em.
     /// Over other CMaps, see [`Self::missing_cid_type`].
     /// Inside a `cshow` procedure over such type, with the CIDFont current, the string must be the
@@ -2280,7 +2280,7 @@ impl Interp<'_> {
     }
 
     /// How strings in predefined CMap `cmap` decode (a CMap other than a Unicode CMap read once a
-    /// file); `None` when VectorCraft can't read it.
+    /// file); `None` when aboeldahab Art can't read it.
     fn predefined_codes(&mut self, cmap: &str) -> Option<Rc<super::predefined_cmap::CMapCodes>> {
         if let Some(form) = super::predefined_cmap::unicode_cmap(cmap) {
             return Some(Rc::new(super::predefined_cmap::CMapCodes::Unicode(form)));
@@ -3049,21 +3049,21 @@ const DECODED_BYTES: usize = 64;
 /// its width (16) and its move (40).
 const SHOWN_BYTES: usize = 128;
 
-/// The warning for type in a predefined CMap whose mappings VectorCraft doesn't have.
+/// The warning for type in a predefined CMap whose mappings aboeldahab Art doesn't have.
 pub(super) const UNREAD_CMAP: &str = "type in a CMap that couldn't be read was left out";
 
 /// The warning when a stand-in for a predefined CMap may change a character in the document or its
 /// glyph form.
-pub(super) const NEAR_CMAP: &str = "type in a CMap that VectorCraft doesn't have may show other characters, or other forms of them";
+pub(super) const NEAR_CMAP: &str = "type in a CMap that aboeldahab Art doesn't have may show other characters, or other forms of them";
 
-/// The warning for codes of a predefined CMap whose CIDs VectorCraft doesn't have, shown in the
+/// The warning for codes of a predefined CMap whose CIDs aboeldahab Art doesn't have, shown in the
 /// document as the notdef glyph.
-pub(super) const UNMAPPED_CMAP: &str = "characters in a CMap that VectorCraft doesn't have are shown as missing glyphs";
+pub(super) const UNMAPPED_CMAP: &str = "characters in a CMap that aboeldahab Art doesn't have are shown as missing glyphs";
 
 /// The warning in place of [`NEAR_CMAP`] and [`UNMAPPED_CMAP`] for a file whose characters read that
 /// way are not in the document: they are only measured, say, which can move what the file draws.
 pub(super) const UNSHOWN_CMAP: &str =
-    "type that isn't shown is in a CMap that VectorCraft doesn't have: what the file places by the size of that type may lie in other places";
+    "type that isn't shown is in a CMap that aboeldahab Art doesn't have: what the file places by the size of that type may lie in other places";
 
 /// Take [`UNSHOWN_CMAP`] out of the warnings of a file, those of its page and of its editing copy,
 /// when another of them says that the document has characters that may differ from the file's.

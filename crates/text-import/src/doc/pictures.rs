@@ -14,7 +14,7 @@
 //!   <https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-odraw/80b34530-4d17-4acc-baeb-e61e2932b5c4>)
 //!   says so, and its `fillBlip` (§2.3.7.7) names the picture as `pib` does.
 //!
-//! These rules are VectorCraft's own: a turned picture has the size the PICF gives before its turn;
+//! These rules are aboeldahab Art's own: a turned picture has the size the PICF gives before its turn;
 //! of a picture both linked and embedded, the embedded copy is placed; and a picture that is only
 //! linked is left out, and its file is never read. A picture that is stretched to fill a shape is placed
 //! as the picture of that size, turn and flip, at the fill's opacity, whatever the shape's outline. One

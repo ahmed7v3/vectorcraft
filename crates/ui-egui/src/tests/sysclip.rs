@@ -102,7 +102,7 @@ fn a_copy_on_offer_that_doesnt_decode_with_nothing_else_fails_the_paste() {
     assert_eq!(app.session.clipboard, copied);
 }
 
-/// A craft-objects copy with nothing VectorCraft can paste gives way to the SVG beside it, read off
+/// A craft-objects copy with nothing aboeldahab Art can paste gives way to the SVG beside it, read off
 /// the UI thread and at once.
 #[test]
 fn a_craft_objects_copy_with_nothing_to_paste_gives_way_to_the_svg() {
@@ -130,7 +130,7 @@ fn a_craft_objects_paste_names_a_table_in_words() {
     assert_eq!(crate::sysclip::feature_label(&Feature::MergedCells), "Merged cells");
 }
 
-/// A VectorCraft object part that pasted as its drawn copy is named in words, not as unknown.
+/// A aboeldahab Art object part that pasted as its drawn copy is named in words, not as unknown.
 #[test]
 fn a_known_dropped_requirement_shows_its_label() {
     use crate::sysclip::feature_label;
@@ -148,7 +148,7 @@ fn an_unknown_dropped_feature_shows_its_name_without_control_characters() {
     assert_eq!(crate::sysclip::feature_label(&Feature::Other("outer\u{7}_glow\n".into())), "Unknown feature: outer_glow");
 }
 
-/// The clipboard leaves VectorCraft's copy and the objects out of a Copy when they are over its
+/// The clipboard leaves aboeldahab Art's copy and the objects out of a Copy when they are over its
 /// limit and writes the rest; a copy whose parts all make nothing leaves the clipboard as it was.
 #[test]
 fn a_copy_leaves_out_its_own_formats_over_the_clipboards_limit_and_writes_the_rest() {

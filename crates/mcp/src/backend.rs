@@ -49,7 +49,7 @@ pub fn control_token() -> Result<String, String> {
 /// Opens and signs in one control connection; [`ControlClient::connect`] outside tests.
 pub(crate) type Connect = fn(SocketAddr, &str) -> Result<ControlClient, ConnectError>;
 
-/// A running VectorCraft app, reached through its loopback control port.
+/// A running aboeldahab Art app, reached through its loopback control port.
 pub struct Remote {
     addr: String,
     sock: SocketAddr,
@@ -187,15 +187,15 @@ impl Remote {
             self.client = None;
             let timeout = if closes_undo_group(method, params) { CALL_TIMEOUT } else { self.sign_in_timeout };
             let client = for_call(method, params, || self.sign_in(timeout))
-                .map_err(|e| format!("VectorCraft app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr))?;
+                .map_err(|e| format!("aboeldahab Art app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr))?;
             // A cancel that came as the sign-in ended: the connection stays for the next call.
             let canceled = for_call(method, params, cancel::is_cancelled);
             self.client = Some(client);
             if canceled {
-                return Err(format!("VectorCraft app at {}: {SIGN_IN_CANCELED}; `{method}`: nothing was sent", self.addr));
+                return Err(format!("aboeldahab Art app at {}: {SIGN_IN_CANCELED}; `{method}`: nothing was sent", self.addr));
             }
         }
-        self.client.as_mut().ok_or_else(|| format!("VectorCraft app at {} is not reachable; `{method}`: nothing was sent", self.addr))
+        self.client.as_mut().ok_or_else(|| format!("aboeldahab Art app at {} is not reachable; `{method}`: nothing was sent", self.addr))
     }
 }
 
@@ -217,9 +217,9 @@ impl Backend for Remote {
             // The connection survived: the app answered with this error.
             Err(e) if !client.is_broken() => Err(e),
             Err(_) if cancellable && cancel::is_cancelled() => Err(format!(
-                "VectorCraft app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
+                "aboeldahab Art app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
             )),
-            Err(e) => Err(format!("VectorCraft app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
+            Err(e) => Err(format!("aboeldahab Art app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
         }
     }
 

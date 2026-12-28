@@ -1672,12 +1672,12 @@ fn cmaps_over_predefined_cmaps_keep_their_characters() {
         ("90msp-RKSJ-H", own, "93fa4142", "日A本", &[]),
         // Without a mapping of its own.
         ("GB-EUC-H", "", "d6d041", "中A", &[]),
-        // VectorCraft has no CIDs for GBT-H, but its character collection reads the CMap's own.
+        // aboeldahab Art has no CIDs for GBT-H, but its character collection reads the CMap's own.
         ("GBT-H", "1 begincidchar <2121> 4559 endcidchar", "2121", "中", &[]),
         ("ETen-B5-H", "", "a4a4", "中", &[]),
         ("KSCms-UHC-H", "", "c7d1", "한", &[]),
         ("H", "", "467c", "日", &[]),
-        // Read with the nearest CMap VectorCraft carries.
+        // Read with the nearest CMap aboeldahab Art carries.
         ("78-RKSJ-H", "", "93fa", "日", &[super::text::NEAR_CMAP]),
         ("78-RKSJ-H", own, "42", "本", &[]),
         ("GB-H", "", "5650", "中", &[]),
@@ -1777,7 +1777,7 @@ fn cmaps_over_predefined_cmaps_draw_the_glyphs_a_cidfont_carries() {
     // A missing glyph in font 1 takes the predefined CMap's notdef CID 1 of font 0.
     let two = "/T /Own-H [/TestCID /TestCID] composefont 50 scalefont setfont";
     width(&format!("{} {two}", font("90msp-RKSJ-H", "1 usefont 1 begincidchar <01> 9 endcidchar")), "01", 30.0);
-    // VectorCraft has no CIDs for GBT-H: three codes of two bytes, each CID 0, with a warning.
+    // aboeldahab Art has no CIDs for GBT-H: three codes of two bytes, each CID 0, with a warning.
     let gbt = font("GBT-H", "1 begincidchar <2121> 1 endcidchar");
     let r = super::tests::read(&format!("{gbt} 10 20 moveto <2122212221222121> show"));
     assert_eq!(super::tests::program_warnings(&r.warnings), [super::text::UNMAPPED_CMAP], "{:?}", r.warnings);
@@ -1988,7 +1988,7 @@ fn approximate_predefined_cmap_misses_warn() {
 /// The fonts whose type may differ from the file's: what sets each, a code of it in hexadecimal, that
 /// code's last byte, and the warning when the document has the character. They are a CIDFont the file
 /// only names directly over a CMap read by a stand-in and over a CMap that extends it, and a CIDFont
-/// the file carries over CMaps that extend the same one and one whose CIDs VectorCraft doesn't have.
+/// the file carries over CMaps that extend the same one and one whose CIDs aboeldahab Art doesn't have.
 fn unsure_fonts() -> [(String, &'static str, &'static str, &'static str); 4] {
     let near = extending_cmap("Own-H", "78-RKSJ-H", "");
     let unmapped = extending_cmap("Own-H", "GBT-H", "");
@@ -2038,7 +2038,7 @@ fn characters_in_a_cmap_vectorcraft_lacks_warn_when_the_document_has_them() {
 
 /// The same characters only measured, by `stringwidth`, by `cshow`, by the bounds of their outlines,
 /// on the null device or in the colorant `None`, which paints nothing, give a warning that is not a
-/// loss. A CMap VectorCraft has gives none.
+/// loss. A CMap aboeldahab Art has gives none.
 #[test]
 fn characters_in_a_cmap_vectorcraft_lacks_are_no_loss_when_only_measured() {
     let measured = |hex: &str| {
@@ -2076,7 +2076,7 @@ fn characters_in_a_cmap_vectorcraft_lacks_are_no_loss_when_only_measured() {
 #[test]
 fn a_repeated_glyph_clip_warns_for_the_characters_of_both() {
     use super::text::{NEAR_CMAP, UNMAPPED_CMAP, UNSHOWN_CMAP};
-    // The same character of one font, over a CMap VectorCraft has and over one read by a stand-in.
+    // The same character of one font, over a CMap aboeldahab Art has and over one read by a stand-in.
     let clip = |cmap: &str, font: &str, hex: &str| {
         format!("/X /{cmap} [/{font}] composefont 20 scalefont setfont newpath 10 20 moveto <{hex}> false charpath clip")
     };
@@ -2241,7 +2241,7 @@ fn characters_in_a_cmap_vectorcraft_lacks_are_a_loss_in_the_document() {
 
 /// The CIDs a [`ParentCMap`](super::predefined_cmap::ParentCMap) gives the codes of a predefined
 /// CMap: a vertical one's glyph forms, also through its stand-in, those of the UTF-16 form of a
-/// Unicode code, and none for a code it doesn't map, for a CMap VectorCraft has no CIDs for, or for
+/// Unicode code, and none for a code it doesn't map, for a CMap aboeldahab Art has no CIDs for, or for
 /// bytes that are no character.
 #[test]
 fn predefined_parents_give_the_cids_of_their_codes() {

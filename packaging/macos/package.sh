@@ -53,7 +53,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> VectorCraft $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> aboeldahab Art $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 args=(-p vectorcraft-ql)
@@ -140,7 +140,7 @@ stapler_retry() {
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
-cp "$WORK/bin/vectorcraft" "$APP/Contents/MacOS/VectorCraft"
+cp "$WORK/bin/vectorcraft" "$APP/Contents/MacOS/aboeldahab Art"
 # The CLI too, beside the app: the ArtCraft Launcher finds `vectorcraft-cli` next to the app's
 # executable and registers `vectorcraft-cli mcp` for agents.
 cp "$WORK/bin/vectorcraft-cli" "$APP/Contents/MacOS/vectorcraft-cli"
@@ -153,7 +153,7 @@ printf 'APPL????' >"$APP/Contents/PkgInfo"
 # The craft-fonts fonts' licenses go in Resources with the other documentation.
 copy_docs "$APP/Contents/Resources"
 # The fonts the programs in Contents/MacOS read from ../Resources/fonts.
-write_font_folder "$APP/Contents/Resources/fonts" "$APP/Contents/MacOS/VectorCraft" "$APP/Contents/MacOS/vectorcraft-cli"
+write_font_folder "$APP/Contents/Resources/fonts" "$APP/Contents/MacOS/aboeldahab Art" "$APP/Contents/MacOS/vectorcraft-cli"
 bash "$HERE/scripting.sh" stage "$APP"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
@@ -166,7 +166,7 @@ for name in VectorCraftThumbnail VectorCraftPreview; do
 done
 # The bundled CLI is nested executable code; sign it before sealing the app bundle.
 sign --options runtime --identifier ai.storyteller.vectorcraft-cli "$APP/Contents/MacOS/vectorcraft-cli"
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/VectorCraft"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/aboeldahab Art"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
@@ -208,7 +208,7 @@ hdiutil_retry() {
     sleep $((attempt * 10))
   done
 }
-hdiutil_retry create create -srcfolder "$STAGE" -volname "VectorCraft" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
+hdiutil_retry create create -srcfolder "$STAGE" -volname "aboeldahab Art" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 # The app inside the image must still pass --strict, so a makehybrid-style regression can't ship.

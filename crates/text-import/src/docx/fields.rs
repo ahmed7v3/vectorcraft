@@ -10,7 +10,7 @@
 //!   it: a field can go from its codes to its result there, or end there. The codes of a field that begins in
 //!   a cell merged into another go on after the cell. One that begins in a deleted cell or row hides no text
 //!   after it. Either has its other characters after the cell too, unless its end is then missing for a
-//!   field around the cell. These are VectorCraft's own rules.
+//!   field around the cell. These are aboeldahab Art's own rules.
 //! - Field characters in deleted text (`w:del`, `w:moveFrom`) and in what is nested too deep to be read do
 //!   not count.
 //! - Of content in several forms ([`super::alternate`]), the characters of the form taken count. In a run

@@ -56,7 +56,7 @@ impl<'a> Reader<'a> {
 
     // ---- comments --------------------------------------------------------------------------
 
-    /// Takes the header comment `c` when it is one that says how VectorCraft wrote the data.
+    /// Takes the header comment `c` when it is one that says how aboeldahab Art wrote the data.
     fn header_mark(&mut self, c: &[u8]) -> bool {
         use crate::ai_editing::{PATTERN_RASTER_CANVAS, SCRIBBLE_ANGLES, TEMPLATE_LAYERS_FLAGGED};
         let marks = [
@@ -103,7 +103,7 @@ impl<'a> Reader<'a> {
             if let Some(v) = bytes.strip_prefix(b"%Creator:") {
                 let creator = v.trim_ascii();
                 self.symbols_own_size = crate::ai_editing::own_creator(creator);
-                self.type_state.own_file |= creator.starts_with(b"VectorCraft ");
+                self.type_state.own_file |= creator.starts_with(b"aboeldahab Art ");
                 self.crops_are_artboards = super::document::crops_are_artboards(creator);
                 // `Adobe Illustrator(R) 24.0` and the like.
                 const ILLUSTRATOR: &[u8] = b"Adobe Illustrator"; // brand-ok: the creator line the files have
@@ -402,7 +402,7 @@ impl<'a> Reader<'a> {
     }
 
     /// The scale [`Self::finish`] draws symbols' art at: a Large Canvas copy's, except in data
-    /// VectorCraft wrote.
+    /// aboeldahab Art wrote.
     pub(super) fn symbol_scale(&self) -> Option<f64> {
         self.large_canvas.filter(|s| *s != 1.0 && !self.symbols_own_size)
     }
@@ -1377,7 +1377,7 @@ impl<'a> Reader<'a> {
     /// swatch names of gradient mesh points and what geometry effects make for the comparisons with
     /// drawn looks ([`Reader::take_back_budgets`] takes back what is left; only a kept definition
     /// commits its mesh link bytes), with the scale to compare the outlines at and the patterns and spot
-    /// inks kept from placed PDFs, and whether VectorCraft wrote the file's type. What it reads is
+    /// inks kept from placed PDFs, and whether aboeldahab Art wrote the file's type. What it reads is
     /// finished with what this reader reads.
     fn lend_budgets(&mut self, sub: &mut Reader<'_>) {
         sub.finishes = self.finishes;
@@ -2541,7 +2541,7 @@ mod tests {
     /// Outlines in the definitions of a Large Canvas file, which are read at the file's size, are
     /// compared at the size the document draws them: a look 0.1 pt from what its Zig Zag draws is
     /// 1 pt away in a file at 1/10 scale, so it stays, and the exact look is live there. The
-    /// symbols of data VectorCraft wrote are drawn at the size they have in the file.
+    /// symbols of data aboeldahab Art wrote are drawn at the size they have in the file.
     #[test]
     fn outlines_in_a_large_canvas_files_definitions_are_checked_at_the_documents_scale() {
         // GUARDS: the outlines in definitions were compared at the file's size, so an object there

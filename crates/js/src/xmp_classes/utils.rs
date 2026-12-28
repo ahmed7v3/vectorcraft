@@ -6,7 +6,7 @@
 //! An argument that is not of the type the reference gives throws: no value is converted to text, a
 //! number or an object, except the field value of `composeFieldSelector`, which can be of any type.
 //! `null` is an optional argument left out. The reference gives no numbers for the options, so
-//! [`OPTIONS`] has VectorCraft's own, each a bit of its own. A call that throws leaves the metadata
+//! [`OPTIONS`] has aboeldahab Art's own, each a bit of its own. A call that throws leaves the metadata
 //! as it was.
 
 use std::collections::{BTreeMap, HashMap, HashSet};

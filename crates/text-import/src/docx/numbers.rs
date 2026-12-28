@@ -24,9 +24,9 @@
 //!   `continuous` and `nextColumn` where the page of the section before it can go on (§17.6.22,
 //!   <https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.sectiontype>).
 //!
-//! These rules are VectorCraft's own:
+//! These rules are aboeldahab Art's own:
 //!
-//! - Numbers in a format VectorCraft doesn't have are written in the format the file has for programs
+//! - Numbers in a format aboeldahab Art doesn't have are written in the format the file has for programs
 //!   without it (`mc:Fallback`), or else 1, 2, 3 or i, ii, iii, with a warning.
 //! - Numbers that restart on each page restart at each section that starts on a new page, and at the
 //!   first note after such a section without notes. There is a warning when an earlier note can be on
@@ -46,7 +46,7 @@ use super::headers::section_ends;
 use super::lists::{self, Format};
 use super::{Archive, El, Room, attr, child, local, relationship};
 
-/// The styles of the footnotes and of the endnotes without a format, or with only ones VectorCraft
+/// The styles of the footnotes and of the endnotes without a format, or with only ones aboeldahab Art
 /// doesn't have.
 const STYLES: [NumberStyle; 2] = [NumberStyle::Arabic, NumberStyle::LowerRoman];
 
@@ -62,9 +62,9 @@ enum Restart {
 #[derive(Clone, Copy)]
 struct Given {
     /// The style that writes it, or the one a compatibility block has in its place; None when
-    /// VectorCraft has neither.
+    /// aboeldahab Art has neither.
     style: Option<NumberStyle>,
-    /// VectorCraft doesn't have the format itself.
+    /// aboeldahab Art doesn't have the format itself.
     replaced: bool,
 }
 
@@ -175,7 +175,7 @@ fn listed(n: &El) -> bool {
     local(n) == Some("numFmt") && attr(n, "val").is_some_and(|v| FORMATS.contains(&v))
 }
 
-/// The number format that `n` is or, for a compatibility block, the first one in it. One VectorCraft
+/// The number format that `n` is or, for a compatibility block, the first one in it. One aboeldahab Art
 /// doesn't have takes the style of the block's `mc:Fallback`. Blocks can be in one another: the
 /// innermost one with such a style gives it.
 fn given(n: &El) -> Option<Given> {
@@ -191,7 +191,7 @@ fn given(n: &El) -> Option<Given> {
     Some(format)
 }
 
-/// The style that writes the format of the `w:numFmt` element `n`; None for one VectorCraft doesn't
+/// The style that writes the format of the `w:numFmt` element `n`; None for one aboeldahab Art doesn't
 /// have.
 fn style(n: &El) -> Option<NumberStyle> {
     if let Some("bullet" | "bahtText" | "dollarText" | "decimalHalfWidth") = attr(n, "val") {
@@ -207,7 +207,7 @@ fn style(n: &El) -> Option<NumberStyle> {
 #[derive(Clone, Copy)]
 pub(super) struct Rule {
     style: NumberStyle,
-    /// The document gives a format VectorCraft doesn't have.
+    /// The document gives a format aboeldahab Art doesn't have.
     replaced: bool,
     /// The number of the document's first note, and of the first one after a restart: 1 or more.
     start: u16,
@@ -343,7 +343,7 @@ pub(super) struct Numbers {
     from: u32,
     /// One doesn't follow the one before it.
     broken: bool,
-    /// The styles written in place of formats VectorCraft doesn't have, each one once.
+    /// The styles written in place of formats aboeldahab Art doesn't have, each one once.
     replaced: Vec<NumberStyle>,
     /// The page of one that restarts on each page can hold an earlier one.
     paged: bool,
@@ -382,7 +382,7 @@ impl Numbers {
         if !self.replaced.is_empty() {
             let numbers: Vec<_> = self.replaced.iter().map(|style| [1, 2, 3].map(|n| style.format(n)).join(", ")).collect();
             let numbers = numbers.join(" or ");
-            out.push(format!("the Word document's {notes} in a number format VectorCraft doesn't have were numbered {numbers}"));
+            out.push(format!("the Word document's {notes} in a number format aboeldahab Art doesn't have were numbered {numbers}"));
         }
         if self.paged {
             out.push(format!("the Word document's {notes} that restart their numbers on each page were numbered through each section instead"));

@@ -561,7 +561,7 @@ pub use new_document::{create_without_dialog as new_document_without_dialog, ope
 pub(crate) use shared::install_catalogs;
 pub use text_range_picker::open as open_color_picker;
 
-/// The words the window's shell shows its dialogs under: the rows of the open dialogs whose framework words VectorCraft
+/// The words the window's shell shows its dialogs under: the rows of the open dialogs whose framework words aboeldahab Art
 /// changes for now (`print::title_words`, `new_document::name_words`), or `None` when no such dialog is open.
 pub(crate) fn shell_words(app: &crate::VectorcraftApp) -> Option<craft::ui::runtime::env::WordRows> {
     [print::title_words(app), new_document::name_words(app)]

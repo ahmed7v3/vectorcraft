@@ -300,7 +300,7 @@ fn a_platform_font_folder_in_a_confined_folder_stays_confined_for_the_type1_sear
     }
 }
 
-/// The Type 1 search reads VectorCraft's own Fonts folder and the user's folders before the
+/// The Type 1 search reads aboeldahab Art's own Fonts folder and the user's folders before the
 /// platform's, so a large platform tree can't use up its limits before them.
 #[test]
 fn the_type1_search_reads_the_app_and_user_folders_first() {

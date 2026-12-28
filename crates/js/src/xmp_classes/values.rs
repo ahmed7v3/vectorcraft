@@ -4,7 +4,7 @@
 //! number, a boolean or an `XMPDateTime` ([`super::date`]), and `setProperty` stores the text that XMP
 //! writes for such a value (<https://developer.adobe.com/xmp/docs/xmp-namespaces/xmp-data-types/>).
 //!
-//! VectorCraft's own rules: a value that does not convert throws; an `INTEGER` is a whole number from
+//! aboeldahab Art's own rules: a value that does not convert throws; an `INTEGER` is a whole number from
 //! -(2^53 - 1) to 2^53 - 1, which a script's number holds exactly; a `NUMBER` is finite, is read with or
 //! without an exponent and is written without one; a text with more digits than a number holds is read
 //! as the nearest number, and throws when that is 0 and the text is not; and `True` and `False` are
@@ -32,7 +32,7 @@ pub(super) enum ValueType {
 }
 
 /// The constants of `XMPConst`, their values and the types they name. The reference's example for
-/// changing metadata passes `"xmpdate"`; the other values are VectorCraft's own.
+/// changing metadata passes `"xmpdate"`; the other values are aboeldahab Art's own.
 pub(super) const TYPES: [(&str, &str, ValueType); 5] = [
     ("STRING", "string", ValueType::Text),
     ("INTEGER", "integer", ValueType::Integer),

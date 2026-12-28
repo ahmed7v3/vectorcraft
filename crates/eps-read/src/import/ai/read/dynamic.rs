@@ -106,7 +106,7 @@ impl Reader<'_> {
 
     /// The changes that dictionary `o` gives the symbol instance just read. The instance leaves out
     /// a change that isn't read, with a note ([`INSTANCE_CHANGES_LEFT_OUT`]). A change it already has
-    /// from the entry VectorCraft writes goes only when `o` is known to give its part a style: it
+    /// from the entry aboeldahab Art writes goes only when `o` is known to give its part a style: it
     /// stays when `o` can't be read or gives a style to an id whose part isn't known.
     pub(super) fn instance_changes(&mut self, o: &Obj) {
         let (changed, replaced) = (holds(o, CHANGES), holds(o, REPLACED));

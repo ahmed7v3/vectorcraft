@@ -6,7 +6,7 @@
 //! together on one line are a word, whose font is the one that matches most of them; words next to
 //! each other in one font share an area, and all the areas in one font are a group. With an `area`,
 //! the shapes in it are compared as one group instead. How far apart the letters of a word and the
-//! words of an area may be, and how a word's font is chosen, are VectorCraft's own.
+//! words of an area may be, and how a word's font is chosen, are aboeldahab Art's own.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::f64::consts::PI;

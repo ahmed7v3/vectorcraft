@@ -744,7 +744,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
 pub(crate) const MITER_LIMIT: craft::i18n::Word = craft::i18n::Word::keyed("strokeEditor.miterLimit", "Miter limit");
 
 /// The app catalog's translation that replaces the editor's [`MITER_LIMIT`] in `lang`, where the editor's own word has
-/// none: VectorCraft's catalog calls the field "Miter Limit".
+/// none: aboeldahab Art's catalog calls the field "Miter Limit".
 pub(crate) fn miter_limit_override(lang: crate::i18n::Lang) -> Option<&'static str> {
     let translated = crate::i18n::tr(lang, "Miter Limit");
     (translated != "Miter Limit" && crate::i18n::tr_id(lang, MITER_LIMIT.id, MITER_LIMIT.english) == MITER_LIMIT.english).then_some(translated)

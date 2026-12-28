@@ -14,7 +14,7 @@
 //!   the shape that stands for it, whose OfficeArtFSPGR (§2.2.38) gives the group's coordinate system,
 //!   then the shapes and groups in it, each with an OfficeArtChildAnchor (§2.2.39) in those units.
 //!
-//! These rules are VectorCraft's own: a floating picture is placed in the text where its anchor is, at
+//! These rules are aboeldahab Art's own: a floating picture is placed in the text where its anchor is, at
 //! the size of the SPA's rectangle, which a turned one has before its turn. The pictures of a group are
 //! placed one after the other where the group's anchor is, in the file's order, each with the size, turn
 //! and flip that the groups around it give it, as those of a `.docx` document are; where they are in

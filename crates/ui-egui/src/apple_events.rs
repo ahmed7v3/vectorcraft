@@ -170,11 +170,11 @@ impl EventError {
             -10004,
             match agents.filter(|agents| agents.mcp_flag()) {
                 Some(agents) if agents.allowed() && !agents.settings().allow_agent_control => {
-                    "VectorCraft does not let other programs control it. Allow Agent Control is off in its saved agent settings."
+                    "aboeldahab Art does not let other programs control it. Allow Agent Control is off in its saved agent settings."
                 }
-                Some(_) => "VectorCraft does not let other programs control it. Turn on the ArtCraft Launcher's Settings › AI agents switch.",
+                Some(_) => "aboeldahab Art does not let other programs control it. Turn on the ArtCraft Launcher's Settings › AI agents switch.",
                 None => {
-                    "VectorCraft does not let other programs control it. Turn on “Let AI agents use this window” and Allow Agent Control in Preferences › AI Integrations."
+                    "aboeldahab Art does not let other programs control it. Turn on “Let AI agents use this window” and Allow Agent Control in Preferences › AI Integrations."
                 }
             },
         )
@@ -251,7 +251,7 @@ pub(crate) fn poll(app: &mut VectorcraftApp, ctx: &egui::Context) {
         // Before the check whether the app is ready: a command whose minute has ended does not run, even
         // when the app became ready for it in this pass.
         if app.instant() >= request.received + WAIT {
-            let _ = request.reply.send(Err(EventError::failed("VectorCraft was busy for a minute, so the command did not run.")));
+            let _ = request.reply.send(Err(EventError::failed("aboeldahab Art was busy for a minute, so the command did not run.")));
             continue;
         }
         if app.channel.is_none()
@@ -307,7 +307,7 @@ fn access(app: &VectorcraftApp) -> Access {
     let status = agents.status();
     match &status.problem {
         _ if status.starting => Access::Starting,
-        Some(problem) => Access::Refused(EventError::failed(format!("Other programs cannot control VectorCraft now. {problem}"))),
+        Some(problem) => Access::Refused(EventError::failed(format!("Other programs cannot control aboeldahab Art now. {problem}"))),
         None => Access::Refused(EventError::not_allowed(Some(agents))),
     }
 }
@@ -413,7 +413,7 @@ fn run(app: &mut VectorcraftApp, ctx: &egui::Context, event: &Event) -> Result<O
             let started = send(app, ctx, "engine.execute", json!({"command": "script.run", "params": params}))?;
             if started["running"] == true { Ok(Outcome::Script) } else { done(script_answer(&started)?) }
         }
-        _ => Err(EventError::new(-1708, "VectorCraft does not understand this command.")),
+        _ => Err(EventError::new(-1708, "aboeldahab Art does not understand this command.")),
     }
 }
 
@@ -493,7 +493,7 @@ fn resolve(app: &VectorcraftApp, desc: &Desc) -> Result<Target, EventError> {
         },
         (codes::DOCUMENT, Target::Application) => select(app, specifier),
         (codes::APPLICATION, Target::Application) => Ok(Target::Application),
-        (want, _) => Err(EventError::no_object(format!("VectorCraft has no “{}” there.", shown(want)))),
+        (want, _) => Err(EventError::no_object(format!("aboeldahab Art has no “{}” there.", shown(want)))),
     }
 }
 
@@ -552,7 +552,7 @@ fn value_of(app: &VectorcraftApp, target: &Target) -> EventResult {
         Target::Documents(uids) => uids.iter().map(|uid| reference(*uid)).collect::<Result<_, _>>().map(Desc::List),
         Target::Property(of, property) => match &**of {
             Target::Application => match *property {
-                codes::NAME => Ok(Desc::Text("VectorCraft".into())),
+                codes::NAME => Ok(Desc::Text("aboeldahab Art".into())),
                 codes::VERSION => Ok(Desc::Text(env!("CARGO_PKG_VERSION").into())),
                 codes::CLASS => Ok(Desc::Code(codes::APPLICATION)),
                 _ => Err(no_property(*property)),
@@ -592,13 +592,13 @@ fn document_property(app: &VectorcraftApp, uid: u64, property: u32) -> EventResu
 fn count(app: &VectorcraftApp, desc: &Desc, class: Option<&Desc>) -> Result<i32, EventError> {
     let n = match (resolve(app, desc)?, class) {
         (Target::Application, Some(Desc::Code(codes::DOCUMENT))) => app.session.documents().len(),
-        (Target::Application, Some(Desc::Code(_))) => return Err(EventError::no_object("VectorCraft counts only documents.")),
+        (Target::Application, Some(Desc::Code(_))) => return Err(EventError::no_object("aboeldahab Art counts only documents.")),
         (Target::Application, _) => return Err(EventError::parameter("Say what to count, such as every document.")),
         // A document has no elements.
         (Target::Document(_), Some(Desc::Code(_))) => 0,
         (Target::Document(_), _) => 1,
         (Target::Documents(uids), None | Some(Desc::Code(codes::DOCUMENT))) => uids.len(),
-        _ => return Err(EventError::wrong_type("VectorCraft counts only documents.")),
+        _ => return Err(EventError::wrong_type("aboeldahab Art counts only documents.")),
     };
     Ok(i32::try_from(n).unwrap_or(i32::MAX))
 }
@@ -655,7 +655,7 @@ fn send(app: &mut VectorcraftApp, ctx: &egui::Context, method: &str, params: Val
     Err(EventError::failed(if result["pending"] == REPLACE_FILES {
         "Not written: the command would replace files that are there beside the one you named. Write to another folder, or remove them first."
     } else {
-        "The command was not done: VectorCraft would ask a question about it."
+        "The command was not done: aboeldahab Art would ask a question about it."
     }))
 }
 
@@ -668,7 +668,7 @@ fn open_questions(app: &VectorcraftApp) -> Vec<DialogId> {
 fn answer(app: &mut VectorcraftApp, ctx: &egui::Context, method: &str, params: Value) -> Result<Value, EventError> {
     let (request, _answer) = ControlRequest::new(method, params);
     let Reply::Done(mut reply) = control::handle(app, ctx, &request) else {
-        return Err(EventError::failed("VectorCraft did not finish the command at once."));
+        return Err(EventError::failed("aboeldahab Art did not finish the command at once."));
     };
     if reply["ok"] != true {
         return Err(EventError::failed(reply["error"].as_str().unwrap_or("The command failed.")));
@@ -713,7 +713,7 @@ fn refuse_busy(app: &mut VectorcraftApp) -> Result<(), EventError> {
     if opening::may_switch(app) {
         return Ok(());
     }
-    Err(EventError::failed("VectorCraft cannot open, change to or close a document while a dialog is open or a drag goes on."))
+    Err(EventError::failed("aboeldahab Art cannot open, change to or close a document while a dialog is open or a drag goes on."))
 }
 
 /// Refuses to write the front document while a script runs, a dialog may show a preview in it or a drag
@@ -723,7 +723,7 @@ fn refuse_unfinished(app: &VectorcraftApp) -> Result<(), EventError> {
     refuse_during_script(app)?;
     let dragging = app.session.active().is_some_and(|doc| doc.interaction.as_ref().is_some_and(|it| it.label != "Typing"));
     if dragging || app.asking_dialog_open() {
-        return Err(EventError::failed("VectorCraft cannot write a document while a dialog is open or a drag goes on."));
+        return Err(EventError::failed("aboeldahab Art cannot write a document while a dialog is open or a drag goes on."));
     }
     Ok(())
 }
@@ -743,7 +743,7 @@ fn bring_to_write(app: &mut VectorcraftApp, ctx: &egui::Context, uid: u64) -> Re
 fn refuse_loss(app: &VectorcraftApp, path: &str) -> Result<(), EventError> {
     match app.session.active().and_then(|doc| fileio::overwrite_losses(doc, path, &Value::Null)) {
         Some(losses) => Err(EventError::failed(format!(
-            "Not written: opening this file left out what VectorCraft can't read yet ({}), and replacing it would lose that. Write to another file.",
+            "Not written: opening this file left out what aboeldahab Art can't read yet ({}), and replacing it would lose that. Write to another file.",
             fileio::losses_summary(losses)
         ))),
         None => Ok(()),
@@ -783,7 +783,7 @@ fn save(app: &mut VectorcraftApp, ctx: &egui::Context, uid: u64, file: Option<&s
     // document's file by the document's own path, which the script may have written in another way.
     let own = app.session.active().and_then(|doc| doc.path.as_deref()).filter(|own| io::save::same_file(Path::new(own), Path::new(&target)));
     if app.saves.changed_on_disk(uid, Path::new(own.unwrap_or(&target))) {
-        return Err(EventError::failed("Not saved: another program changed the file since VectorCraft read or wrote it. Save to another file."));
+        return Err(EventError::failed("Not saved: another program changed the file since aboeldahab Art read or wrote it. Save to another file."));
     }
     params["wait"] = json!(true);
     send(app, ctx, "app.save", params).map(|_| ())

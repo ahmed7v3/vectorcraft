@@ -56,7 +56,7 @@ const PERCENT: i64 = key(b"#Prc");
 const MAX_STEP_VALUES: usize = 12;
 /// The longest menu command string and menu item label looked up, in bytes.
 const MAX_MENU_TEXT: usize = 1024;
-/// The largest scale taken either way from 0, in percent (VectorCraft's own limit).
+/// The largest scale taken either way from 0, in percent (aboeldahab Art's own limit).
 const MAX_SCALE: f64 = 100_000.0;
 /// The most steps between the keys of a blend, the heaviest stroke in points, the largest miter
 /// limit and the largest arrowhead scale in percent, as `object.blend.options`, `stroke.set` and

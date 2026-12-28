@@ -7,7 +7,7 @@
 //! areas in black and light areas in white on a textured paper, Halftone Pattern keeps the range of
 //! tones under a screen, Reticulation clumps the shadows and lightly grains the highlights, Water
 //! Paper lets colors flow and blend on damp fibrous paper). Visual approximations, not reproductions
-//! of a proprietary algorithm; the ranges and defaults are chosen for VectorCraft.
+//! of a proprietary algorithm; the ranges and defaults are chosen for aboeldahab Art.
 //!
 //! All five keep the object's coverage. Their sizes are in document points, whatever the raster's
 //! resolution; where a pixel is wider than a point, the marks that are a point wide are a pixel

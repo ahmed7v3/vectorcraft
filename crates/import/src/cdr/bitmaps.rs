@@ -32,7 +32,7 @@ pub(super) type Stored = HashMap<(usize, MonoColors), (Arc<Raster>, Option<Store
 
 /// The most pixels of 1-bit bitmaps stored again in other colors, all bitmaps together: seven more
 /// copies of an A4 page at 1,200 dpi. The reader limits the pixels of all bitmaps, but not how many
-/// colors a drawing shows one of them in. The value is VectorCraft's own.
+/// colors a drawing shows one of them in. The value is aboeldahab Art's own.
 pub(super) const MAX_RECOLORED_PIXELS: u64 = 1 << 30;
 
 impl Builder {

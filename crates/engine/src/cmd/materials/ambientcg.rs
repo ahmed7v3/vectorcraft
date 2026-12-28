@@ -1,5 +1,5 @@
 //! Desktop ambientCG actions. The network client is shared with other Craft apps; consent and
-//! document/library installation are VectorCraft policy.
+//! document/library installation are aboeldahab Art policy.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 

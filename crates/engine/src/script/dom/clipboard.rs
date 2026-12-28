@@ -3,7 +3,7 @@
 //! and Paste on the active document, run as `edit.copy`, `edit.cut` and `edit.paste` in the run's
 //! transaction.
 //!
-//! VectorCraft's own rules, which the help page does not state: with nothing selected, or no
+//! aboeldahab Art's own rules, which the help page does not state: with nothing selected, or no
 //! document open, `copy` and `cut` do nothing; while text is selected, by the script
 //! (`TextRange.select`) or by the person, the three act on that text ([`super::text::clip`]); with
 //! the clipboard empty `paste` does nothing; and `paste` with no document open throws

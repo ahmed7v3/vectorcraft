@@ -41,7 +41,7 @@ pub const EMF: &str = "image/emf";
 /// beside, or instead of, a PDF (#1499).
 pub const EPS: &str = "application/postscript";
 /// A `.ai` or `.ait` file whose bytes are a PDF, copied in a file manager ([`file_flavour`]): Paste
-/// reads it as `document.open` does, from its editing data. The type is VectorCraft's own: no
+/// reads it as `document.open` does, from its editing data. The type is aboeldahab Art's own: no
 /// system clipboard carries it, and Paste asks for [`PDF`] to get it.
 pub const AI: &str = "application/x-ai";
 /// A DXF drawing file copied in a file manager ([`file_flavour`]): Paste reads it with
@@ -55,10 +55,10 @@ pub const HPGL: &str = "application/vnd.hp-hpgl";
 /// Paths as a complete legacy `.ai` file in its PostScript form: the `AICB` clipboard data, whose
 /// Windows format name is `ADOBE AI3`
 /// (<https://web.archive.org/web/20050126105313/https://partners.adobe.com/public/developer/en/illustrator/sdk/AI7FileFormat.pdf#page=120>).
-/// The type is VectorCraft's own name for it.
+/// The type is aboeldahab Art's own name for it.
 pub const AICB: &str = "application/x-vectorcraft-legacy-paths";
 /// FreeHand's own clipboard data under the Windows format name `FreeHand 11.0`. The type is
-/// VectorCraft's own name for it, as those of the other versions are.
+/// aboeldahab Art's own name for it, as those of the other versions are.
 pub const FREEHAND_11: &str = "application/x-vectorcraft-freehand-11";
 /// FreeHand's own clipboard data under the Windows format name `FreeHand MX`.
 pub const FREEHAND_MX: &str = "application/x-vectorcraft-freehand-mx";
@@ -75,7 +75,7 @@ pub const FREEHAND: [&str; 5] = [FREEHAND_11, FREEHAND_MX, FREEHAND_10, FREEHAND
 #[cfg(feature = "craft-objects")]
 pub const OBJECTS: &str = "application/x-craft-objects-v1";
 /// What Paste reads from the system clipboard when it doesn't hold this process's own copy (whose
-/// snapshot Paste takes without a read), best first: a copy another VectorCraft process made
+/// snapshot Paste takes without a read), best first: a copy another aboeldahab Art process made
 /// ([`PRIVATE`]), the Craft apps' objects ([`OBJECTS`]), then what other apps copy: FreeHand's own
 /// data, then vector art before text, text before bitmaps (word processors offer a picture of
 /// copied text too). Two or more rows of cells copied from a spreadsheet are the exception: Paste
@@ -85,7 +85,7 @@ pub const OBJECTS: &str = "application/x-craft-objects-v1";
 pub const PASTE_ORDER: [&str; 14] =
     [PRIVATE, OBJECTS, FREEHAND_11, FREEHAND_MX, FREEHAND_10, FREEHAND_9, FREEHAND_8, SVG, PDF, EPS, EMF, AICB, TEXT, BITMAP];
 /// What Paste reads from the system clipboard when it doesn't hold this process's own copy, best
-/// first: a copy another VectorCraft process made ([`PRIVATE`]), then what other apps copy. Two or
+/// first: a copy another aboeldahab Art process made ([`PRIVATE`]), then what other apps copy. Two or
 /// more rows of cells copied from a spreadsheet are the exception: Paste takes their text
 /// ([`table_before_picture`]) in place of the PDF, EPS or EMF picture beside it, unless FreeHand's
 /// own data is there too.
@@ -370,7 +370,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Load Metafile into Clipboard",
             [],
             None,
-            "{dataBase64 (EMF or WMF bytes), center?: [x, y]} replace the clipboard with the picture's objects (paths, clipping groups, images, point type; the images and patterns they use), centred on `center` (default: the first artboard) → {count, warnings}; records VectorCraft doesn't read are skipped with one warning; a picture cut short by a reader limit, images and pattern brushes that can't be read, clips that can't be applied and raster operations that can't be played each add a warning; then run edit.paste",
+            "{dataBase64 (EMF or WMF bytes), center?: [x, y]} replace the clipboard with the picture's objects (paths, clipping groups, images, point type; the images and patterns they use), centred on `center` (default: the first artboard) → {count, warnings}; records aboeldahab Art doesn't read are skipped with one warning; a picture cut short by a reader limit, images and pattern brushes that can't be read, clips that can't be applied and raster operations that can't be played each add a warning; then run edit.paste",
             has_doc,
             import_emf
         ),
@@ -737,7 +737,7 @@ impl Session {
     }
 
     /// Replace the clipboard with `clip` as it is: a copy pasted from the system clipboard (this
-    /// process's own, another VectorCraft process's or another Craft app's), which pastes as a
+    /// process's own, another aboeldahab Art process's or another Craft app's), which pastes as a
     /// copy made here does.
     pub fn adopt_copy(&mut self, clip: Clipboard) {
         self.clipboard = clip;
@@ -1259,7 +1259,7 @@ fn read_eps(bytes: &[u8]) -> Result<ArtRead> {
     }
     let fonts = super::super::fonts::generation();
     let mut loaded = load_picture(IMPORT_EPS, "Clipboard.eps", bytes)?;
-    // An EPS that carries VectorCraft's own document has no such marks: each point in it was drawn.
+    // An EPS that carries aboeldahab Art's own document has no such marks: each point in it was drawn.
     if !loaded.restored {
         drop_center_marks(&mut loaded.doc.layers);
     }

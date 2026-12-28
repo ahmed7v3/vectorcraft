@@ -149,7 +149,7 @@ pub fn warp_number(style: &str) -> Option<i64> {
 
 /// The Effect › Pathfinder effects by the `Command` number of their filter. `Command` 0 is Add
 /// (https://community.adobe.com/questions-652/liveeffect-xml-effect-is-added-under-the-object-795137);
-/// the numbers 1 to 11 are VectorCraft's own reader rules, learned from saved files. Trap (12) isn't
+/// the numbers 1 to 11 are aboeldahab Art's own reader rules, learned from saved files. Trap (12) isn't
 /// read.
 const PATHFINDER_COMMANDS: [&str; 12] = [
     "pathfinder.add",
@@ -176,7 +176,7 @@ pub fn pathfinder_command(id: &str) -> Option<i64> {
 /// each with its kind and, but for the three Pathfinder Options, the one value read: Soft Mix's mix
 /// and the Trap settings. Every operation needs each of them at this value, even where the operation
 /// doesn't use it, except that Soft Mix reads a `Mix` from 0.01 to 1 as its Mixing Rate
-/// (VectorCraft's own reader rule, learned from saved files: the rate is `Mix` times 100, within the
+/// (aboeldahab Art's own reader rule, learned from saved files: the rate is `Mix` times 100, within the
 /// effect's 1 to 100; a saved `Mix` outside that range keeps the drawn look). The options are read
 /// by [`pathfinder_options`].
 const PATHFINDER_OPTIONS: [(&str, Kind, Option<f64>); 12] = [
@@ -259,7 +259,7 @@ pub(super) struct ArtStyle {
     /// stroke it is not [`Self::plain`], and no other object is read with it.
     pub path_warp: bool,
     /// It is one or several Warps and Transforms (with copies too), in any order, on the whole object,
-    /// alone or with [`RASTER_EFFECTS`] in an order VectorCraft draws a blur in ([`blur_in_order`]), over
+    /// alone or with [`RASTER_EFFECTS`] in an order aboeldahab Art draws a blur in ([`blur_in_order`]), over
     /// fills and strokes that paint nothing and have no effects of their own: what an image is read
     /// with when it draws with its Warps and Transforms as its drawn look (`read::ops`' `styled`).
     pub image_shape: bool,
@@ -674,7 +674,7 @@ pub(super) fn art_styles_at(data: &[u8], ppi: f64) -> HashMap<String, ArtStyle> 
 /// What [`art_styles_in`] has to know of the program that wrote a section. Another app: the default.
 #[derive(Clone, Copy, Default)]
 pub(super) struct StyleWriter {
-    /// VectorCraft wrote the data ([`after_paint`]).
+    /// aboeldahab Art wrote the data ([`after_paint`]).
     pub own: bool,
     /// The section's Scribbles have their angles clockwise ([`crate::ai_editing::SCRIBBLE_ANGLES`]).
     pub clockwise_scribbles: bool,
@@ -1766,7 +1766,7 @@ fn shape_effect(f: &Filter) -> Option<Effect> {
     let id = match shape {
         0.0 => "convertToShape.rectangle",
         1.0 => "convertToShape.roundedRectangle",
-        // A relative Ellipse in the file is drawn round the enlarged box, and VectorCraft's inside
+        // A relative Ellipse in the file is drawn round the enlarged box, and aboeldahab Art's inside
         // it: it keeps its drawn look.
         2.0 if absolute => "convertToShape.ellipse",
         _ => return None,
@@ -2550,8 +2550,8 @@ fn reshapes_images(effects: &[Effect]) -> bool {
     shapes.peek().is_some() && shapes.all(|e| e.id.starts_with("warp.") || e.id == "distort.transform")
 }
 
-/// Does a Gaussian Blur among `effects`, on the whole object, draw in VectorCraft in the order they
-/// are listed in? VectorCraft bends and reshapes an object before it blurs it, so a blur listed before
+/// Does a Gaussian Blur among `effects`, on the whole object, draw in aboeldahab Art in the order they
+/// are listed in? aboeldahab Art bends and reshapes an object before it blurs it, so a blur listed before
 /// an effect that reshapes would draw otherwise than the file has it. A Transform is no such effect on
 /// an image (`image`): the blur moves, turns and scales with the art, and each copy carries it, so a
 /// blur may be listed before one that [`scales_evenly`] (`image_look`'s `blurs_follow` checks what
@@ -2576,7 +2576,7 @@ fn row_effects_unread(st: &ArtStyle) -> bool {
 }
 
 /// Does Transform `e` scale the object by the same factor in every direction, mirrored or not, or not
-/// at all with Transform Objects off? VectorCraft scales a blur's radius by one factor, and what the
+/// at all with Transform Objects off? aboeldahab Art scales a blur's radius by one factor, and what the
 /// blur painted scaled more one way than the other isn't such a blur.
 fn scales_evenly(e: &Effect) -> bool {
     let size = |key: &str| e.params[key].as_f64().unwrap_or(100.0).abs();
@@ -2617,7 +2617,7 @@ pub fn affine(p: &serde_json::Value) -> bool {
 
 /// Effect `e` of filter `f`, listed after the stack of the object's chain. A Pathfinder effect there
 /// applies after the object's fills and strokes, which changes what some operations draw
-/// ([`vectorcraft_effects::after_paint_matters`]). Earlier versions of VectorCraft listed every
+/// ([`vectorcraft_effects::after_paint_matters`]). Earlier versions of aboeldahab Art listed every
 /// Pathfinder effect there, without the `DisplayString` it now writes for one that applies after the
 /// paint, so in its `own` data one without that text applies to the members.
 fn after_paint(mut e: Effect, f: &Filter, own: bool) -> Effect {
@@ -2631,7 +2631,7 @@ fn after_paint(mut e: Effect, f: &Filter, own: bool) -> Effect {
 }
 
 /// The style of `filters`, with [`ArtStyle::without_unread`] where only effects on the object aren't read.
-/// `own`: VectorCraft wrote them ([`after_paint`]).
+/// `own`: aboeldahab Art wrote them ([`after_paint`]).
 fn style(filters: &[Filter], own: bool) -> ArtStyle {
     let (mut st, unread) = style_of(filters, own, false);
     if unread {
@@ -2693,13 +2693,13 @@ fn style_of(filters: &[Filter], own: bool, leave_out: bool) -> (ArtStyle, bool) 
     if st.effects.iter().skip_while(|e| is_pathfinder(&e.id)).any(|e| is_pathfinder(&e.id)) {
         b.plain = false;
     }
-    // Crop Marks and Rasterize are read as the object's only effect: how VectorCraft orders them among
+    // Crop Marks and Rasterize are read as the object's only effect: how aboeldahab Art orders them among
     // others, those of its fills and strokes included, hasn't been compared with a file.
     let effects = st.effects.len() + st.looks.iter().map(|l| l.effects.len()).sum::<usize>();
     if effects > 1 && st.effects.iter().any(|e| [vectorcraft_effects::CROP_MARKS, vectorcraft_effects::RASTERIZE].contains(&e.id.as_str())) {
         b.plain = false;
     }
-    // The file's inner glow covers the object's strokes too, and VectorCraft's stays inside its outline.
+    // The file's inner glow covers the object's strokes too, and aboeldahab Art's stays inside its outline.
     st.default_inner_glow = filters.iter().any(|f| f.name == INNER_GLOW && f.visible && !f.kinds.contains_key("gclr"));
     if st.default_inner_glow && st.items.iter().any(|i| matches!(i, StyleItem::Stroke { paint, .. } if !paint.is_none())) {
         b.plain = false;
@@ -2769,7 +2769,7 @@ fn style_of(filters: &[Filter], own: bool, leave_out: bool) -> (ArtStyle, bool) 
 
 /// Whether `f` is a painted Stroke Style filter with a variable width written as one centered array,
 /// `BSCenteredWidthsArray`. A Stroke Offset filter's profile and one written as each side's widths
-/// (`BSLeftWidthsArray` and `BSRightWidthsArray`, as VectorCraft saves it) are not.
+/// (`BSLeftWidthsArray` and `BSRightWidthsArray`, as aboeldahab Art saves it) are not.
 fn centered_widths(f: &Filter) -> bool {
     let each_side = f
         .arrays

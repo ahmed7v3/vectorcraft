@@ -118,7 +118,7 @@ pub fn metafile_preview(bytes: &[u8]) -> Option<&[u8]> {
     craft_eps::sections(bytes).ok()?.metafile
 }
 
-/// The native document an EPS file VectorCraft wrote carries, if any.
+/// The native document an EPS file aboeldahab Art wrote carries, if any.
 pub fn native(bytes: &[u8]) -> Option<Vec<u8>> {
     EpsFile::open(Source::Borrowed(bytes)).ok()?.native().ok()?
 }
@@ -133,7 +133,7 @@ pub fn has_editable_eps_data(bytes: &[u8]) -> bool {
     EpsFile::open(Source::Borrowed(bytes)).is_ok_and(|file| file.has_editable_data().unwrap_or(false))
 }
 
-/// The PNG thumbnail an EPS file VectorCraft wrote carries, if any.
+/// The PNG thumbnail an EPS file aboeldahab Art wrote carries, if any.
 pub fn thumbnail(bytes: &[u8]) -> Option<Vec<u8>> {
     file::section(sections(bytes)?.0, THUMBNAIL)
 }

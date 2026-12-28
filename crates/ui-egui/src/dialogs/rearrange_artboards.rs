@@ -12,7 +12,7 @@
 //! Enter runs `artboard.rearrange` with `indices` and `at` as one undo step
 //! (https://helpx.adobe.com/illustrator/desktop/create-manage-artboards/organize-manage-artboards/rearrange-artboards.html).
 //!
-//! Rearrange All Artboards also has a Preview check box (VectorCraft's own), off when the dialog opens:
+//! Rearrange All Artboards also has a Preview check box (aboeldahab Art's own), off when the dialog opens:
 //! while it is on, the artboards on the canvas follow the settings, OK keeps them as the one undo step
 //! and Cancel puts them back (#14245). Rearrange for the selected artboards never has it.
 //!

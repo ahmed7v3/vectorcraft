@@ -63,7 +63,7 @@ fn moved(notes: &str, first: &str) -> String {
 
 const PAGED: &str = "the Word document's footnotes that restart their numbers on each page were numbered through each section instead";
 
-/// Each number format VectorCraft has is kept, at the reference and in the note. Another one is
+/// Each number format aboeldahab Art has is kept, at the reference and in the note. Another one is
 /// replaced, with a warning, by the one the file has in its place or else by the numbers of a document
 /// without a format.
 #[test]
@@ -92,12 +92,12 @@ fn notes_have_the_number_format_of_the_document() {
         // Three digits are a custom format, with another one for readers that don't have it.
         let custom = r#"<mc:AlternateContent><mc:Choice Requires="w14"><w:numFmt w:val="custom" w:format="001, 002, 003, ..."/></mc:Choice><mc:Fallback><w:numFmt w:val="decimal"/></mc:Fallback></mc:AlternateContent>"#;
         assert_eq!(place(custom), (text(["004", "005"]), vec![moved(notes, "004")]), "{kind}");
-        // A custom format VectorCraft doesn't have is written in that other one, with a warning.
+        // A custom format aboeldahab Art doesn't have is written in that other one, with a warning.
         let four = custom.replace("001, 002, 003, ...", "0001, 0002, 0003, ...").replace("decimal", "upperLetter");
-        let warning = format!("the Word document's {notes} in a number format VectorCraft doesn't have were numbered A, B, C");
+        let warning = format!("the Word document's {notes} in a number format aboeldahab Art doesn't have were numbered A, B, C");
         assert_eq!(place(&four), (text(["D", "E"]), vec![moved(notes, "D"), warning]), "{kind}");
         let first_three = if kind == "footnote" { "1, 2, 3" } else { "i, ii, iii" };
-        let replaced = format!("the Word document's {notes} in a number format VectorCraft doesn't have were numbered {first_three}");
+        let replaced = format!("the Word document's {notes} in a number format aboeldahab Art doesn't have were numbered {first_three}");
         for format in ["chicago", "none", "custom"] {
             let expected = (text(default), vec![moved(notes, default[0]), replaced.clone()]);
             assert_eq!(place(&format!(r#"<w:numFmt w:val="{format}"/>"#)), expected, "{kind} {format}");
@@ -105,7 +105,7 @@ fn notes_have_the_number_format_of_the_document() {
         // The format in its place is that of the fallback, not that of another choice.
         let choice = r#"</mc:Choice><mc:Choice Requires="w15"><w:numFmt w:val="upperRoman"/></mc:Choice>"#;
         let two = four.replace("upperLetter", "lowerLetter").replace("</mc:Choice>", choice);
-        let warning = format!("the Word document's {notes} in a number format VectorCraft doesn't have were numbered a, b, c");
+        let warning = format!("the Word document's {notes} in a number format aboeldahab Art doesn't have were numbered a, b, c");
         let expected = (text(["d", "e"]), vec![moved(notes, "d"), warning]);
         assert_eq!(place(&two), expected, "{kind} with two choices");
         // The fallback of another property isn't one for the format.
@@ -121,14 +121,14 @@ fn notes_have_the_number_format_of_the_document() {
         assert_eq!(place(&around(&two)), expected, "{kind} in another block");
         let within = four.replace(r#"<w:numFmt w:val="upperLetter"/>"#, &two);
         assert_eq!(place(&within), expected, "{kind} with a block in the fallback");
-        // One VectorCraft doesn't have either leaves it to the outer one.
-        let warning = format!("the Word document's {notes} in a number format VectorCraft doesn't have were numbered I, II, III");
+        // One aboeldahab Art doesn't have either leaves it to the outer one.
+        let warning = format!("the Word document's {notes} in a number format aboeldahab Art doesn't have were numbered I, II, III");
         let expected = (text(["IV", "V"]), vec![moved(notes, "IV"), warning]);
         assert_eq!(place(&around(&four.replace("upperLetter", "chicago"))), expected, "{kind} with the outer fallback");
     }
 }
 
-/// The warning about formats VectorCraft doesn't have names each kind of number that sections have in
+/// The warning about formats aboeldahab Art doesn't have names each kind of number that sections have in
 /// place of them once.
 #[test]
 fn the_warning_names_the_numbers_of_every_section() {
@@ -138,7 +138,7 @@ fn the_warning_names_the_numbers_of_every_section() {
     let body = [section(&letters, &refers("One", 1)), digits, paragraph(&refers("Three", 3)), last(&letters)].concat();
     let (text, warnings) = placed(&body, "");
     assert_eq!(text, "OneA\nTwo2\nThreeC\nA N1\n2 N2\nC N3");
-    let replaced = "the Word document's footnotes in a number format VectorCraft doesn't have were numbered A, B, C or 1, 2, 3";
+    let replaced = "the Word document's footnotes in a number format aboeldahab Art doesn't have were numbered A, B, C or 1, 2, 3";
     assert_eq!(warnings, [moved("footnotes", ""), replaced.to_string()]);
 }
 
@@ -301,9 +301,9 @@ fn values_that_are_not_listed_count_as_left_out() {
     for format in ["x", "", "UpperRoman"] {
         assert_eq!(first(&numbered("footnote", &format!(r#"<w:numFmt w:val="{format}"/>"#))), expected("C"), "{format}");
     }
-    // A listed format VectorCraft doesn't have takes the place of the document's.
+    // A listed format aboeldahab Art doesn't have takes the place of the document's.
     let (text, mut warnings) = expected("3");
-    warnings.push("the Word document's footnotes in a number format VectorCraft doesn't have were numbered 1, 2, 3".to_string());
+    warnings.push("the Word document's footnotes in a number format aboeldahab Art doesn't have were numbered 1, 2, 3".to_string());
     for format in ["hex", "thaiCounting"] {
         assert_eq!(first(&footnotes(format, "", "")), (text.clone(), warnings.clone()), "{format}");
     }

@@ -59,7 +59,7 @@ pub const HYPHENATION_LANGUAGES: [&str; 11] = ["en-GB", "fr", "de", "es", "nl", 
 /// it take the default stops, with a warning.
 pub const MAX_STORY_TABS: usize = 1 << 20;
 /// The warning when [`MAX_STORY_TABS`] leaves tab stops out.
-const TABS_LEFT_OUT: &str = "tab stops past VectorCraft's limits were left out";
+const TABS_LEFT_OUT: &str = "tab stops past aboeldahab Art's limits were left out";
 /// A pattern on the frame or path of type that isn't read: that fill or stroke is left out.
 const TYPE_PATH_PATTERN_LEFT_OUT: &str = "pattern fills on the frame or path of type were left out";
 /// Characters are filled or stroked with a pattern that isn't read: that fill or stroke is black.
@@ -74,7 +74,7 @@ const MAX_TEXT_PATHS: usize = 4096;
 /// warning.
 const MAX_THREAD_WORK: usize = MAX_CHARS;
 /// The warning when [`MAX_TEXT_PATHS`] or [`MAX_THREAD_WORK`] leaves frames of linked areas out.
-const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past VectorCraft's limits were left out";
+const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past aboeldahab Art's limits were left out";
 /// The warning when type set in a mask rendering mode can't be a clipping path, or not of all the
 /// file clips with it: area type in wraparound text after another one in the same container
 /// ([`Reader::end_wraparound`]), type in a compound path past the reader's limits ([`Reader::type_shape`]),
@@ -95,7 +95,7 @@ pub(crate) const TYPE_MASK_LEFT_OUT: &str = "some opacity masks of painted linke
 pub(crate) const NESTED_MASK_LEFT_OUT: &str = "some opacity masks of compound paths in other compound paths were left out";
 /// Longest horizontal block, in half-width characters, that a text object with vertical characters
 /// opens as Tate-chu-yoko ([`settle_direction`]): the layout squeezes a block into one em of the
-/// column, which suits numbers, dates and short words. VectorCraft's own limit.
+/// column, which suits numbers, dates and short words. aboeldahab Art's own limit.
 const MAX_HORIZONTAL_BLOCK: usize = 8;
 /// Most horizontal blocks opened as Tate-chu-yoko in one file, with the tabs that lose their Kumi
 /// mark beside them ([`joined_tabs`]): each one is a run of its own.
@@ -105,10 +105,10 @@ const MAX_HORIZONTAL_BLOCKS: usize = 1 << 16;
 /// characters, room for ordinary font and swatch names even when every character is a run of its own.
 /// Those of a definition that isn't kept count too, so that no file has more copied than this.
 /// Past it each new run still holds the default font's short name, counted beyond the total.
-/// VectorCraft's own limit.
+/// aboeldahab Art's own limit.
 const MAX_STYLES: usize = MAX_CHARS * 64;
 /// The warning when [`MAX_STYLES`] leaves part of a run's style out ([`TypeTotals::kept`]).
-const STYLES_LEFT_OUT: &str = "fonts, kerning, dashes, patterns and swatch links of type past VectorCraft's limits were left out";
+const STYLES_LEFT_OUT: &str = "fonts, kerning, dashes, patterns and swatch links of type past aboeldahab Art's limits were left out";
 /// The warning when `Tv` changes inside a text object and a horizontal block of it doesn't open as
 /// Tate-chu-yoko: the object keeps the direction of its first character.
 const DIRECTION_CHANGE_LEFT_OUT: &str = "type that changes writing direction inside a text object opens in the direction of its first character";
@@ -261,7 +261,7 @@ impl LegacyText {
     /// path takes those it is painted with. A text object with none has those of its last characters,
     /// or of its frame ([`Self::keep_frame_transparency`]). Painted ones at 0% don't show, so those of the first
     /// one after them that isn't at 0% take the place of theirs. That is a change too: the ones at 0% then show.
-    /// The format's description doesn't say which count: this is VectorCraft's own rule.
+    /// The format's description doesn't say which count: this is aboeldahab Art's own rule.
     fn take_transparency(&mut self, gs: &GState, painted: bool) {
         let now = (gs.opacity, gs.blend, gs.knockout_shape);
         if !self.painted {
@@ -805,17 +805,17 @@ pub(super) struct TypeState {
     /// `Tv`: vertical writing.
     vertical: bool,
     /// `TV`: Roman characters stand upright in vertical writing. None before the file's first one: they
-    /// do then too, but not in a file VectorCraft wrote, and a horizontal text object that ends before
+    /// do then too, but not in a file aboeldahab Art wrote, and a horizontal text object that ends before
     /// the first one has no mark for it ([`Reader::end_text`]).
     upright_roman: Option<bool>,
-    /// The header names VectorCraft (`%%Creator`) or its procedure set ([`crate::legacy_ai::PROCSET`]):
-    /// VectorCraft's files have no vertical type.
+    /// The header names aboeldahab Art (`%%Creator`) or its procedure set ([`crate::legacy_ai::PROCSET`]):
+    /// aboeldahab Art's files have no vertical type.
     pub(super) own_file: bool,
     /// `TY`: a Kumi block recorded for later use, which horizontal type keeps as its mark.
     kumi_recorded: bool,
-    /// A line breaking value (`TG`) was read: VectorCraft has no setting for it.
+    /// A line breaking value (`TG`) was read: aboeldahab Art has no setting for it.
     line_breaking: bool,
-    /// Japanese layout rules (`Xu`, `Tu`) are on: VectorCraft has no setting for them.
+    /// Japanese layout rules (`Xu`, `Tu`) are on: aboeldahab Art has no setting for them.
     japanese_layout: bool,
     /// The encoding strings are in, by code (`TE`); None where it says nothing.
     encoding: Vec<Option<char>>,
@@ -876,7 +876,7 @@ impl Default for TypeState {
 }
 
 impl TypeState {
-    /// Older files VectorCraft wrote hold no vertical type. In those files, `Tv` marks whether
+    /// Older files aboeldahab Art wrote hold no vertical type. In those files, `Tv` marks whether
     /// Roman characters stand upright.
     fn set_direction(&mut self, on: bool) {
         if self.own_file {
@@ -1412,7 +1412,7 @@ impl Reader<'_> {
                 }
             }
             // `bindrepeat Tg` (§15.3.4): 1 and 3 turn binding punctuation on, and 0 and 2 turn it
-            // off; 2 and 3 turn the repeat character on, and 0 and 1 turn it off. VectorCraft's own
+            // off; 2 and 3 turn the repeat character on, and 0 and 1 turn it off. aboeldahab Art's own
             // mapping opens binding punctuation as Burasagari's Force setting when on and as no
             // Burasagari when off, and the repeat character as Kurikaeshi Moji Shori.
             "Tg" => {

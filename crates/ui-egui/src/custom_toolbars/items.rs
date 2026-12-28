@@ -99,7 +99,7 @@ impl MenuBarItem {
 #[derive(Clone, Debug)]
 pub(crate) enum Row {
     /// The item at this place in [`MenuBarItems::items`], by the English label its row has on this
-    /// platform (Quit VectorCraft on macOS, where Windows has Exit).
+    /// platform (Quit aboeldahab Art on macOS, where Windows has Exit).
     Item(usize, String),
     /// A menu or submenu, by its English title.
     Menu(String, Vec<Row>),
@@ -218,7 +218,7 @@ impl MenuBarItems {
 
 /// The rows of Add Menu Item for `nodes`, rows of the laid-out menu bar: the items in `places`, by
 /// their commands' keys. A submenu with no such item is left out.
-/// The list excludes items that macOS adds, such as Minimize and Hide VectorCraft.
+/// The list excludes items that macOS adds, such as Minimize and Hide aboeldahab Art.
 fn rows_of(nodes: &[Node], places: &HashMap<String, usize>) -> Vec<Row> {
     let mut rows = Vec::new();
     for node in nodes {

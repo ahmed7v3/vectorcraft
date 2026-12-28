@@ -26,7 +26,7 @@ fn row(app: &mut VectorcraftApp, id: &str) -> Option<Value> {
     rows.as_array().and_then(|rows| rows.iter().find(|r| r["id"] == id).cloned())
 }
 
-/// A chord in VectorCraft's spelling, as the commands report it.
+/// A chord in aboeldahab Art's spelling, as the commands report it.
 fn spelled(text: &str) -> String {
     parse_chord(text).unwrap().to_string()
 }

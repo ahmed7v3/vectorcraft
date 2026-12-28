@@ -12,7 +12,7 @@
 //!   it.
 //! - The separators (`w:type`) are not notes.
 //!
-//! The rest is VectorCraft's own. The footnotes, then the endnotes, go after the main text and its
+//! The rest is aboeldahab Art's own. The footnotes, then the endnotes, go after the main text and its
 //! text boxes, in the order of the first references to them, each from a new paragraph and followed
 //! by the text boxes anchored in it. A note is placed once: another reference to it repeats its mark.
 //! Of two notes with one id, the first is read. A reference to no note, and one in a note, a header

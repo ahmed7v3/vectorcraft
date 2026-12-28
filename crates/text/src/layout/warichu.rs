@@ -137,7 +137,7 @@ impl WariStyle {
 /// centered across the line on the center of the line's ideographic em box (in vertical type, the
 /// column's center line), the first line above (in vertical type, to the right). Each line is set
 /// along the block by its Alignment; Auto sets the lines as Justify with Last Line Aligned Left
-/// does. These are VectorCraft's own rules for the parts public documentation does not describe.
+/// does. These are aboeldahab Art's own rules for the parts public documentation does not describe.
 /// <https://helpx.adobe.com/illustrator/using/formatting-asian-characters.html>
 ///
 /// `text` is the plain text the glyphs' bytes index; the Line Breaking Options count its characters.

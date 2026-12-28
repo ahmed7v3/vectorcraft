@@ -9,7 +9,7 @@
 //! - The first page has its own when the section says so (`w:titlePg`, §17.10.6), and even pages have
 //!   their own when the document's settings do (`w:evenAndOddHeaders`, §17.10.1).
 //!
-//! The rest is VectorCraft's own. The headers and footers go after the notes, each from a new
+//! The rest is aboeldahab Art's own. The headers and footers go after the notes, each from a new
 //! paragraph: section after section, first the headers and then the footers, of the first page, of odd
 //! pages and of even pages. A part is placed once, with the first section whose pages show it, however
 //! many sections refer to it or take it from the section before. The text boxes anchored in

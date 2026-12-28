@@ -385,7 +385,7 @@ fn the_agent_settings_listed_are_the_ones_the_page_shows() {
     use craft::automation::agents::{AgentSettings, AgentSwitch};
     let of = |launcher: bool| {
         let switch = AgentSwitch::fixed(launcher, false);
-        let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), switch, AgentSettings::default(), Box::new(|_, _| Ok(())));
+        let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), switch, AgentSettings::default(), Box::new(|_, _| Ok(())));
         let app = listing().with_agents(agents);
         let built = built_for(&app);
         let page = |setting: &str| built.by_id.contains_key(&format!("preferences:AI Integrations#{setting}"));

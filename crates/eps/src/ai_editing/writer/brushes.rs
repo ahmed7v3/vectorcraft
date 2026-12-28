@@ -34,7 +34,7 @@ use crate::ps;
 pub(in crate::ai_editing) const BRUSH_SEEDS: &str = "Calligraphic brushes with random values that have another name in the document than in the file they come from get other random values when the editing data for other apps is opened";
 pub(in crate::ai_editing) const BRUSHES: &str = "Pattern and Bristle brushes, Art brushes that don't run their art from left to right or that overlap, Scatter and Art brushes in Hue Shift, brushes whose art or its opacity masks' art holds an empty path or group or more than paths, compound paths and groups with one solid fill and one plain stroke each, or opacity masks on a compound path's members or more than seven deep in one another's art, brushes whose names hold a slash or repeat an earlier brush's name, brushes that would open with other settings, and brushes past the number or the amount of art one file's brushes can hold are left out of the Brushes panel in the editing data for other apps";
 
-pub(in crate::ai_editing) const BRUSH_EFFECTS: &str = "brushed paths with Feather or Inner Glow keep their effects in their live styles, but their drawn looks omit these two; reopening the editing data in VectorCraft keeps those looks and loses the paths' brushes and live effects";
+pub(in crate::ai_editing) const BRUSH_EFFECTS: &str = "brushed paths with Feather or Inner Glow keep their effects in their live styles, but their drawn looks omit these two; reopening the editing data in aboeldahab Art keeps those looks and loses the paths' brushes and live effects";
 
 /// Most brushes written (the reader's limit).
 const MAX_BRUSHES: usize = 4096;

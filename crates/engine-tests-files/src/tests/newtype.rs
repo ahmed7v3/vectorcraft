@@ -598,7 +598,7 @@ fn a_file_tag_of_the_normal_style_stays_with_a_chosen_feature() {
 }
 
 /// The settings chosen lie over the character attributes of a redefined [Normal Paragraph Style]: one
-/// that it gives already is not kept, and one back at VectorCraft's default is.
+/// that it gives already is not kept, and one back at aboeldahab Art's default is.
 #[test]
 fn settings_lie_over_the_normal_paragraph_styles_character_attributes() {
     let mut s = session();

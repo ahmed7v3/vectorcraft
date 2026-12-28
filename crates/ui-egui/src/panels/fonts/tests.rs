@@ -48,7 +48,7 @@ fn app(store: Arc<FakeStore>, jobs: Arc<dyn Jobs>) -> VectorcraftApp {
     let mut app = VectorcraftApp::new(Session::new(), Services::default());
     app.run("file.new", json!({"width": 600, "height": 400})).unwrap();
     let ctx = crate::testing::ui_context();
-    let host = Host::builder(AppInfo { id: "vectorcraft", name: "VectorCraft", version: env!("CARGO_PKG_VERSION") }).jobs(jobs).build();
+    let host = Host::builder(AppInfo { id: "vectorcraft", name: "aboeldahab Art", version: env!("CARGO_PKG_VERSION") }).jobs(jobs).build();
     host.clone().install(&ctx);
     app.host = Arc::new(host);
     app.ui_ctx = Some(ctx);

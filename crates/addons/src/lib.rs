@@ -1,4 +1,4 @@
-//! The part of VectorCraft's built-in add-ons that needs no session: the geometry, pixels, checks and document edits
+//! The part of aboeldahab Art's built-in add-ons that needs no session: the geometry, pixels, checks and document edits
 //! behind the `addon.*` commands and the cutting options of `object.stepAndRepeat`.
 //!
 //! `vectorcraft-engine` has the commands, which read their params, find the selected objects and record the undo step.

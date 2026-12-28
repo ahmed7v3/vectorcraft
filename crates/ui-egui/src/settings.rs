@@ -8,7 +8,7 @@ use vectorcraft_engine::cmd::prefscmds::CONFINED_FOLDERS;
 
 use crate::{UiState, VectorcraftApp};
 
-/// What VectorCraft saves between runs.
+/// What aboeldahab Art saves between runs.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct AppSettings {
     /// The UI state with the engine preferences (`engine_prefs`).
@@ -17,7 +17,7 @@ pub struct AppSettings {
 
 impl Settings for AppSettings {
     const APP_ID: &'static str = "vectorcraft";
-    const FOLDER_NAME: &'static str = "VectorCraft";
+    const FOLDER_NAME: &'static str = "aboeldahab Art";
     const SCHEMA_VERSION: u32 = 1;
 
     /// The last Export As is one choice: two windows' exports never save the format of one with the artboards of the other.
@@ -31,7 +31,7 @@ impl Settings for AppSettings {
     }
 }
 
-/// Reads an old `ui.json` (VectorCraft's or DrawCraft's): older layouts converted, what this version
+/// Reads an old `ui.json` (aboeldahab Art's or DrawCraft's): older layouts converted, what this version
 /// cannot read of the docking data dropped and reported as a reset `docking` value.
 pub fn parse_legacy(bytes: &[u8]) -> Result<(AppSettings, Vec<SectionError>), String> {
     let mut raw: Value = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;

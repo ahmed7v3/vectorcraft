@@ -279,7 +279,7 @@ impl Textures {
 }
 
 /// Map the mesh's already-authored UVs and derive tangent frames with the shared MikkTSpace
-/// implementation when relief maps need them. VectorCraft creates a separate corner for each
+/// implementation when relief maps need them. aboeldahab Art creates a separate corner for each
 /// triangle, so no tangent discontinuity needs a vertex split.
 pub(super) fn mapped_vertices(mesh: &SolidMesh, vertices: &mut [Vertex], tangents: bool) {
     let Some(surface) = mesh.surface.as_ref() else { return };

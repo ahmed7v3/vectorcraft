@@ -726,7 +726,7 @@ fn ok_refuses_a_range_outside_the_replacement_pdf() {
     }
 }
 
-/// The replacement carries its VectorCraft document. A range, or Crop Box picked by hand, opens its pages,
+/// The replacement carries its aboeldahab Art document. A range, or Crop Box picked by hand, opens its pages,
 /// linked when asked for; every page on the box Crop To starts on opens the document.
 #[test]
 fn ok_links_the_pages_picked_of_a_replacement_pdf_saved_with_preserve_editing() {
@@ -1422,7 +1422,7 @@ fn ok_reads_the_file_again_when_its_path_is_spelled_another_way() {
     assert_eq!(artboard_widths(&app), [100.0, 700.0]);
 }
 
-/// A saved `.ai` with several artboards carries its VectorCraft document: opening it restores that
+/// A saved `.ai` with several artboards carries its aboeldahab Art document: opening it restores that
 /// document (artboards, layers) instead of asking which pages to import.
 #[test]
 fn opening_a_saved_ai_with_several_artboards_restores_it_without_asking() {
@@ -1443,7 +1443,7 @@ fn opening_a_saved_ai_with_several_artboards_restores_it_without_asking() {
     assert!(doc.layers.iter().any(|l| l.name.as_deref() == Some("Front")), "layers come back");
 }
 
-/// A PDF without a VectorCraft document still asks, and placing a saved `.ai` still asks for the page.
+/// A PDF without an aboeldahab Art document still asks, and placing a saved `.ai` still asks for the page.
 #[test]
 fn placing_a_saved_ai_still_asks_for_the_page() {
     let mut app = app();

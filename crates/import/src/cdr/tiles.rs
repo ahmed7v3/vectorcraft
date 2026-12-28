@@ -2,7 +2,7 @@
 //! two-color picture becomes a tile of paths, which keeps its colors as inks and spot swatches; any
 //! other picture becomes a tile of the image a placed bitmap opens as. Shapes filled with one
 //! picture in one pair of colors share one swatch while their tiles have similar proportions and
-//! sizes, and each fill places and sizes the tiles for itself. The limits here are VectorCraft's own.
+//! sizes, and each fill places and sizes the tiles for itself. The limits here are aboeldahab Art's own.
 
 use std::collections::HashMap;
 use std::sync::Arc;

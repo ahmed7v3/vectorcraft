@@ -49,7 +49,7 @@ pub fn with_type_paint_limit<T>(limit: usize, f: impl FnOnce() -> T) -> T {
 
 /// The warning when [`MAX_TYPE_PAINT`] leaves paints out.
 pub const TYPE_PAINTS_LEFT_OUT: &str =
-    "gradients, patterns and swatch links of type past VectorCraft's limits were left out: that type came in with plain colors";
+    "gradients, patterns and swatch links of type past aboeldahab Art's limits were left out: that type came in with plain colors";
 
 /// The names that colors took because a swatch has theirs (`Reader::file_swatches`).
 #[derive(Debug, Default)]

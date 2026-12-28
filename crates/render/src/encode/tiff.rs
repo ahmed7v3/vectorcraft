@@ -278,7 +278,7 @@ fn fields(img: &Image, l: &Layout, rows_per_strip: usize, offsets: Vec<u32>, cou
         (284, Values::Short(vec![1])),
         // Inches.
         (296, Values::Short(vec![2])),
-        (305, Values::Ascii(b"VectorCraft\0".to_vec())),
+        (305, Values::Ascii(b"aboeldahab Art\0".to_vec())),
     ];
     if img.photometric == Photometric::Separated {
         // InkSet: CMYK.

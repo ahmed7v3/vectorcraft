@@ -4,7 +4,7 @@
 //! Placed type has no pages, so the background is left out. A warning names it when the pages show one:
 //! the document's settings turn it on (`w:displayBackgroundShape`, §17.15.1.25, off when it is left
 //! out) and it isn't plain white, which looks as pages without one do. That white doesn't count is
-//! VectorCraft's own rule.
+//! aboeldahab Art's own rule.
 //!
 //! - <https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.documentbackground>
 //! - <https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.displaybackgroundshape>

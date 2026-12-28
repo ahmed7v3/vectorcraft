@@ -1333,7 +1333,7 @@ fn a_groups_effects_move_the_pieces_of_an_image_warped_by_its_own() {
     assert_eq!(warp_test_images(&copied).0, 600, "each copy has the pieces");
 }
 
-/// A warp with no version (VectorCraft's earlier map) bends an image's pixels with that map, as it
+/// A warp with no version (aboeldahab Art's earlier map) bends an image's pixels with that map, as it
 /// bends the frame.
 #[test]
 fn an_images_pixels_take_the_map_their_warps_version_names() {

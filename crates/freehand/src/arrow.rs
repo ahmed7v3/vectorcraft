@@ -7,13 +7,13 @@ use crate::records::Node3;
 
 /// Widths of the line in one unit of arrowhead art. The exact number is not confirmed: the line ends
 /// that could be measured fit 3.5 to 4. The common triangle is one unit across, so 4 also makes it as
-/// wide as VectorCraft's own arrowheads.
+/// wide as aboeldahab Art's own arrowheads.
 const LINE_WIDTHS: f64 = 4.0;
 
 /// Kinds 1 and 2 store the shapes of kinds 5 and 6 this many times larger.
 const OLDER_UNITS: f64 = 12.0;
 
-/// The most points a custom arrowhead of a VectorCraft document may have.
+/// The most points a custom arrowhead of an aboeldahab Art document may have.
 const MAX_POINTS: usize = 4096;
 
 /// How far from its tip a custom arrowhead may reach, in widths of the line.

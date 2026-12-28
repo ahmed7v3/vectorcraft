@@ -1,4 +1,4 @@
-//! The VectorCraft brand mark: the app icon (the engraved dragon, `assets/app-icon/`, see its
+//! The aboeldahab Art brand mark: the app icon (the gold A on a charcoal tile, `assets/app-icon/`, see its
 //! README). The PNG carries the icon's rounded corners; it is decoded once and shared by the app
 //! bar's `Picture`, which takes it at the size it is drawn ([`image_at`]), and the About box.
 //!

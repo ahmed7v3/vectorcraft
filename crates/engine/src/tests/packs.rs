@@ -12,7 +12,7 @@ use crate::*;
 
 include!("support/packs.rs");
 
-/// Writes a small Swedish pack with patterns into `packs/sv`. Its words are made up: VectorCraft has
+/// Writes a small Swedish pack with patterns into `packs/sv`. Its words are made up: aboeldahab Art has
 /// no break points of its own in Swedish, so any it uses come from the pack.
 fn write_swedish_pack(packs: &Path) {
     let dir = packs.join("sv");
@@ -148,7 +148,7 @@ fn a_three_letter_code_needs_its_pack_to_hyphenate() {
     let mexico = listed_pack("es-mx");
     assert!(packs::needs_pack_to_hyphenate("spa-MX", Some(&mexico)));
     assert!(!packs::needs_pack_to_hyphenate("spa-MX", Some(&Pack { hyphenation: false, ..mexico.clone() })), "a pack without patterns");
-    assert!(!packs::needs_pack_to_hyphenate("es-MX", Some(&mexico)), "VectorCraft's own patterns");
+    assert!(!packs::needs_pack_to_hyphenate("es-MX", Some(&mexico)), "aboeldahab Art's own patterns");
 }
 
 /// The list of offers holds sixteen. A region of Portuguese that comes after them is still offered when

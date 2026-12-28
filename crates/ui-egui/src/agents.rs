@@ -1,14 +1,14 @@
-//! Agents in the open window: while the person lets agents use VectorCraft, the window serves its
-//! control channel to agents on loopback. Without the suite's `AI-MCP` flag that is VectorCraft's
+//! Agents in the open window: while the person lets agents use aboeldahab Art, the window serves its
+//! control channel to agents on loopback. Without the suite's `AI-MCP` flag that is aboeldahab Art's
 //! own consent, “Let AI agents use this window” in Preferences › AI Integrations ([`CONNECT_AGENTS`]); with the flag,
-//! the ArtCraft Launcher's *Settings › AI agents* switch naming VectorCraft. Allow Agent Control off
+//! the ArtCraft Launcher's *Settings › AI agents* switch naming aboeldahab Art. Allow Agent Control off
 //! refuses agents either way.
 //!
 //! The switch, the control server, its token and the connection file `vectorcraft-cli mcp` finds
 //! the window by are the framework's (`craft::automation::agents::AgentSwitch` and `AgentLink`).
-//! VectorCraft supplies its agent settings (saved by `prefs.agents`), answers the requests with its
+//! aboeldahab Art supplies its agent settings (saved by `prefs.agents`), answers the requests with its
 //! own control methods ([`crate::control`]) and confines every file they open or save to the agent
-//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/VectorCraft`
+//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/aboeldahab Art`
 //! for an empty one. Without a folder of a kind, that kind of access is refused.
 
 use std::path::PathBuf;
@@ -27,10 +27,10 @@ mod setup;
 
 pub use setup::{AgentSetup, SetupProblem};
 
-/// The id the ArtCraft Launcher's app list names VectorCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names aboeldahab Art by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "vectorcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/VectorCraft`).
-pub const APP_NAME: &str = "VectorCraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/aboeldahab Art`).
+pub const APP_NAME: &str = "aboeldahab Art";
 /// The Preferences page of the agent settings, and the key they sit under in its draft.
 pub const PAGE: &str = "integrations";
 /// The page's title in Preferences, as PhotoCraft names it.
@@ -46,7 +46,7 @@ pub const CONNECT_AGENTS: &str = "connectAgents";
 pub type SaveFn = Box<dyn Fn(&AgentSettings, bool) -> Result<(), String>>;
 
 /// Reads the saved agent settings and “Let AI agents use this window” again when they changed
-/// since the last read (another VectorCraft window on the same settings folder may have saved
+/// since the last read (another aboeldahab Art window on the same settings folder may have saved
 /// them); `None` when nothing changed.
 pub type ReloadFn = Box<dyn Fn() -> Option<(AgentSettings, bool)>>;
 
@@ -160,7 +160,7 @@ impl Agents {
         self.switch.mcp_flag()
     }
 
-    /// Whether agents may use VectorCraft now: with the `AI-MCP` flag the launcher's switch,
+    /// Whether agents may use aboeldahab Art now: with the `AI-MCP` flag the launcher's switch,
     /// without it “Let AI agents use this window” ([`CONNECT_AGENTS`]). Allow Agent Control off still refuses them
     /// either way.
     pub fn allowed(&self) -> bool {

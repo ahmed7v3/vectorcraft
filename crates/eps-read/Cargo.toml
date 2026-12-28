@@ -3,7 +3,7 @@ name = "vectorcraft-eps-read"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft Encapsulated PostScript reader: a small PostScript interpreter and the reader of .ai editing data"
+description = "aboeldahab Art Encapsulated PostScript reader: a small PostScript interpreter and the reader of .ai editing data"
 
 [lints]
 workspace = true

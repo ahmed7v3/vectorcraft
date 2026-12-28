@@ -3,7 +3,7 @@
 //! to download one of them. A table of letter shapes measured ahead of time
 //! ([`vectorcraft_text::letter_shapes`]) stands in for the fonts' files, so nothing is requested.
 //! These are look-alikes: the font the lettering was set in may be another one. The suggestions,
-//! their order and their limits are VectorCraft's own.
+//! their order and their limits are aboeldahab Art's own.
 
 use std::{cell::OnceCell, collections::BTreeSet, sync::Arc};
 

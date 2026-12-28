@@ -1,4 +1,4 @@
-//! Generated icon table (`assets/icons`). Lucide icons are ISC-licensed; `dc-*` icons are VectorCraft's own.
+//! Generated icon table (`assets/icons`). Lucide icons are ISC-licensed; `dc-*` icons are aboeldahab Art's own.
 //! Regenerate when icons are added: see crates/ui-egui/README.md.
 
 /// The Selection and Direct Selection arrows' fill, painted black or white under their outline.
@@ -6,7 +6,7 @@ pub const DC_ARROW_FILL: &[u8] = include_bytes!("../../../assets/icons/dc-arrow-
 /// The fill of the arrow in `dc-shared-points`.
 pub const DC_SHARED_POINTS_FILL: &[u8] = include_bytes!("../../../assets/icons/dc-shared-points-fill.svg");
 
-/// VectorCraft's own `dc-*` icons, drawn with 1.5-unit strokes in a 24-unit view box.
+/// aboeldahab Art's own `dc-*` icons, drawn with 1.5-unit strokes in a 24-unit view box.
 pub static ICONS: &[(&str, &[u8])] = &[
     ("dc-actions", include_bytes!("../../../assets/icons/dc-actions.svg")),
     ("dc-al-bottom", include_bytes!("../../../assets/icons/dc-al-bottom.svg")),

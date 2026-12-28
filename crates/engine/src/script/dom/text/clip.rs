@@ -4,7 +4,7 @@
 //! says only that they copy and cut the current selection to the clipboard and paste the clipboard
 //! into the document.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! aboeldahab Art's own rules, which the help page does not state:
 //! - Copy takes the selected characters with their character and paragraph attributes. Cut takes
 //!   them out of the text too, and leaves an insertion point there. At an insertion point both do
 //!   nothing, and the clipboard keeps what it holds.

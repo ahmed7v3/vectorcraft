@@ -1,5 +1,5 @@
 //! FreeHand drawings (`.fh*`, and FreeHand templates `.ft*`): pages, layers, paths, text and
-//! placed images from `vectorcraft-freehand`, mapped to editable VectorCraft art. The file is
+//! placed images from `vectorcraft-freehand`, mapped to editable aboeldahab Art art. The file is
 //! never written back.
 
 use std::cell::OnceCell;

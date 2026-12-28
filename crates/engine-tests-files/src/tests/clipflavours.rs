@@ -114,7 +114,7 @@ fn exported_pdf_pastes_back_as_vectors() {
 }
 
 /// The copied PDF is drawn with the copied document's color mode and raster effects resolution, also
-/// when the copy comes from another VectorCraft: its transparency blends in CMYK for a CMYK document,
+/// when the copy comes from another aboeldahab Art: its transparency blends in CMYK for a CMYK document,
 /// and a drop shadow has the document's pixels per inch. The document pasted into keeps its own.
 #[test]
 fn a_copied_pdf_has_the_documents_color_mode_and_effect_resolution() {
@@ -141,7 +141,7 @@ fn a_copied_pdf_has_the_documents_color_mode_and_effect_resolution() {
     let (cmyk, fine) = pdf(&mut s);
     assert!(cmyk.contains(CMYK_GROUP));
     assert!(fine > 3 * coarse, "{fine} px at 300 ppi, {coarse} px at 72 ppi");
-    // Through the private flavour, as another VectorCraft reads the copy.
+    // Through the private flavour, as another aboeldahab Art reads the copy.
     let mut other = session();
     other.clipboard = Clipboard::from_private(&s.clipboard.to_private()).unwrap();
     let (again, width) = pdf(&mut other);
@@ -180,7 +180,7 @@ fn a_copys_png_and_svg_show_colors_through_the_documents_own_profile() {
     assert!(own.1.contains(&hex(cms::FOGRA51_CMYK)), "{}", own.1);
 }
 
-/// A copy brings the profile that its document's own file carried to a VectorCraft that doesn't have it,
+/// A copy brings the profile that its document's own file carried to an aboeldahab Art that doesn't have it,
 /// which then shows the colors through that profile and keeps it as long as the copy. A copy without
 /// room for the profile goes without it.
 #[test]

@@ -175,7 +175,7 @@ fn a_regions_own_pack_comes_before_the_languages() {
     }
 }
 
-/// Languages with break points bundled in VectorCraft, and those that craft-proof breaks between
+/// Languages with break points bundled in aboeldahab Art, and those that craft-proof breaks between
 /// aksharas, keep their break points with a pack's patterns installed.
 #[test]
 fn bundled_and_akshara_languages_do_not_read_a_packs_patterns() {

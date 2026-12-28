@@ -7,7 +7,7 @@
 //! ([`TOLERANCE`]) when the command is given no tolerance. A piece of ink that a glyph fits whole is
 //! never cut. A shape stays an outline when it reads as one glyph repeated, or without any letter or
 //! digit that is more than a bar: borders, chains and dots are drawn that way too. These rules are
-//! VectorCraft's own.
+//! aboeldahab Art's own.
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::ops::Range;

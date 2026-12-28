@@ -11,7 +11,7 @@
 //! `ScriptUIGraphics`), and `color` is an array of three or four numbers from 0 to 1 (red, green,
 //! blue and an optional opacity) for a solid color, or a theme's name. A theme brush paints with
 //! the dialog's own background color and a theme pen with its own text color, whatever the name;
-//! those are VectorCraft's own colors. A pen's `lineWidth` is 1 when it is omitted. A type that is
+//! those are aboeldahab Art's own colors. A pen's `lineWidth` is 1 when it is omitted. A type that is
 //! neither constant, a color array of another length or with a number outside 0 to 1, an empty
 //! theme name and a width that is negative or not finite throw. `backgroundColor` and
 //! `disabledBackgroundColor` take a brush and `foregroundColor` and `disabledForegroundColor` a pen,
@@ -44,11 +44,11 @@
 //! path points in all; more throw a `RangeError` in the `onDraw` that drew them.
 //!
 //! `measureString(text[, font, boundingWidth])` gives the width and height of `text` by
-//! VectorCraft's own estimate: a character [`CHAR`] pixels wide and a line [`LINE`] pixels high at
+//! aboeldahab Art's own estimate: a character [`CHAR`] pixels wide and a line [`LINE`] pixels high at
 //! 12 points, in proportion at other sizes, with lines wrapped at `boundingWidth`.
 //! `drawFocusRing` and `drawImage` throw an `Error` that says they are not available yet.
 //!
-//! The limits and estimates here are VectorCraft's own.
+//! The limits and estimates here are aboeldahab Art's own.
 
 use std::collections::{HashMap, HashSet};
 

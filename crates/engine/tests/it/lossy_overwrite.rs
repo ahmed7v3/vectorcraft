@@ -133,7 +133,7 @@ fn error_over_itself(folder: &str, name: &str, file: &str) -> Option<String> {
     error
 }
 
-/// Type in a CMap that VectorCraft reads with the nearest one it has (`78-RKSJ-H`) may be other
+/// Type in a CMap that aboeldahab Art reads with the nearest one it has (`78-RKSJ-H`) may be other
 /// characters in the document, so writing over its EPS file asks. Type the file only measures is not
 /// in the document, and `90ms-RKSJ-H` and `GB-H` give the file's own characters.
 #[test]

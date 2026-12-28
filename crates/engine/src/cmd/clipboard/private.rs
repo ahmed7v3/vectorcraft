@@ -1,4 +1,4 @@
-//! VectorCraft's private clipboard flavour: a copy as bytes another VectorCraft process pastes
+//! aboeldahab Art's private clipboard flavour: a copy as bytes another aboeldahab Art process pastes
 //! exactly.
 //!
 //! Layout: [`MAGIC`], the format version (`u32`), the side record's length and the document's
@@ -194,11 +194,11 @@ impl Clipboard {
     /// a newer version, or unpack to more than the clipboard carries. A copy from another process
     /// has no source document here.
     pub fn from_private(bytes: &[u8]) -> Result<Self> {
-        let rest = bytes.strip_prefix(MAGIC).ok_or_else(|| bad(CMD, "not a VectorCraft copy"))?;
+        let rest = bytes.strip_prefix(MAGIC).ok_or_else(|| bad(CMD, "not an aboeldahab Art copy"))?;
         let (version, rest) = rest.split_first_chunk::<4>().ok_or_else(|| bad(CMD, "the copy is cut short"))?;
         let version = u32::from_le_bytes(*version);
         if version > VERSION {
-            return Err(bad(CMD, format!("the copy comes from a newer VectorCraft (version {version})")));
+            return Err(bad(CMD, format!("the copy comes from a newer aboeldahab Art (version {version})")));
         }
         let (side_len, rest) = rest.split_first_chunk::<8>().ok_or_else(|| bad(CMD, "the copy is cut short"))?;
         let (doc_len, rest) = rest.split_first_chunk::<8>().ok_or_else(|| bad(CMD, "the copy is cut short"))?;
@@ -277,7 +277,7 @@ impl Clipboard {
     }
 
     /// The clipboard a copy of type `mime` (one of [`COPIES`](super::COPIES)) holds, and what the
-    /// paste drops or replaces (nothing for VectorCraft's own copy). An error when `bytes` don't
+    /// paste drops or replaces (nothing for aboeldahab Art's own copy). An error when `bytes` don't
     /// decode within the format's limits, or hold no objects or artboards this app can paste: the
     /// paste then takes the next type on offer.
     pub fn from_copy(mime: &str, bytes: &[u8]) -> Result<(Self, Report)> {

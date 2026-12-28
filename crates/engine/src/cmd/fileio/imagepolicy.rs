@@ -11,7 +11,7 @@
 //!
 //! An image without a profile, one of gray samples and the plates of a DCS or spot PSD file stay as they are. A
 //! linked image shows its file, so it keeps the file's pixels until it is embedded; that is
-//! VectorCraft's own rule.
+//! aboeldahab Art's own rule.
 //!
 //! The answer to the question File › Open asks about the profile an image file embeds, or doesn't
 //! ([`ImageProfile`]), stands in for the policy of the image's colors ([`ImageAnswer`]).
@@ -63,7 +63,7 @@ type Remade = std::result::Result<RasterImage, &'static str>;
 /// What a raster image file says about the profile of its image's colors, for the question File ›
 /// Open asks ([`ProfileQuestion`]).
 pub(crate) enum ImageProfile {
-    /// There is nothing to ask. These are VectorCraft's own rules: an image of gray samples, or a
+    /// There is nothing to ask. These are aboeldahab Art's own rules: an image of gray samples, or a
     /// BMP or PCX one whose palette holds only grays, has no gray working space to compare with, and
     /// an image that was, or may have been, read into other colors than its file stores, or without
     /// the profile its file has, says nothing about that file.

@@ -58,7 +58,7 @@ pub(crate) const APPEARANCE_MIN_WIDTH: f32 = 232.0;
 /// The panels that show rows of a list above a footer of buttons.
 pub(crate) const LIST_PANELS: &[&str] = &["swatches", "appearance", "artboards", "history", "actionStudio", "variables"];
 /// The least body height of a [`LIST_PANELS`] panel, docked or floating: room for its footer and a few rows. This is
-/// VectorCraft's own value. A dock column whose groups need more height than it has scrolls them.
+/// aboeldahab Art's own value. A dock column whose groups need more height than it has scrolls them.
 pub(crate) const LIST_PANEL_MIN_HEIGHT: f32 = 160.0;
 /// Glyphs needs space for its font controls, recent glyphs, footer and the scrolling grid; Fonts for its tabs, search,
 /// sample controls and the scrolling list; ArtCraft Library for its folder list, footer and the scrolling pictures;
@@ -975,7 +975,7 @@ fn rail_column(layout: &Layout<String>) -> Target<String> {
     }
 }
 
-/// The docking commands VectorCraft handles here: `window.panel` (the Window menu), its own
+/// The docking commands aboeldahab Art handles here: `window.panel` (the Window menu), its own
 /// `window.panel.collapse`, `window.panel.cycleOptions`, `window.panels.peek` and
 /// `window.collapseDock`, and the shared panel commands. Workspaces stay [`crate::workspaces`]'.
 pub(crate) fn command(app: &mut VectorcraftApp, id: &str, params: &Value) -> Option<Result<Value, String>> {
@@ -1039,7 +1039,7 @@ fn ui_dock(app: &mut VectorcraftApp, params: &Value) -> Result<Value, String> {
             let open = params.get("open").and_then(Value::as_bool).ok_or("open must be true or false")?;
             shared_command(app, "window.panel.minimize", &json!({"panel": panel, "minimized": !open}))
         }
-        "resizeStack" | "resizeSplit" => Err(format!("ui.dock `{operation}` is not available in VectorCraft")),
+        "resizeStack" | "resizeSplit" => Err(format!("ui.dock `{operation}` is not available in aboeldahab Art")),
         other => Err(format!("unknown ui.dock operation `{other}`")),
     }
 }
@@ -1264,7 +1264,7 @@ pub(crate) fn collapse_dock(app: &mut VectorcraftApp, collapsed: Option<bool>) -
     Ok(json!(iconic))
 }
 
-/// Where `window.panel.float` and `window.panel.dock` put a panel by the parameters VectorCraft
+/// Where `window.panel.float` and `window.panel.dock` put a panel by the parameters aboeldahab Art
 /// gave them before its panels moved to the framework's layout.
 enum Legacy {
     /// `onto` (a tab of the group holding `anchor`, which floats unless the panel docks), `above`
@@ -1363,7 +1363,7 @@ fn take_legacy(id: &str, fields: &mut serde_json::Map<String, Value>) -> Result<
     Ok(Extra { legacy, minimized, side })
 }
 
-/// `window.panel.float` and `window.panel.dock`: the shared commands, with VectorCraft's own
+/// `window.panel.float` and `window.panel.dock`: the shared commands, with aboeldahab Art's own
 /// parameters ([`Legacy`], `collapsed`, `side`) done in the same change.
 fn float_or_dock(app: &mut VectorcraftApp, id: &str, params: &Value) -> Result<Value, String> {
     let mut params = if params.is_null() { json!({}) } else { params.clone() };
@@ -1499,7 +1499,7 @@ impl Legacy {
     }
 }
 
-/// Command params with VectorCraft's panel names resolved (a panel id or English name, in any
+/// Command params with aboeldahab Art's panel names resolved (a panel id or English name, in any
 /// case, or a panel id made at run time).
 fn resolve_panels(params: &Value) -> Result<Value, String> {
     let mut params = if params.is_null() { json!({}) } else { params.clone() };
@@ -1544,7 +1544,7 @@ struct Params {
 }
 
 /// A shared panel command (`window.panel.layout`, `.move`, `.activate`, `.close`, `.minimize`,
-/// `.float`, `.dock`) on the workspace, all or nothing. VectorCraft resolves panel names, shows a
+/// `.float`, `.dock`) on the workspace, all or nothing. aboeldahab Art resolves panel names, shows a
 /// hidden or new panel before moving, floating or docking it, and returns a floated panel to its
 /// dock place on Dock Panel.
 fn shared_command(app: &mut VectorcraftApp, id: &str, params: &Value) -> Result<Value, String> {

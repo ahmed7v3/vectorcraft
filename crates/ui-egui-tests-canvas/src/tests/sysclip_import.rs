@@ -94,8 +94,8 @@ fn what_a_paste_loads_is_not_an_import() {
     assert_eq!(app.session.clipboard.import.number(), None);
 }
 
-/// An import over VectorCraft's own Copy pastes until another app copies something; a Copy in
-/// VectorCraft replaces the import.
+/// An import over aboeldahab Art's own Copy pastes until another app copies something; a Copy in
+/// aboeldahab Art replaces the import.
 #[test]
 fn an_import_after_our_own_copy_gives_way_to_later_copies() {
     let (mut app, board) = app();

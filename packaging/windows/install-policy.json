@@ -1,6 +1,6 @@
 {
   "id": "vectorcraft",
-  "name": "VectorCraft",
+  "name": "aboeldahab Art",
   "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
   "sources": [
     "vectorcraft.wxs"
@@ -27,19 +27,19 @@
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\aboeldahab Art",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\aboeldahab Art",
       "DesktopShortcut",
       "#1"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\aboeldahab Art",
       "StartMenuShortcut",
       "#1"
     ],
@@ -47,7 +47,7 @@
       "-1",
       "Software\\Classes\\CLSID\\{1971F5DA-D761-4655-AB25-6B3825BD1748}",
       "",
-      "VectorCraft document thumbnail handler"
+      "aboeldahab Art document thumbnail handler"
     ],
     [
       "-1",
@@ -83,7 +83,7 @@
       "-1",
       "Software\\Classes\\VectorCraft.Document",
       "",
-      "VectorCraft Document"
+      "aboeldahab Art Document"
     ],
     [
       "-1",
@@ -101,7 +101,7 @@
       "-1",
       "Software\\Classes\\VectorCraft.Template",
       "",
-      "VectorCraft Template"
+      "aboeldahab Art Template"
     ],
     [
       "-1",
@@ -155,7 +155,7 @@
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe",
       "FriendlyAppName",
-      "VectorCraft"
+      "aboeldahab Art"
     ],
     [
       "-1",
@@ -172,20 +172,20 @@
     [
       "-1",
       "Software\\RegisteredApplications",
-      "VectorCraft",
+      "aboeldahab Art",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities",
       "ApplicationName",
-      "VectorCraft"
+      "aboeldahab Art"
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities",
       "ApplicationDescription",
-      "VectorCraft vector illustration app"
+      "aboeldahab Art vector illustration app"
     ],
     [
       "-1",

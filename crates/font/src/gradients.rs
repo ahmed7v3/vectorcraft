@@ -183,7 +183,7 @@ fn layer(paint: &GradientPaint, glyph: u16, indices: &BTreeMap<[u8; 3], u16>) ->
         })
         .collect();
     if extend != Extend::Pad {
-        // VectorCraft repeats the full [0, 1] ramp, including its padded
+        // aboeldahab Art repeats the full [0, 1] ramp, including its padded
         // ends. COLR repeats only the interval between the outermost stops.
         stops.sort_by_key(|stop| stop.offset);
         if let Some(first) = stops.first().copied().filter(|stop| stop.offset > 0) {

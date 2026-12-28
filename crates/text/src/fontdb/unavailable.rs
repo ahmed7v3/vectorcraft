@@ -313,7 +313,7 @@ impl FontDb {
 
     /// The Type 1 fonts in the folders the search reads ([`installed_type1_fonts`]), kept until
     /// the catalog scans again ([`craft::font_catalog::Catalog::completed_scans`]: a change in the
-    /// font folders leads to a scan) or VectorCraft's own folders change
+    /// font folders leads to a scan) or aboeldahab Art's own folders change
     /// ([`super::dirs::font_dirs_changes`]), so a file with many placed files that name missing
     /// fonts reads the folders once, and the folders are listed only then. A search cut short by a
     /// cancel isn't kept. A Type 1 file written again in place, which changes no folder, is read
@@ -786,8 +786,8 @@ mod tests {
     }
 
     /// The Type 1 search reads the font folders once: a second check gives the fonts found then,
-    /// until the catalog scans again or VectorCraft's own font folders change, the two parts of its
-    /// key (given here, as other tests change VectorCraft's folders meanwhile).
+    /// until the catalog scans again or aboeldahab Art's own font folders change, the two parts of its
+    /// key (given here, as other tests change aboeldahab Art's folders meanwhile).
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn the_type1_search_reads_the_folders_again_only_after_a_scan_or_a_change_of_the_folders() {
@@ -815,7 +815,7 @@ mod tests {
         for d in [&dir, &other] {
             let _ = std::fs::remove_dir_all(d);
         }
-        assert_eq!(changed, 1, "a change of VectorCraft's folders has them read again");
+        assert_eq!(changed, 1, "a change of aboeldahab Art's folders has them read again");
         assert!(scanned > scans, "each scan moves the key");
     }
 

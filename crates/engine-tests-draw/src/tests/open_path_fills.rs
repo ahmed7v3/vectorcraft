@@ -93,7 +93,7 @@ fn bytes(s: &mut Session, p: &Value) -> Vec<u8> {
     vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap()
 }
 
-/// The art in the document exported with `p`, read as another app reads it: without the VectorCraft
+/// The art in the document exported with `p`, read as another app reads it: without the aboeldahab Art
 /// document that every EPS and version 14 `.ai` file carries.
 fn drawn(s: &mut Session, p: &Value) -> Document {
     if p["aiVersion"] == "14" {
@@ -467,7 +467,7 @@ fn a_stroked_open_path_exports_once_without_its_fill() {
     }
 }
 
-/// The native document a file carries for VectorCraft keeps the fill and the setting.
+/// The native document a file carries for aboeldahab Art keeps the fill and the setting.
 #[test]
 fn a_file_with_editing_data_reopens_with_the_fill_and_the_setting() {
     for p in [json!({"format": "svg", "preserveEditing": true}), json!({"format": "pdf", "preserveEditing": true}), json!({"format": "ai"})] {
@@ -611,7 +611,7 @@ fn an_svg_shares_a_symbols_art_with_the_setting_on() {
 }
 
 /// What is copied carries the path as it is drawn for other apps, and the object with its fill for
-/// VectorCraft.
+/// aboeldahab Art.
 #[test]
 fn a_copy_holds_the_unpainted_path_for_other_apps_and_the_fill_for_its_own() {
     let mut s = session();

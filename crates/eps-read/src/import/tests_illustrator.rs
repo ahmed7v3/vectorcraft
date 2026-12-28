@@ -422,7 +422,7 @@ fn a_legacy_file_that_comes_in_as_its_page_has_its_art_on_its_layers() {
 }
 
 /// A version 3 `.ai` doesn't give its artboard's size (`%AI5_ArtSize` came with version 5): its
-/// artboard is VectorCraft's own default, a US Letter page, around the template box's center, the
+/// artboard is aboeldahab Art's own default, a US Letter page, around the template box's center, the
 /// artboard's center (version 7 specification §2.2). Without a template box it is the art's box,
 /// and so is the page of the same file opened as an EPS.
 #[test]

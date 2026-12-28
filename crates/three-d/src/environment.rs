@@ -3,7 +3,7 @@
 //!
 //! The images are craft-pbr's: its small default studio for [`EnvironmentSource::Studio`] and its
 //! procedural environments for the others, GGX-prefiltered into six roughness levels. The choice of
-//! environments, their ids and the ranges of the rotation and the intensity are VectorCraft's own.
+//! environments, their ids and the ranges of the rotation and the intensity are aboeldahab Art's own.
 
 use std::f64::consts::{PI, TAU};
 use std::sync::OnceLock;

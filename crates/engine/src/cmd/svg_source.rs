@@ -16,7 +16,7 @@ use crate::session::EditValidation;
 
 const QUERY: &str = "document.svgSource";
 const EDIT: &str = "document.editSvgSource";
-const NO_SCOPE: &str = "the system gave no random numbers when VectorCraft started, so an edit can't be matched to its drawing";
+const NO_SCOPE: &str = "the system gave no random numbers when aboeldahab Art started, so an edit can't be matched to its drawing";
 const OTHER_DRAWING: &str = "This SVG Source action belongs to its original open drawing";
 
 /// Drafts and recordings belong to the original open drawing. The scope is absent when the system gives no random numbers.

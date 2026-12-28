@@ -306,7 +306,7 @@ fn bounded(f: Flavour, limit: u64) -> Result<Flavor, ClipboardError> {
     Ok(Flavor::new(f.mime, f.data))
 }
 
-/// The most bytes a paste takes from another app (untrusted data), VectorCraft's own limit: a larger
+/// The most bytes a paste takes from another app (untrusted data), aboeldahab Art's own limit: a larger
 /// copied file is skipped, and a larger format of the clipboard's fails to read (a bitmap's pixels
 /// and a copy have their own limits: [`foreign_limit`]).
 const MAX_BYTES: usize = 64 << 20;
@@ -339,7 +339,7 @@ fn within_limit(f: Flavor, limit: u64) -> Result<Flavor, ClipboardError> {
     Ok(f)
 }
 
-/// The most files a copied file list may name, VectorCraft's own limit: a longer list (untrusted
+/// The most files a copied file list may name, aboeldahab Art's own limit: a longer list (untrusted
 /// data) names none.
 const MAX_URIS: usize = 1024;
 
@@ -601,7 +601,7 @@ mod win {
         TryLaterRead, after_files, asked, bounded, copied_file, copied_paths, first_read, foreign_limit, open_ui_clipboard, same_offer, takes_files,
     };
 
-    /// The most bytes of pixels a paste takes from a bitmap the clipboard holds, VectorCraft's own
+    /// The most bytes of pixels a paste takes from a bitmap the clipboard holds, aboeldahab Art's own
     /// limit: an 8192 × 8192 RGBA picture.
     const MAX_BITMAP_BYTES: u64 = 4 * 8192 * 8192;
 
@@ -1269,7 +1269,7 @@ mod tests {
         assert_eq!(cb.read(&PASTE_ORDER, u64::MAX).err(), Some(ClipboardError::Busy));
     }
 
-    /// A copy (VectorCraft's own or the Craft apps' objects) pastes up to the size Copy writes one
+    /// A copy (aboeldahab Art's own or the Craft apps' objects) pastes up to the size Copy writes one
     /// at ([`CLIPBOARD_LIMITS`]), in this process's reads and in the Windows offer read.
     #[test]
     fn a_copy_pastes_up_to_the_size_copy_writes_it_at() {

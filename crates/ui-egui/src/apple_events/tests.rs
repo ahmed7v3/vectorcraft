@@ -162,7 +162,7 @@ fn documents_are_named_by_number_name_and_id_with_the_front_one_first() {
 #[test]
 fn the_application_and_documents_give_their_properties() {
     let mut w = Window::new();
-    assert_eq!(w.get(property(codes::NAME, Desc::Missing)), Ok(Some(text("VectorCraft"))));
+    assert_eq!(w.get(property(codes::NAME, Desc::Missing)), Ok(Some(text("aboeldahab Art"))));
     assert_eq!(w.get(property(codes::VERSION, Desc::Missing)), Ok(Some(text(env!("CARGO_PKG_VERSION")))));
     let a = w.open("in/a.svg");
     let file = w.file("in/a.svg");
@@ -234,7 +234,7 @@ fn a_refused_event_names_the_switch_that_decides() {
         let switch = craft::automation::agents::AgentSwitch::fixed(flag, launcher);
         let mut settings = craft::automation::agents::AgentSettings::default();
         settings.allow_agent_control = control;
-        let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), switch, settings, Box::new(|_, _| Ok(())));
+        let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), switch, settings, Box::new(|_, _| Ok(())));
         w.app.agents = Some(Box::new(agents.with_default_folder(None)));
         let error = w.get(property(codes::NAME, Desc::Missing)).unwrap_err();
         assert!(error.number == -10004 && error.message.contains(named), "{named}: {error:?}");
@@ -244,7 +244,7 @@ fn a_refused_event_names_the_switch_that_decides() {
 /// Agents whose link is allowed and keeps its files in `settings`.
 fn allowed_agents(settings: Option<PathBuf>) -> crate::agents::Agents {
     let switch = craft::automation::agents::AgentSwitch::fixed(true, true);
-    crate::agents::Agents::new(settings, "VectorCraft test".into(), switch, Default::default(), Box::new(|_, _| Ok(()))).with_default_folder(None)
+    crate::agents::Agents::new(settings, "aboeldahab Art test".into(), switch, Default::default(), Box::new(|_, _| Ok(()))).with_default_folder(None)
 }
 
 #[test]
@@ -264,7 +264,7 @@ fn an_event_waits_while_the_control_server_starts() {
         got = answer.try_recv().ok();
         got.is_some()
     });
-    assert_eq!(got, Some(Ok(Some(text("VectorCraft")))));
+    assert_eq!(got, Some(Ok(Some(text("aboeldahab Art")))));
 }
 
 #[test]
@@ -275,7 +275,7 @@ fn a_control_server_that_cannot_start_gives_its_own_error() {
     w.app.agents = Some(Box::new(allowed_agents(None)));
     crate::agents::sync(&mut w.app, &w.ctx);
     let error = w.get(property(codes::NAME, Desc::Missing)).unwrap_err();
-    assert!(error.number == -10000 && error.message.contains("cannot control VectorCraft now"), "{error:?}");
+    assert!(error.number == -10000 && error.message.contains("cannot control aboeldahab Art now"), "{error:?}");
 }
 
 #[test]
@@ -808,7 +808,7 @@ fn do_script_answers_with_what_the_script_wrote_when_it_ends() {
     poll(&mut w.app, &w.ctx);
     assert_eq!(answer.try_recv(), Err(TryRecvError::Empty), "it runs over the next frames");
     // Other events are answered meanwhile, and a second script is refused.
-    assert_eq!(w.get(property(codes::NAME, Desc::Missing)), Ok(Some(text("VectorCraft"))));
+    assert_eq!(w.get(property(codes::NAME, Desc::Missing)), Ok(Some(text("aboeldahab Art"))));
     assert_eq!(number(w.ask(DO_SCRIPT, vec![(codes::DIRECT, text("1"))])), -10000);
     assert_eq!(finish(&mut w, &answer), Ok(Some(text("one\ntwo"))));
 
@@ -896,7 +896,7 @@ fn an_event_waits_for_the_menus_and_gives_up_after_a_minute() {
     assert_eq!(first.try_recv(), Err(TryRecvError::Empty));
     w.app.menus.set_behind(false);
     poll(&mut w.app, &w.ctx);
-    assert_eq!(first.try_recv().unwrap(), Ok(Some(text("VectorCraft"))));
+    assert_eq!(first.try_recv().unwrap(), Ok(Some(text("aboeldahab Art"))));
 
     let second = w.send(GET, vec![(codes::DIRECT, property(codes::NAME, Desc::Missing))], Desc::Missing);
     w.app.menus.set_behind(true);
@@ -954,7 +954,7 @@ fn events_that_arrive_together_give_up_together() {
     assert_eq!(later.try_recv(), Err(TryRecvError::Empty));
     w.app.menus.set_behind(false);
     poll(&mut w.app, &w.ctx);
-    assert_eq!(later.try_recv().unwrap(), Ok(Some(text("VectorCraft"))));
+    assert_eq!(later.try_recv().unwrap(), Ok(Some(text("aboeldahab Art"))));
 }
 
 #[test]

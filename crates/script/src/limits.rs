@@ -1,4 +1,4 @@
-//! The limits of a run, which are VectorCraft's own.
+//! The limits of a run, which are aboeldahab Art's own.
 
 /// The most bytes of source a run takes, as a file or as `source`.
 pub const MAX_SOURCE_BYTES: usize = 8 << 20;
@@ -42,7 +42,7 @@ pub const MAX_LOG_BYTES: usize = 4 << 20;
 pub const MAX_ARGS_BYTES: usize = 1 << 20;
 
 /// The shortest run time between two ScriptUI `update()` calls that each end the slice, so the app
-/// draws the window (VectorCraft's own value, about one frame).
+/// draws the window (aboeldahab Art's own value, about one frame).
 pub const UPDATE_INTERVAL: std::time::Duration = std::time::Duration::from_millis(16);
 
 /// The `vc.run` calls one slice makes before the interface draws again.

@@ -32,7 +32,7 @@ fn sublayer<'d>(folder: &'d Node, end: &str) -> &'d Node {
 }
 
 /// `layers` in `levels` groups, one inside the other, each with a layer mask that shows only column
-/// 1, below Invert in a pass-through group over an opaque layer. A layer in a mode VectorCraft lacks
+/// 1, below Invert in a pass-through group over an opaque layer. A layer in a mode aboeldahab Art lacks
 /// on top merges it all.
 fn in_masked_groups(levels: usize, layers: impl IntoIterator<Item = L>) -> Vec<L> {
     let mut all = vec![layer("Under", [0, 0, 1, 3], [10, 20, 30, 255])];

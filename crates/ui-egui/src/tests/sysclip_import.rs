@@ -33,7 +33,7 @@ fn an_emptied_clipboard_leaves_the_import() {
     }
 }
 
-/// Text copied in VectorCraft goes to the system clipboard and is newer than the import. When the
+/// Text copied in aboeldahab Art goes to the system clipboard and is newer than the import. When the
 /// copy came from synthetic input, the system clipboard keeps what it held, and Paste the import.
 #[test]
 fn text_copied_in_vectorcraft_replaces_the_import() {

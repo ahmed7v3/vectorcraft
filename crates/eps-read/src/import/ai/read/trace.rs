@@ -36,7 +36,7 @@ pub(super) const PLUGIN: &str = "Adobe Vectorized Object"; // brand-ok: the plug
 const PREFIX: &str = "adobe/vectorize/"; // brand-ok: the keys' names in the files
 /// The note for an Image Trace object that keeps its drawn art.
 pub(super) const DRAWN: &str =
-    "an Image Trace object VectorCraft couldn't read as a live tracing comes in as its drawn art, with its source image hidden";
+    "an Image Trace object aboeldahab Art couldn't read as a live tracing comes in as its drawn art, with its source image hidden";
 
 /// An Image Trace object whose source image was read last, waiting for its drawn art and its `XP`.
 #[derive(Debug)]

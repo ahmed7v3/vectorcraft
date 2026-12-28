@@ -425,7 +425,7 @@ fn lock(dir: &Path, cancel: &Cancel) -> std::io::Result<Option<File>> {
             Err(TryLockError::Error(error)) => return Err(error),
             Err(TryLockError::WouldBlock) if cancel.is_cancelled() => return Ok(None),
             Err(TryLockError::WouldBlock) if start.elapsed() < LOCK_WAIT => std::thread::sleep(LOCK_POLL),
-            Err(TryLockError::WouldBlock) => return Err(std::io::Error::other("another VectorCraft is changing the installed fonts")),
+            Err(TryLockError::WouldBlock) => return Err(std::io::Error::other("another aboeldahab Art is changing the installed fonts")),
         }
     }
 }
@@ -728,7 +728,7 @@ mod tests {
         }
     }
 
-    /// Cancel also ends the wait for another VectorCraft that installs or removes a font.
+    /// Cancel also ends the wait for another aboeldahab Art that installs or removes a font.
     #[test]
     fn a_cancel_ends_the_wait_for_another_process() {
         let dir = vectorcraft_testkit::TempDir::new("font-install-wait");

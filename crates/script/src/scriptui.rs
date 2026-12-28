@@ -17,7 +17,7 @@
 //! `spacing` and `margins`, a control's `alignment`, `preferredSize` (or `size`), `minimumSize`,
 //! `maximumSize` and `bounds` (left, top, right and bottom in its container); a width or height of
 //! 0 or less in a size leaves that side to the layout. A control's size comes from its text, items and kind, by
-//! VectorCraft's own estimates of a 7-pixel character and a 16-pixel line. The layout is worked out
+//! aboeldahab Art's own estimates of a 7-pixel character and a 16-pixel line. The layout is worked out
 //! with loops over the list, from the last control to the first for sizes and from the first to the
 //! last for places, so a description's nesting takes no native stack.
 //!
@@ -39,7 +39,7 @@
 //! waits it takes the next step; a dialog that waits with no step left, a step for a control the
 //! dialog does not hold or cannot take it, and steps left when the dialog closes end the run.
 //!
-//! The limits here are VectorCraft's own: [`MAX_EXTENT`], and the js crate's [`MAX_CONTROLS`],
+//! The limits here are aboeldahab Art's own: [`MAX_EXTENT`], and the js crate's [`MAX_CONTROLS`],
 //! [`MAX_DEPTH`], [`MAX_ITEMS`] and [`MAX_TEXT_BYTES`].
 
 use std::rc::Rc;
@@ -57,7 +57,7 @@ use super::palettes::Queued;
 
 /// The largest size or place, in pixels, of a dialog or a control in it.
 pub const MAX_EXTENT: f32 = 8192.0;
-/// A character's width and a line's height in VectorCraft's size estimates, in pixels.
+/// A character's width and a line's height in aboeldahab Art's size estimates, in pixels.
 const CHAR: f32 = 7.0;
 const LINE: f32 = 16.0;
 
@@ -655,7 +655,7 @@ fn numbers<const N: usize>(d: &Data) -> Result<Option<[f64; N]>, HostError> {
 /// The longest theme or font name, and the longest `onDraw` error a description gives.
 const MAX_NAME_BYTES: usize = 256;
 const MAX_DRAW_ERROR_BYTES: usize = 1024;
-/// The work filling a dialog's drawn paths may take, in edge visits: VectorCraft's own limit.
+/// The work filling a dialog's drawn paths may take, in edge visits: aboeldahab Art's own limit.
 pub const MAX_FILL_WORK: u64 = 1 << 26;
 
 /// What the drawings of one description have used of their limits.
@@ -1077,7 +1077,7 @@ pub fn parse(d: &Data) -> Result<ScriptUiDialog, HostError> {
     Ok(dialog)
 }
 
-/// A control's own size, by VectorCraft's estimates.
+/// A control's own size, by aboeldahab Art's estimates.
 fn own_size(n: &UiNode) -> [f32; 2] {
     let chars = |s: &str| s.chars().count() as f32;
     let widest = |lines: &mut dyn Iterator<Item = &str>| lines.map(chars).fold(0.0, f32::max);
@@ -1231,7 +1231,7 @@ pub struct Showing {
     pub draw_errors: Vec<String>,
 }
 
-/// The most different `onDraw` errors the report keeps for one dialog: VectorCraft's own limit.
+/// The most different `onDraw` errors the report keeps for one dialog: aboeldahab Art's own limit.
 pub const MAX_DRAW_ERRORS: usize = 16;
 
 /// Keep up to the diagnostic limit, returning only messages added since the previous drawing.

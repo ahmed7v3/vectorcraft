@@ -3,7 +3,7 @@ name = "vectorcraft-ui-egui-tests-dialogs"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft interface tests that use the interface's public API and its test harness: dialogs, menus, saving and exporting"
+description = "aboeldahab Art interface tests that use the interface's public API and its test harness: dialogs, menus, saving and exporting"
 publish = false
 
 [lints]

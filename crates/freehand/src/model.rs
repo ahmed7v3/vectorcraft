@@ -1,4 +1,4 @@
-//! The drawing VectorCraft imports: pages, layers and paths in y-down points, with transforms
+//! The drawing aboeldahab Art imports: pages, layers and paths in y-down points, with transforms
 //! already baked in. One FreeHand point is one document point (1/72 inch).
 
 mod frame;

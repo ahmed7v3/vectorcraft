@@ -153,7 +153,7 @@ const SHARES: u64 = 512;
 const STOP: Size = Size { made: SHARES * 16 / ELEMENT_BYTES, read: SHARES / 64 };
 
 /// How many reads of an element in a simple pattern usvg keeps ([`Reader::is_simple`]) count as one,
-/// after the first: VectorCraft's own number. usvg goes over the element four times to list
+/// after the first: aboeldahab Art's own number. usvg goes over the element four times to list
 /// resources, and makes nothing of it.
 const LISTED_READS: u64 = 4;
 

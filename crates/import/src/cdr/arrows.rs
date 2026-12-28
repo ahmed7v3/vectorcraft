@@ -130,7 +130,7 @@ fn has_length(sp: &SubPath) -> bool {
 
 /// `head` as a custom arrowhead named `name`, at the start or the `end` of a line. Its closed
 /// subpaths are filled together with the even-odd rule, and its open ones become the area of lines
-/// one unit wide with butt caps and miter joins; the rule, the caps and the joins are VectorCraft's
+/// one unit wide with butt caps and miter joins; the rule, the caps and the joins are aboeldahab Art's
 /// own readings. `None` when it paints nothing, can't be outlined or is past
 /// [`CustomArrowhead::fits`].
 fn custom_head(name: String, head: &cd::Arrowhead, end: bool) -> Option<CustomArrowhead> {

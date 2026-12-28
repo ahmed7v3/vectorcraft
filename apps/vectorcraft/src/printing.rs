@@ -1,4 +1,4 @@
-//! Desktop printer transport. VectorCraft composes the sheets; craft-print owns discovery and spooling.
+//! Desktop printer transport. aboeldahab Art composes the sheets; craft-print owns discovery and spooling.
 //! Desktop queues handle the requested copies, including the Windows driver's validated
 //! PrintTicket and craft-print's fallback. Direct-PDF jobs embed every copy.
 use std::process::Command;

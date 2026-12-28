@@ -201,7 +201,7 @@ pub fn member<'a>(d: &'a Data, enumeration: &str, members: &[&str], what: &str) 
 }
 
 /// A `Compatibility` value as the `aiVersion` it is written with: the versions from 17 on are the
-/// file VectorCraft writes (`None`), and 14, 15 and 16 are those `.ai` versions, which only `.ai`
+/// file aboeldahab Art writes (`None`), and 14, 15 and 16 are those `.ai` versions, which only `.ai`
 /// files have; the others are not available.
 pub fn compatibility(class: &str, d: &Data) -> std::result::Result<Option<&'static str>, HostError> {
     let all = ENUMS.iter().find(|(n, _)| *n == "Compatibility").map_or(&[][..], |(_, m)| *m);

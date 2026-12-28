@@ -31,13 +31,13 @@ pub(super) fn show(app: &mut VectorcraftApp, w: &mut PrefsWindow, ui: &mut egui:
             }
         };
         Text::new(tl!(
-            "Run the setup command in a terminal to add VectorCraft to Claude Code. For an AI app that lists its MCP servers in a JSON file, copy the JSON configuration into that file."
+            "Run the setup command in a terminal to add aboeldahab Art to Claude Code. For an AI app that lists its MCP servers in a JSON file, copy the JSON configuration into that file."
         ))
         .shade(Shade::Muted)
         .show(ui);
         if setup.in_app_image() {
             Text::new(tl!(
-                "An update can change the name of the AppImage file. If it does, close VectorCraft and open the renamed file. Then run “claude mcp remove --scope user vectorcraft” and the new setup command. In an AI app's JSON file, replace the vectorcraft entry with the one from the new JSON configuration."
+                "An update can change the name of the AppImage file. If it does, close aboeldahab Art and open the renamed file. Then run “claude mcp remove --scope user vectorcraft” and the new setup command. In an AI app's JSON file, replace the vectorcraft entry with the one from the new JSON configuration."
             ))
             .shade(Shade::Muted)
             .show(ui);

@@ -17,7 +17,7 @@
 //! styles' name, parent and features, a Kinsoku set's name and data, a Mojikumi set's name, a
 //! frame's point, curve, first baseline and path options, the runs and their kerning, a strike's
 //! kind and origin, a segment's mapping of its characters, a glyph strike's adjustments, the tab
-//! stops and the paints) are VectorCraft's own reading of the format,
+//! stops and the paints) are aboeldahab Art's own reading of the format,
 //! matched to the numbers the reader already uses.
 //!
 //! Only the keys the text document's reader looks at, and the dictionaries on the way to them, are

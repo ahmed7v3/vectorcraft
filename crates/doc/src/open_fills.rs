@@ -1207,7 +1207,7 @@ impl Document {
     /// This document as it is drawn, printed and exported: with Document Setup › Don't Fill Open
     /// Paths on, its open paths without their fills (see [`crate::open_fills`]). The document
     /// itself when the setting is off, when nothing changes, or when it is such a document already.
-    /// Never save the result as a VectorCraft document: its open paths have lost their fills.
+    /// Never save the result as an aboeldahab Art document: its open paths have lost their fills.
     pub fn with_open_fills_hidden(&self) -> Cow<'_, Document> {
         if self.open_fills_hidden || !self.setup.dont_fill_open_paths {
             return Cow::Borrowed(self);

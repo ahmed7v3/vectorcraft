@@ -23,7 +23,7 @@ fn a_merge_past_the_memory_allowed_leaves_the_layer_normal() {
     let (doc, warnings) = psdlayers::import(&f, false, 128, cms).unwrap().unwrap();
     let got: Vec<(&str, BlendMode)> = doc.layers.iter().map(|l| (name(l), l.blend)).collect();
     assert_eq!(got, [("Bottom", BlendMode::Normal), ("Dodge", BlendMode::Normal)]);
-    assert_eq!(warnings, ["1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed"]);
+    assert_eq!(warnings, ["1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed"]);
     // With room for it, the merge is made.
     let (doc, _) = psdlayers::import(&f, false, 1 << 20, cms).unwrap().unwrap();
     assert_eq!(doc.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Bottom + Dodge"]);
@@ -37,7 +37,7 @@ fn a_merge_past_the_memory_allowed_leaves_the_layer_normal() {
     let f = file(4, 4, &layers, 8, false, false);
     let (doc, warnings) = psdlayers::import(&f, false, 300, cms).unwrap().unwrap();
     assert_eq!(doc.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Bottom", "Corner", "Dodge"]);
-    assert_eq!(warnings, ["1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed"]);
+    assert_eq!(warnings, ["1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed"]);
     let (doc, _) = psdlayers::import(&f, false, 1 << 20, cms).unwrap().unwrap();
     assert_eq!(doc.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Bottom + Corner + Dodge"]);
     // A group below whose layers each fit, but whose canvas (4 × 4 with both 1 × 1 layers held, 288
@@ -54,7 +54,7 @@ fn a_merge_past_the_memory_allowed_leaves_the_layer_normal() {
     let got: Vec<(&str, BlendMode)> = doc.layers.iter().map(|l| (name(l), l.blend)).collect();
     assert_eq!(got, [("Pair", BlendMode::Normal), ("Dodge", BlendMode::Normal)]);
     assert_eq!(doc.layers[0].children().unwrap().iter().map(|c| name(c)).collect::<Vec<_>>(), ["Left", "Right"]);
-    assert_eq!(warnings, ["1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed"]);
+    assert_eq!(warnings, ["1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed"]);
     let (doc, _) = psdlayers::import(&f, false, 1 << 20, cms).unwrap().unwrap();
     assert_eq!(doc.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Pair + Dodge"]);
     // A layer below whose pixels fit (128 bytes) but whose canvas (16 bytes a pixel, 256) doesn't
@@ -64,7 +64,7 @@ fn a_merge_past_the_memory_allowed_leaves_the_layer_normal() {
     let (doc, warnings) = psdlayers::import(&f, false, 200, cms).unwrap().unwrap();
     let got: Vec<(&str, BlendMode)> = doc.layers.iter().map(|l| (name(l), l.blend)).collect();
     assert_eq!(got, [("Big", BlendMode::Normal), ("Dodge", BlendMode::Normal)]);
-    assert_eq!(warnings, ["1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed"]);
+    assert_eq!(warnings, ["1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed"]);
     // A clipped layer whose merge doesn't fit (the base's canvas and its transparency, 20 bytes a
     // pixel, beside the clipped layer's canvas, 16: 576 bytes, past 300) comes in unclipped.
     let layers = [layer("Base", [0, 0, 4, 4], [255, 0, 0, 255]), L { clipped: true, ..layer("Clipped", [0, 0, 4, 4], [0, 0, 255, 255]) }];
@@ -97,13 +97,13 @@ fn a_merge_that_cant_be_made_counts_only_itself() {
     assert_eq!(
         warnings,
         [
-            "layers in blend modes VectorCraft doesn't have (Linear Dodge) were merged with the layers below them",
-            "1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed",
+            "layers in blend modes aboeldahab Art doesn't have (Linear Dodge) were merged with the layers below them",
+            "1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed",
         ]
     );
 }
 
-/// Layers in modes VectorCraft lacks, one after another, merge onto the canvas the first merge made
+/// Layers in modes aboeldahab Art lacks, one after another, merge onto the canvas the first merge made
 /// without copying it: 300 of them over a 64 × 64 canvas (64 KiB) open within an allowance that a
 /// copy for each would pass. Merges that need a copy of that canvas each, past the allowance, open
 /// the merged image instead.
@@ -208,7 +208,7 @@ fn a_knockout_merge_not_made_leaves_room_to_read_the_layers() {
     assert!(warnings.is_empty(), "{warnings:?}");
 }
 
-/// A hidden knockout in a mode VectorCraft lacks is left out without being drawn, hidden layers
+/// A hidden knockout in a mode aboeldahab Art lacks is left out without being drawn, hidden layers
 /// asked for: here its pixels are larger than the memory allowed for one image.
 #[test]
 fn a_hidden_knockout_in_a_mode_vectorcraft_lacks_is_left_out_unread() {
@@ -306,7 +306,7 @@ fn a_pass_through_group_that_draws_nothing_still_counts_its_unapplied_knockouts(
 /// a layer that stores no pixels and, above it, the next group, with a knockout. The import walks
 /// at most as many layer lists as the file has records, with isolated groups, with groups that
 /// alternate with pass-through ones, with pass-through groups inside the outermost one (whose
-/// knockouts aren't applied), and with a layer in a mode VectorCraft lacks in each (a merge of
+/// knockouts aren't applied), and with a layer in a mode aboeldahab Art lacks in each (a merge of
 /// nothing, a canvas without pixels).
 #[test]
 fn groups_that_draw_nothing_are_drawn_once_however_deep_they_nest() {
@@ -417,7 +417,7 @@ fn an_adjustment_mask_counts_the_canvas_it_changes() {
 
 /// An adjustment layer whose mask is too large to read is left out without stopping the clip or the
 /// merge around it: a layer clipped above it still clips to the base, and a layer in a mode
-/// VectorCraft lacks above a pass-through group holding it still merges in its mode.
+/// aboeldahab Art lacks above a pass-through group holding it still merges in its mode.
 #[test]
 fn an_adjustment_mask_too_large_leaves_the_clip_and_merge_around_it() {
     let cms = |c: [f32; 4]| [c[0], c[1], c[2]];
@@ -436,7 +436,7 @@ fn an_adjustment_mask_too_large_leaves_the_clip_and_merge_around_it() {
     ];
     let (doc, warnings) = psdlayers::import(&file(1, 1, &layers, 8, false, false), false, 128, cms).unwrap().unwrap();
     assert_eq!(doc.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Under + Folder + Dodge"], "{warnings:?}");
-    let merged = "layers in blend modes VectorCraft doesn't have (Linear Dodge) were merged with the layers below them";
+    let merged = "layers in blend modes aboeldahab Art doesn't have (Linear Dodge) were merged with the layers below them";
     assert_eq!(warnings, ["1 adjustment layer was not applied", merged]);
     let Some([c]) = doc.layers[0].children().map(Vec::as_slice) else { panic!("the merged layer holds one image") };
     let NodeKind::Image(img) = &c.kind else { panic!("the merged layer holds an image") };
@@ -986,7 +986,7 @@ fn cmyk_memory_warnings_count_only_layers_kept_after_merge_trials() {
             vec![psdlayers::MERGED_WARNING.replace("{modes}", "Dissolve")]
         } else {
             vec![
-                "1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed".to_string(),
+                "1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed".to_string(),
                 "2 CMYK layers came in as RGB: their inks need more memory than allowed".to_string(),
             ]
         };
@@ -1156,7 +1156,7 @@ fn a_loop_of_one_knot_is_part_of_the_vector_mask() {
 }
 
 /// A merge whose layer has a vector mask too large to read in the memory allowed isn't made: the
-/// layers stay apart and keep their masks. Below a layer in a mode VectorCraft lacks, in an
+/// layers stay apart and keep their masks. Below a layer in a mode aboeldahab Art lacks, in an
 /// isolated and in a pass-through group, and clipped to a layer.
 #[test]
 fn a_vector_mask_past_the_memory_allowed_leaves_the_merge_unmade() {
@@ -1168,7 +1168,7 @@ fn a_vector_mask_past_the_memory_allowed_leaves_the_merge_unmade() {
     };
     let small = |name: &'static str| layer(name, [0, 0, 2, 2], [100, 50, 0, 255]);
     let burn = || L { blend: b"lbrn", ..small("Burn") };
-    let normal = "1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed";
+    let normal = "1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed";
     let unclipped = "1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed";
     let cases = [
         ("isolated", vec![group_end(), small("In"), folder(b"norm"), burn()], ["Folder", "Burn"], 0, normal),
@@ -1195,7 +1195,7 @@ fn a_vector_mask_past_the_memory_allowed_leaves_the_merge_unmade() {
 }
 
 /// A merge that would draw a solid color shape without stored pixels in more memory than allowed
-/// isn't made: the shape still comes in as its path. Below and in a mode VectorCraft lacks, in a
+/// isn't made: the shape still comes in as its path. Below and in a mode aboeldahab Art lacks, in a
 /// group, on both sides of a clip, and as a knockout.
 #[test]
 fn a_shape_past_the_memory_allowed_leaves_the_merge_unmade() {
@@ -1203,7 +1203,7 @@ fn a_shape_past_the_memory_allowed_leaves_the_merge_unmade() {
     let shape = || solid_shape("Shape", 0, &[square(1, 0.0, 0.0, 1.0, 1.0)]);
     let small = |name: &'static str| layer(name, [0, 0, 2, 2], [100, 50, 0, 255]);
     let burn = || L { blend: b"lbrn", ..small("Burn") };
-    let normal = "1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed";
+    let normal = "1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed";
     let unclipped = "1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed";
     let cases = [
         ("below", vec![shape(), burn()], ["Shape", "Burn"], 0, normal),
@@ -1236,7 +1236,7 @@ fn a_shape_past_the_memory_allowed_leaves_the_merge_unmade() {
 }
 
 /// A group holding a shape or a mask that never fits the memory allowed isn't drawn again for each
-/// merge around it: 40 nested groups, each with a layer in a mode VectorCraft lacks above the next
+/// merge around it: 40 nested groups, each with a layer in a mode aboeldahab Art lacks above the next
 /// group, walk at most as many layer lists as the file has records.
 #[test]
 fn groups_past_the_memory_allowed_are_drawn_once_however_deep_they_nest() {
@@ -1361,7 +1361,7 @@ fn a_cmyk_layer_whose_rgba_read_doesnt_fit_leaves_the_merge_unmade() {
     let allowed = psdlayers::ink_tiff_bytes(4 * 1200 * 1000, 0);
     let (doc, warnings) = psdlayers::import(&cmyk_file(1200, 1000, &[lower, top], 8, &[]), false, allowed, cms).unwrap().unwrap();
     assert_eq!(doc.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Lower", "Top"], "{warnings:?}");
-    assert_eq!(warnings, ["1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed"]);
+    assert_eq!(warnings, ["1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed"]);
     let inks: Vec<bool> = doc.layers.iter().map(|l| cmyk_blob(&doc, &l.children().unwrap()[0]).is_cmyk()).collect();
     assert_eq!(inks, [true, true], "each layer keeps its inks");
 }

@@ -1,5 +1,5 @@
 //! One app per user (#4892): a file opened from the file manager (double-click, Open With, a drop
-//! on the executable) while VectorCraft runs opens as a new document tab in the running app, which
+//! on the executable) while aboeldahab Art runs opens as a new document tab in the running app, which
 //! comes to the front, instead of in a second app.
 //!
 //! The running app (the primary) listens on a loopback port and records the port and two random
@@ -108,7 +108,7 @@ fn start_at(path: &Path, timeouts: Timeouts, new_instance: bool, safe_mode: bool
         Ok(includes_rejections) if files.is_empty() && (rejected_names.is_empty() || !includes_rejections) => Start::Running(None),
         Ok(_) => Start::Forwarded,
         Err(e) => {
-            log::debug!("no running VectorCraft to hand files to ({e})");
+            log::debug!("no running aboeldahab Art to hand files to ({e})");
             Start::Running(listen(path, timeouts, queue))
         }
     }
@@ -150,7 +150,7 @@ pub fn take_for_frame(safe_mode: bool, launch: impl FnOnce(&[String]) -> io::Res
         if !request.files.is_empty() {
             match launch(&request.files) {
                 Ok(()) => request.files.clear(),
-                Err(e) => log::warn!("couldn't start VectorCraft with plug-ins for the files another launch opened: {e}"),
+                Err(e) => log::warn!("couldn't start aboeldahab Art with plug-ins for the files another launch opened: {e}"),
             }
         }
     }
@@ -229,7 +229,7 @@ fn forward(path: &Path, timeouts: Timeouts, files: &[String], rejected_names: &[
     stream.set_write_timeout(Some(timeouts.client))?;
     // The token and the paths go only to a listener that knows the greeting.
     if !same(read_message(&stream)?.get("hello"), &endpoint.hello) {
-        return Err(invalid("the listener isn't VectorCraft"));
+        return Err(invalid("the listener isn't aboeldahab Art"));
     }
     write_message(&stream, &json!({ "token": endpoint.token, "files": files, "rejected_names": rejected_names }))?;
     let reply = read_message(&stream)?;
@@ -243,7 +243,7 @@ fn forward(path: &Path, timeouts: Timeouts, files: &[String], rejected_names: &[
 /// `None` when that fails (logged): the app then runs on its own, as before.
 fn listen(path: &Path, timeouts: Timeouts, deliver: impl Fn(OpenRequest) + Send + 'static) -> Option<Primary> {
     try_listen(path, timeouts, random_tokens(), deliver)
-        .inspect_err(|e| log::warn!("files opened while VectorCraft runs will open in another window: {e}"))
+        .inspect_err(|e| log::warn!("files opened while aboeldahab Art runs will open in another window: {e}"))
         .ok()
 }
 

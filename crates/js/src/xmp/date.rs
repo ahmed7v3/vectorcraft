@@ -4,7 +4,7 @@
 //! `Thh:mm:ss.s` and an optional zone, `Z`, `+hh:mm` or `-hh:mm`.
 //!
 //! A [`DateTime`] keeps which parts it has, so a value is written with the parts it was read with;
-//! a time is always written with its seconds. VectorCraft's own rules: a text holds at most
+//! a time is always written with its seconds. aboeldahab Art's own rules: a text holds at most
 //! [`MAX_TEXT`] characters; digits of a fraction past the ninth are left out, as a value has
 //! nanoseconds; and a day the month does not have is no date.
 

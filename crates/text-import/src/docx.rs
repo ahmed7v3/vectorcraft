@@ -1,5 +1,5 @@
 //! Placing a Word document (`.docx`): its text set as area type with the character and paragraph
-//! formatting VectorCraft has, read as ECMA-376 Part 1 describes WordprocessingML
+//! formatting aboeldahab Art has, read as ECMA-376 Part 1 describes WordprocessingML
 //! (<https://ecma-international.org/publications-and-standards/standards/ecma-376/>), in its
 //! Transitional and Strict namespaces.
 //!
@@ -32,7 +32,7 @@
 //!   small caps, strikethrough and hidden text are toggle properties (§17.7.3): a style that turns
 //!   one on reverses the state the levels before it give, and direct formatting sets it.
 //! - Lists (§17.9, [`lists`]): a paragraph whose `w:numPr`, or whose style's, names a list gets the
-//!   list level's paragraph formatting and its number or bullet: as a paragraph of a VectorCraft
+//!   list level's paragraph formatting and its number or bullet: as a paragraph of an aboeldahab Art
 //!   list when that draws the same marker, else as text. In a table the marker is always text, with
 //!   a space after it, since a row is one paragraph. The marker goes before the paragraph's first
 //!   character, so a paragraph without text has none outside a table, but is counted. A picture
@@ -43,7 +43,7 @@
 //! - Text boxes (`w:txbxContent`, of a DrawingML or a VML shape, in groups and drawing canvases
 //!   too): their text is placed after the main text, box after box in the order of their anchors,
 //!   each from a new paragraph and without blank paragraphs at its end. A text box inside another
-//!   comes right after it. This order is VectorCraft's own. The text of a shape in a locked canvas,
+//!   comes right after it. This order is aboeldahab Art's own. The text of a shape in a locked canvas,
 //!   and that of a DrawingML table ([`shape_text`]), is that of a text box too.
 //! - Footnotes and endnotes ([`notes`]): their text is placed after the main text and its text
 //!   boxes, and their automatic marks are text, at the reference and in the note, with the number
@@ -296,9 +296,9 @@ fn package_error(cmd: &str, e: ReadError) -> EngineError {
         match e {
             ReadError::NotZip => "not a Word document: it isn't a ZIP package".to_string(),
             ReadError::TooManyFiles => format!("the Word document's package has more than {MAX_FILES} files"),
-            ReadError::Zip64 => "the Word document's package uses ZIP64 records, which VectorCraft doesn't read".to_string(),
+            ReadError::Zip64 => "the Word document's package uses ZIP64 records, which aboeldahab Art doesn't read".to_string(),
             ReadError::Encrypted(name) => format!("`{name}` in the Word document is encrypted"),
-            ReadError::Method(name, m) => format!("`{name}` in the Word document uses compression method {m}, which VectorCraft doesn't read"),
+            ReadError::Method(name, m) => format!("`{name}` in the Word document uses compression method {m}, which aboeldahab Art doesn't read"),
             ReadError::TooLarge(name) => format!("`{name}` in the Word document is too large to place (at most {} MB unpacked)", MAX_PART >> 20),
             ReadError::Damaged(name) if name.is_empty() => "the Word document's package is damaged".to_string(),
             ReadError::Damaged(name) => format!("the Word document's package is damaged: `{name}` can't be read"),
@@ -567,7 +567,7 @@ pub(super) struct RunProps {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Chars {
     font: Option<usize>,
-    /// None: VectorCraft's default size.
+    /// None: aboeldahab Art's default size.
     half_points: Option<f64>,
     bold: bool,
     italic: bool,

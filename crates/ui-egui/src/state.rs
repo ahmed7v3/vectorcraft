@@ -416,7 +416,7 @@ pub const ICON_PANELS: &[(&str, &str, &str)] = &[
     (crate::panels::variables::ID, "Variables", "chart-column"),
     (crate::panels::script_console::ID, "Script Console", "message-circle"),
     (crate::panels::learn::ID, "Learn", "graduation-cap"),
-    (crate::panels::discover::ID, "VectorCraft Help…", "search"),
+    (crate::panels::discover::ID, "aboeldahab Art Help…", "search"),
     (crate::panels::retype::ID, "Retype", "type"),
     (crate::addons::cleanup::ID, "Artwork Cleanup", "sparkles"),
     (crate::addons::color::ID, "Color Effects", "sun"),
@@ -1133,7 +1133,7 @@ pub struct UiState {
     /// values ([`crate::panels::plugin_panel`]). Not saved: a panel asks its plug-in again.
     #[serde(skip)]
     pub plugin_panels: std::collections::BTreeMap<String, crate::panels::plugin_panel::PluginPanel>,
-    /// Named parameters saved by the user in VectorCraft's hosted plug-in dialogs.
+    /// Named parameters saved by the user in aboeldahab Art's hosted plug-in dialogs.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub plugin_presets: crate::dialogs::plugin::SavedPresets,
     /// Flattener Preview panel: highlight, overprints, preset and options (`ui.flattenerPreview`).

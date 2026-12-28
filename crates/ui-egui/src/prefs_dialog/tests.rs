@@ -1418,7 +1418,7 @@ fn a_refused_change_keeps_the_window_open_when_a_result_leads_to_a_panel() {
 #[test]
 fn export_and_import_preferences_buttons_round_trip() {
     let dir = temp_folder("prefs-file");
-    let path = dir.join("VectorCraft Preferences.json").to_string_lossy().into_owned();
+    let path = dir.join("aboeldahab Art Preferences.json").to_string_lossy().into_owned();
     let mut a = app_with_files();
     a.run("file.new", json!({"width": 400, "height": 400})).unwrap();
     a.run("document.setUnits", json!({"units": "Millimeters"})).unwrap();
@@ -1979,7 +1979,7 @@ fn ai_integrations_page_saves_the_agent_settings_on_ok() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some("ai integrations"));
@@ -2007,7 +2007,7 @@ fn ok_does_not_save_agent_settings_edited_while_automation_drove_the_window() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let (tx, rx) = std::sync::mpsc::channel();
     let mut a = crate::testing::windowed(VectorcraftApp::new(Session::new(), Services::default()).with_control(rx)).with_agents(agents);
@@ -2054,7 +2054,7 @@ fn ok_sent_by_automation_keeps_the_persons_agent_edit_unsaved_in_the_window() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some(crate::agents::PAGE_TITLE));
@@ -2082,7 +2082,7 @@ fn ok_keeps_an_agent_setting_changed_while_preferences_is_open() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some(crate::agents::PAGE_TITLE));
@@ -2116,7 +2116,7 @@ fn only_the_persons_click_lets_agents_use_the_window() {
     }
     let on = |a: &VectorcraftApp| a.prefs.as_ref().and_then(|w| w.draft.get::<bool>("integrations.connectAgents")).unwrap_or(false);
     let save: crate::agents::SaveFn = Box::new(|_, _| Ok(()));
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(false, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), AgentSwitch::fixed(false, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some(crate::agents::PAGE_TITLE));
@@ -2159,7 +2159,7 @@ fn with_agent_setup(services: Services, problem: Option<crate::agents::SetupProb
     let install = std::path::Path::new("/Apps/Vector Craft/vectorcraft");
     let setup = problem.map_or_else(|| crate::agents::AgentSetup::of(install, |_| None, |_| true), Err);
     let save: crate::agents::SaveFn = Box::new(|_, _| Ok(()));
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(false, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "aboeldahab Art test".into(), AgentSwitch::fixed(false, false), AgentSettings::default(), save)
         .with_default_folder(None)
         .with_connect_agents(true)
         .with_setup(setup);
@@ -2233,7 +2233,7 @@ fn an_install_without_the_tool_offers_no_setup_command() {
     let mut a = with_agent_setup(Services::default(), Some(crate::agents::SetupProblem::NoCli));
     let tree = settled_tree(&mut a);
     assert!(names(&tree).iter().all(|name| !name.starts_with("Copy Setup") && !name.starts_with("Copy JSON")));
-    assert!(says(&mut a, "vectorcraft-cli was not found beside VectorCraft"));
+    assert!(says(&mut a, "vectorcraft-cli was not found beside aboeldahab Art"));
 }
 
 /// In a window too short for AI Integrations, the line that says what a copy did scrolls into view, also after a copy

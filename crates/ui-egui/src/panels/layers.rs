@@ -96,7 +96,7 @@ pub(crate) use rows::end_removed_sweep;
 pub(crate) use thumbs::layer_thumbnails;
 pub(crate) use thumbs::{LINK_THUMBS, NodeThumb, NodeThumbs, forget, link_thumbnails, node_arc, retain_open, thumb_options};
 
-/// The key that locks and unlocks rows while the rows have the keys, VectorCraft's own choice: every highlighted row the
+/// The key that locks and unlocks rows while the rows have the keys, aboeldahab Art's own choice: every highlighted row the
 /// panel lists takes the new state of the row with the focus ring, and a row outside the highlighted ones changes alone.
 /// No default shortcut uses it, and a command the user gives it to has it instead ([`lock_key`]).
 pub(crate) const LOCK_KEY: Chord = Chord::new(Mods { cmd: true, ctrl: false, alt: false, shift: true }, Key::Num2);

@@ -25,7 +25,7 @@ fn server(setup: &AgentSetup) -> Value {
 
 #[test]
 fn the_tool_beside_the_app_is_run_by_its_whole_path() {
-    let found = setup("/Applications/VectorCraft.app/Contents/MacOS/VectorCraft", &[]).unwrap();
+    let found = setup("/Applications/VectorCraft.app/Contents/MacOS/aboeldahab Art", &[]).unwrap();
     let cli = Path::new("/Applications/VectorCraft.app/Contents/MacOS").join(format!("vectorcraft-cli{}", std::env::consts::EXE_SUFFIX));
     assert_eq!(server(&found), json!({"command": cli.to_str().unwrap(), "args": ["mcp"]}));
 }
@@ -96,7 +96,7 @@ fn an_install_without_a_lasting_tool_has_no_command() {
         let missing = AgentSetup::of(Path::new(exe), |key| (key == "FLATPAK_ID").then(|| "ai.storyteller.vectorcraft".into()), |_| false);
         assert_eq!(missing, Err(SetupProblem::NoCli), "{exe}");
     }
-    let moved = setup("/private/var/folders/x/T/AppTranslocation/1/d/VectorCraft.app/Contents/MacOS/VectorCraft", &[]);
+    let moved = setup("/private/var/folders/x/T/AppTranslocation/1/d/VectorCraft.app/Contents/MacOS/aboeldahab Art", &[]);
     assert_eq!(moved, Err(SetupProblem::TemporaryCopy));
 }
 
@@ -105,7 +105,7 @@ fn an_install_without_a_lasting_tool_has_no_command() {
 #[test]
 fn an_app_on_its_disk_image_has_no_command() {
     let volume = tempfile::tempdir().unwrap();
-    let exe = volume.path().join("VectorCraft.app/Contents/MacOS/VectorCraft");
+    let exe = volume.path().join("VectorCraft.app/Contents/MacOS/aboeldahab Art");
     let found = || AgentSetup::of(&exe, |_| None, |_| true);
     assert!(found().is_ok());
     std::os::unix::fs::symlink("/Applications", volume.path().join("Applications")).unwrap();
@@ -149,7 +149,7 @@ fn the_command_is_given_only_while_agents_reach_the_window() {
     let agents = |switch: AgentSwitch, consent: bool, control: bool| {
         let mut settings = AgentSettings::default();
         settings.allow_agent_control = control;
-        Agents::new(None, "VectorCraft test".into(), switch, settings, Box::new(|_, _| Ok(())))
+        Agents::new(None, "aboeldahab Art test".into(), switch, settings, Box::new(|_, _| Ok(())))
             .with_default_folder(None)
             .with_connect_agents(consent)
             .with_setup(Ok(running("/usr/bin/vectorcraft-cli")))

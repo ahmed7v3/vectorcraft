@@ -266,7 +266,7 @@ fn the_app_icon_and_the_artcraft_mark_sit_left_of_home_in_every_window_frame() {
             bar.fixture.window(egui::vec2(width, 1000.0) / scale);
             bar.settle();
             let rect = |name: &str| bar.app_bar_control(name).unwrap_or_else(|| panic!("{case}: {name} is missing from {:?}", bar.names())).rect;
-            let (icon, mark, home) = (rect("VectorCraft"), rect("About VectorCraft"), rect("Home"));
+            let (icon, mark, home) = (rect("aboeldahab Art"), rect("About aboeldahab Art"), rect("Home"));
             let window = bar.fixture.ctx().content_rect();
             let title = craft::ui::runtime::env::Env::of_root(bar.fixture.ctx()).tokens.size.bar.title;
             let strip = egui::Rect::from_min_size(window.min, egui::vec2(window.width(), title));
@@ -294,7 +294,7 @@ fn the_app_bar_clears_the_window_buttons_centered_on_it() {
         bar.fixture.ctx().set_zoom_factor(scale);
         bar.fixture.window(egui::vec2(1600.0, 1000.0) / scale);
         bar.settle();
-        let first = bar.app_bar_control("VectorCraft").unwrap_or_else(|| panic!("the app icon shows in {:?}", bar.names())).rect;
+        let first = bar.app_bar_control("aboeldahab Art").unwrap_or_else(|| panic!("the app icon shows in {:?}", bar.names())).rect;
         let start = first.left() * scale;
         assert!(start >= room - 0.5, "scale {scale}: the app icon starts at {start}, over the buttons' room of {room}");
         assert!(start <= room + 16.0 * scale, "scale {scale}: the app icon starts at {start}, away from the buttons' room of {room}");
@@ -308,13 +308,13 @@ fn the_artcraft_mark_opens_about_from_the_pointer_and_the_keyboard() {
     let link = "ArtCraft website";
     let mut clicked = app_bar_in(WindowChrome::Integrated);
     assert!(clicked.find(link).is_none(), "About is closed");
-    let mark = clicked.app_bar_control("About VectorCraft").expect("the mark shows");
+    let mark = clicked.app_bar_control("About aboeldahab Art").expect("the mark shows");
     clicked.click_on(&mark).settle();
     assert!(clicked.find(link).is_some(), "a click opens About");
 
     for activate in [egui::Key::Enter, egui::Key::Space] {
         let mut keyed = app_bar_in(WindowChrome::Integrated);
-        let mark = keyed.app_bar_control("About VectorCraft").expect("the mark shows");
+        let mark = keyed.app_bar_control("About aboeldahab Art").expect("the mark shows");
         // A round of Tab passes every stop of the bar.
         let reached = (0..16).any(|_| {
             keyed.key(egui::Key::Tab).settle();
@@ -1952,7 +1952,7 @@ fn the_zoom_hint_follows_animated_zoom() {
 fn window_title_with_no_document_is_the_app_name() {
     let app = crate::VectorcraftApp::new(Session::new(), Default::default());
     let title = super::window_title(&app);
-    assert!(title.contains("VectorCraft"), "{title}");
+    assert!(title.contains("aboeldahab Art"), "{title}");
 }
 
 /// The window's title names the active file and the app, and unsaved changes mark it.
@@ -1961,11 +1961,11 @@ fn window_title_follows_the_active_file() {
     let mut app = crate::VectorcraftApp::new(Session::new(), Default::default());
     app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
     let saved = super::window_title(&app);
-    assert!(saved.contains("foo.svg") && saved.contains("VectorCraft"), "{saved}");
+    assert!(saved.contains("foo.svg") && saved.contains("aboeldahab Art"), "{saved}");
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
     let modified = super::window_title(&app);
     assert!(
-        modified != saved && modified.contains("foo.svg") && modified.contains("VectorCraft"),
+        modified != saved && modified.contains("foo.svg") && modified.contains("aboeldahab Art"),
         "an edit marks the title: {saved} then {modified}"
     );
 }

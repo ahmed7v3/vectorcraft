@@ -1398,7 +1398,7 @@ fn broken_nested_svg_images_do_not_use_up_the_image_allowance() {
     assert_eq!(reads.into_inner(), 2, "each file is read once");
 }
 
-const UNREADABLE: &str = "images were left out: their data URLs are damaged, or hold no image VectorCraft reads";
+const UNREADABLE: &str = "images were left out: their data URLs are damaged, or hold no image aboeldahab Art reads";
 const NOT_SVG: &str = "SVG images were left out: they aren't well-formed SVG, or their entities expand to too much text";
 const NO_SIZE: &str = "SVG images were left out: their width or height is 0 or can't be used";
 const NOT_HELD: &str = "images linked from embedded SVG images were left out: an embedded SVG image shows only the images it holds";
@@ -1956,7 +1956,7 @@ fn linked_images_that_cannot_be_read_give_one_warning_each() {
     );
     let (d, w) = open_in(&dir, &body);
     assert_eq!(left_out(&w), [NOT_SVG]);
-    assert_eq!(w.iter().filter(|w| w.contains("cut.png") && w.contains("is not an image VectorCraft reads")).count(), 1, "{w:?}");
+    assert_eq!(w.iter().filter(|w| w.contains("cut.png") && w.contains("is not an image aboeldahab Art reads")).count(), 1, "{w:?}");
     let [(_, im)] = images(&d)[..] else { panic!("{} images: {w:?}", images(&d).len()) };
     assert!(d.images[&im.key].is_proxy(), "a placeholder");
     assert_eq!(rects(&d), 1, "{w:?}");

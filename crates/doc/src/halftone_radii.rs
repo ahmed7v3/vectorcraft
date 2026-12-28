@@ -146,7 +146,7 @@ fn appearance(a: &mut Appearance, id: &str, fix: &mut dyn FnMut(&mut Effect)) {
 /// Fix the effects `id` of `n`'s subtree, its type paths' own fills and strokes, its Repeaters'
 /// stored boundary effects, its opacity masks and its Shaper edits (copying only what changes).
 /// A Color Halftone on a type path or in a Repeater's stored list keeps its radius: both hold it in
-/// pixels in every document version, also in the version 2 documents that VectorCraft 0.26 and
+/// pixels in every document version, also in the version 2 documents that aboeldahab Art 0.26 and
 /// 0.27 save for older apps.
 fn node(n: &mut Arc<Node>, id: &str, fix: &mut dyn FnMut(&mut Effect)) {
     let n = Arc::make_mut(n);

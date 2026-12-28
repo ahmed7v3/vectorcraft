@@ -82,7 +82,7 @@ fn open_exts_cover_every_readable_format() {
 #[test]
 fn dialog_order_puts_only_the_native_format_first() {
     let filters: [DialogFilter; 4] =
-        [("VectorCraft", &["xyz"]), ("SVG", &["svg"]), ("VectorCraft", &["vectorcraft", "drawcraft"]), ("cut file", &["cut"])];
+        [("aboeldahab Art", &["xyz"]), ("SVG", &["svg"]), ("aboeldahab Art", &["vectorcraft", "drawcraft"]), ("cut file", &["cut"])];
     let sorted = formats::in_dialog_order(filters);
     assert_eq!(sorted.iter().map(|f| f.1[0]).collect::<Vec<_>>(), ["vectorcraft", "cut", "svg", "xyz"]);
 }

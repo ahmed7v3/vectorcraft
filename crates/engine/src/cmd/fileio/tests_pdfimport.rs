@@ -98,7 +98,7 @@ fn a_canceled_page_of_a_shared_file_is_not_read() {
     assert_eq!(vectorcraft_pdf::reads_of_since(&bytes, mark), 0);
 }
 
-/// A PDF page and a VectorCraft document placed linked from a file read already have the buffer the
+/// A PDF page and an aboeldahab Art document placed linked from a file read already have the buffer the
 /// place was given. An embedded copy of the page lets the file go.
 #[test]
 fn a_placed_file_keeps_the_buffer_it_was_given_only_when_linked() {

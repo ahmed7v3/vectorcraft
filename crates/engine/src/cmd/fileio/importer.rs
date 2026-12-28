@@ -258,7 +258,7 @@ fn read_path_for(path: &str, _: &Value, _: Mode, _: &str) -> Result<Vec<u8>> {
     super::read_file(path)
 }
 
-/// The VectorCraft document that `path` of `file.place`'s params `p` names, left on disk when it is
+/// The aboeldahab Art document that `path` of `file.place`'s params `p` names, left on disk when it is
 /// placed as an editable copy (`link` false): its reader takes parts of it ([`super::opens_in_parts`]).
 /// `None` for any other file, which [`place_bytes`] reads: a placed document that stays linked holds
 /// its whole file, an importer that `importer` names is handed it, and a file with the name of a text

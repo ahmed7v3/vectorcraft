@@ -141,11 +141,11 @@ pub(super) enum Known {
     /// A stand-in gives the CID, which may select a different character or glyph form.
     /// For a Unicode CMap, the code identifies the character and only the glyph form may differ.
     Nearly,
-    /// VectorCraft doesn't have the CIDs of the predefined CMap, which may map the code.
+    /// aboeldahab Art doesn't have the CIDs of the predefined CMap, which may map the code.
     Not,
 }
 
-/// Which characters among some may differ from the file's, as VectorCraft doesn't have the
+/// Which characters among some may differ from the file's, as aboeldahab Art doesn't have the
 /// predefined CMap they are in.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(crate) struct Unsure {

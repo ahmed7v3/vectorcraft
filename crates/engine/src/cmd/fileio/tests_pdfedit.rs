@@ -152,7 +152,7 @@ fn pages_changed_elsewhere_open_as_artwork_with_a_warning() {
 /// order mark: "hash " and the hash it held, padded with spaces to its length.
 fn utf16_described(pdf: &[u8]) -> Vec<u8> {
     // A `.ai` file's description says the active artboard before the hash.
-    let from = b"(VectorCraft editing data; ";
+    let from = b"(aboeldahab Art editing data; ";
     let at = pdf.windows(from.len()).position(|w| w == from).unwrap_or_else(|| panic!("no description"));
     let len = 1 + pdf[at..].iter().position(|b| *b == b')').unwrap();
     let hash = &pdf[at + len - 17..at + len - 1];
@@ -288,7 +288,7 @@ fn outline(doc: &vectorcraft_doc::Document) -> Vec<String> {
 }
 
 /// A `.ai` also carries the editing copy of its art that other apps read: opened without the
-/// VectorCraft document it carries, it gives back the same layers, groups and paths, its page
+/// aboeldahab Art document it carries, it gives back the same layers, groups and paths, its page
 /// matching them. `editingData: false` leaves the copy out.
 #[test]
 fn ai_files_carry_an_editing_copy_for_other_apps() {
@@ -401,8 +401,8 @@ fn the_editing_copy_converts_colors_in_the_documents_own_spaces() {
     assert_eq!(written(cms::WIDE_GAMUT_RGB), written(cms::DISPLAY_P3));
 }
 
-/// A `.ai` whose editing copy for other apps differs from the VectorCraft document it carries (the
-/// copy leaves the live effect out) opens in VectorCraft from the VectorCraft document.
+/// A `.ai` whose editing copy for other apps differs from the aboeldahab Art document it carries (the
+/// copy leaves the live effect out) opens in aboeldahab Art from the aboeldahab Art document.
 #[test]
 fn an_ai_file_opens_from_its_vectorcraft_document_when_the_editing_copy_differs() {
     let mut s = Session::new();

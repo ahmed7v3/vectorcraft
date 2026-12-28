@@ -16,7 +16,7 @@ use super::super::super::Affine;
 use super::super::super::effectcmd::{RasterBudget, Renders, expandable, has_seeded_frame};
 
 /// The objects, opacity masks' art included, that the instances of one file become at most
-/// (VectorCraft's own limit). Nested symbols can double them at each level.
+/// (aboeldahab Art's own limit). Nested symbols can double them at each level.
 const MAX_PLACED_OBJECTS: usize = 100_000;
 /// The object budget for all symbol expansions in one file, including discarded art. This limits
 /// repeated attempts that make art and then give back room because the result cannot be used.

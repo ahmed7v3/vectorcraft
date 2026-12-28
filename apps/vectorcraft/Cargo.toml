@@ -31,7 +31,7 @@ vectorcraft-text = { workspace = true }
 # cores the process may run on (src/windows_cores.rs).
 vectorcraft-render = { workspace = true }
 # Shared across the Craft suite: the UI runtime and its eframe hooks, settings, control server, file dialogs, the window
-# frame policy and placement store (so VectorCraft matches the rest on Linux, see #217), printing and
+# frame policy and placement store (so aboeldahab Art matches the rest on Linux, see #217), printing and
 # the update client.
 craft = { workspace = true, features = ["ui", "ui-app", "settings", "automation", "platform", "window", "dialogs", "print", "update"] }
 craft-nightly = { workspace = true }

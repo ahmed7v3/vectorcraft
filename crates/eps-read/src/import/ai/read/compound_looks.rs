@@ -6,7 +6,7 @@
 //! public documentation
 //! (<https://web.archive.org/web/20220911143322/https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf>,
 //! About compound paths). Which parts' looks count as the look of the whole ([`draw_together`]) is
-//! VectorCraft's own rule.
+//! aboeldahab Art's own rule.
 
 use vectorcraft_doc::StrokeAlign;
 

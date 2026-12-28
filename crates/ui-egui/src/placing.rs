@@ -179,7 +179,7 @@ enum Pasted {
     Art(ArtPaste),
     /// Another flavour: the text that names the picture, when the picture couldn't be made.
     Flavour(Flavour),
-    /// A copy decoded from VectorCraft's private flavour or the Craft apps' objects.
+    /// A copy decoded from aboeldahab Art's private flavour or the Craft apps' objects.
     Copy(DecodedCopy),
 }
 
@@ -1043,7 +1043,7 @@ impl Placed {
 pub(crate) const PLACED_CLIP_GROUP: &str = "Placed in a clip group: double-click it to edit its contents, or use Object › Clipping Mask › Release";
 
 /// Does `file.place` reply `r` name an editable clip group in the active document: vector art from
-/// a PDF, `.ai`, EPS or VectorCraft file placed without a link? An image clipped by its file's
+/// a PDF, `.ai`, EPS or aboeldahab Art file placed without a link? An image clipped by its file's
 /// clipping path (the reply names its `image`), a group without a clipping path (SVG), a linked file
 /// and template art (on a locked layer) are not.
 pub(crate) fn in_clip_group(app: &VectorcraftApp, r: &Value) -> bool {

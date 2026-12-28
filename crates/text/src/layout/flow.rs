@@ -38,7 +38,7 @@ pub(super) fn may_push_in(para: &ParaStyle, sg: &[SGlyph]) -> bool {
 const MAX_COMPOSE_GLYPHS: usize = 200_000;
 
 /// The share of an em the every-line composer counts as the room each CJK gap of a justified line
-/// takes, for a paragraph whose Mojikumi preset gives gaps a range: VectorCraft's own amount.
+/// takes, for a paragraph whose Mojikumi preset gives gaps a range: aboeldahab Art's own amount.
 const CJK_SPREAD: f64 = 0.25;
 
 /// The widths tried, halving the difference each time, for the longest break of a line placed again

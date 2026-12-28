@@ -36,7 +36,7 @@ pub fn percent_param(key: &str, label: Label, default: f64) -> Param {
     Param::new(key, label, ParamKind::range(-100.0, 100.0, default, SliderScale::Linear)).unit(UnitKind::Percent)
 }
 
-/// An original three-by-three grid, bent by VectorCraft's own warp map. No reference icon artwork.
+/// An original three-by-three grid, bent by aboeldahab Art's own warp map. No reference icon artwork.
 #[derive(MemoProps)]
 pub(crate) struct WarpGlyph(&'static str);
 

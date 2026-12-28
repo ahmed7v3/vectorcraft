@@ -51,13 +51,13 @@ impl SetupProblem {
             Self::AgentsOff => {
                 tl!("To get the setup command, turn on Let AI agents use this window and Allow Agent Control, then choose Apply.")
             }
-            Self::LauncherOff => tl!("To get the setup command, let AI agents use VectorCraft in the ArtCraft Launcher's settings."),
+            Self::LauncherOff => tl!("To get the setup command, let AI agents use aboeldahab Art in the ArtCraft Launcher's settings."),
             Self::ControlOff => tl!("Allow Agent Control is off in the preferences file, so there is no setup command to copy."),
             Self::StartedWithControl => {
-                tl!("vectorcraft-cli mcp doesn't find a window started with --control. Open VectorCraft without it to get the setup command.")
+                tl!("vectorcraft-cli mcp doesn't find a window started with --control. Open aboeldahab Art without it to get the setup command.")
             }
-            Self::NoCli => tl!("vectorcraft-cli was not found beside VectorCraft, so there is no setup command to copy."),
-            Self::TemporaryCopy => tl!("Move VectorCraft to the Applications folder and open it again to get the setup command."),
+            Self::NoCli => tl!("vectorcraft-cli was not found beside aboeldahab Art, so there is no setup command to copy."),
+            Self::TemporaryCopy => tl!("Move aboeldahab Art to the Applications folder and open it again to get the setup command."),
             Self::NotText => tl!("The setup command needs a path that can't be written as text, so there is no command to copy."),
         }
     }

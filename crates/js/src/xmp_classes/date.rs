@@ -1,7 +1,7 @@
 //! `XMPDateTime` and the date values `XMPMeta` reads and writes with `XMPConst.XMPDATE`, each of
 //! which holds a [`DateTime`].
 //!
-//! Local time is that of the script's `Date`. VectorCraft's own rules: a value without a time zone is
+//! Local time is that of the script's `Date`. aboeldahab Art's own rules: a value without a time zone is
 //! local time where an instant is needed, except between two such values; local time's offset
 //! counts in whole minutes, as the text of an XMP date writes it; setting a field adds the larger
 //! parts its text needs; a value that is no date throws when its text or its instant is asked for;
@@ -89,7 +89,7 @@ pub(super) fn read(i: &mut Interp, s: &Str, what: &str) -> JsResult<Value> {
 
 // ---- XMPDateTime ----
 
-/// `new XMPDateTime()`, `new XMPDateTime(date)` and `new XMPDateTime(iso8601Date)`. VectorCraft's own
+/// `new XMPDateTime()`, `new XMPDateTime(date)` and `new XMPDateTime(iso8601Date)`. aboeldahab Art's own
 /// rule: another `XMPDateTime` is copied.
 pub(super) fn ctor(i: &mut Interp, _: Value, args: &[Value], _: bool) -> JsResult<Value> {
     let date = match arg(args, 0) {

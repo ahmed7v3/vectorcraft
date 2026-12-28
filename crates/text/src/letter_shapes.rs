@@ -3,7 +3,7 @@
 //! stay the same however the outline is built, wherever it lies and whatever its size. A table
 //! ([`LetterShapes`]) holds those of the Latin letters and digits of many faces, and
 //! [`LetterShapes::similar`] lists the families whose letters come closest to the shapes of a
-//! selection. The measure, the limits and the table's format are VectorCraft's own.
+//! selection. The measure, the limits and the table's format are aboeldahab Art's own.
 
 use kurbo::{BezPath, PathEl, Point, Shape};
 use vectorcraft_doc::cancel::{self, Cancelled};

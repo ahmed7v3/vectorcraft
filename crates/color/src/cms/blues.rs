@@ -4,7 +4,7 @@
 //! nearest to a strong blue in CIELAB looks purple. OKLab predicts the hue of blues better
 //! (<https://bottosson.github.io/posts/oklab/>), and a color outside the press's gamut whose OKLab
 //! hue is between azure and violet is matched there. Other hues are matched in CIELAB, and in
-//! between the inks of the two matches are mixed. The hue ranges and the weights are VectorCraft's
+//! between the inks of the two matches are mixed. The hue ranges and the weights are aboeldahab Art's
 //! own values.
 
 use super::lab::{Lab, lab_to_xyz};

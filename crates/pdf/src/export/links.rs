@@ -49,7 +49,7 @@ pub(super) struct Link {
 
 impl Link {
     /// The link's alternate text: the object's own description, else the address. The order is
-    /// VectorCraft's own rule.
+    /// aboeldahab Art's own rule.
     fn alternate(&self) -> &str {
         self.description.as_deref().unwrap_or(&self.uri)
     }

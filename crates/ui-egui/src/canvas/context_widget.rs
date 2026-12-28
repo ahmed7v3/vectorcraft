@@ -4,7 +4,7 @@
 //!
 //! Public behavior: tapping and holding an object opens the Context widget
 //! ([Touch workspace](https://helpx.adobe.com/illustrator/using/illustrator-touch-workspace.html)).
-//! VectorCraft's own rules: which actions the bar holds, how long the hold is ([`MAX_CLICK_TIME`], after which a press is
+//! aboeldahab Art's own rules: which actions the bar holds, how long the hold is ([`MAX_CLICK_TIME`], after which a press is
 //! no click), that the Contextual Task Bar gives way to it, the context menu everywhere else, and that Preferences ›
 //! Devices › Enable Touch Gestures turns the hold off with the other gestures.
 

@@ -11,8 +11,8 @@
 //! - The formats are the ones of the MSONFC (\[MS-OSHARED\] §2.2.1.3,
 //!   <https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-oshared/57c8f7d4-1426-44e0-b58d-6fa1a5a81659>).
 //!   Letters and roman numerals past 3,999 are digits ([`NumberStyle::format`]).
-//! - These rules are VectorCraft's own, the first three with a warning: numbers in a format
-//!   VectorCraft doesn't have are written 1, 2, 3 or i, ii, iii; numbers that restart on each page
+//! - These rules are aboeldahab Art's own, the first three with a warning: numbers in a format
+//!   aboeldahab Art doesn't have are written 1, 2, 3 or i, ii, iii; numbers that restart on each page
 //!   restart at each section; settings that can't be read are the default ones, and restarts of the
 //!   Dop are left out when the places of the sections can't be read; and a starting number of 0 in the
 //!   Dop is 1. One of 0 in a section is 0, in digits in every format.
@@ -24,7 +24,7 @@ use super::sections::{self, Sections};
 use super::{Fib, u16_at};
 
 /// The numbers of footnotes (msonfcArabic) and of endnotes (msonfcLCRoman) in a document that says
-/// nothing else, and the styles of formats VectorCraft doesn't have.
+/// nothing else, and the styles of formats aboeldahab Art doesn't have.
 pub(super) const DEFAULTS: [Numbers; 2] =
     [Numbers { format: 0x00, start: 1, restart: Restart::Never }, Numbers { format: 0x02, start: 1, restart: Restart::Never }];
 const STYLES: [NumberStyle; 2] = [NumberStyle::Arabic, NumberStyle::LowerRoman];
@@ -63,7 +63,7 @@ pub(super) struct Numbers {
     pub(super) restart: Restart,
 }
 
-/// The style that writes the format `nfc` (MSONFC); None for a format VectorCraft doesn't have.
+/// The style that writes the format `nfc` (MSONFC); None for a format aboeldahab Art doesn't have.
 fn style(nfc: u16) -> Option<NumberStyle> {
     Some(match nfc {
         // decimal, decimalHalfWidth, and msonfcChnDbNum4, which is decimal too.
@@ -95,7 +95,7 @@ fn dop_numbers(dop: &[u8]) -> Option<[Numbers; 2]> {
 #[derive(Clone, Copy)]
 pub(super) struct Rule {
     pub(super) style: NumberStyle,
-    /// The document gives a format VectorCraft doesn't have.
+    /// The document gives a format aboeldahab Art doesn't have.
     pub(super) replaced: bool,
     /// The number of the first note.
     pub(super) start: u16,
@@ -107,7 +107,7 @@ pub(super) struct Rule {
 }
 
 /// The rules of the sections for the notes that are numbered in `default` when their format is one
-/// VectorCraft doesn't have; `numbers` are the sections' own.
+/// aboeldahab Art doesn't have; `numbers` are the sections' own.
 fn rules(default: NumberStyle, numbers: impl Iterator<Item = Numbers>) -> Vec<Rule> {
     let mut from = 0;
     let rule = |(section, n): (usize, Numbers)| {

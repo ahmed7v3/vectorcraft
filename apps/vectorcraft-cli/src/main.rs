@@ -1,4 +1,4 @@
-//! `vectorcraft-cli`: VectorCraft from the command line.
+//! `vectorcraft-cli`: aboeldahab Art from the command line.
 //!
 //! ```text
 //! vectorcraft-cli --safe-mode SUBCOMMAND ...
@@ -85,7 +85,7 @@ fn stdout_failed(e: std::io::Error) -> ! {
 }
 
 const USAGE: &str = "\
-vectorcraft-cli — VectorCraft automation
+vectorcraft-cli — aboeldahab Art automation
 
 USAGE:
   vectorcraft-cli --safe-mode SUBCOMMAND ...
@@ -94,15 +94,15 @@ USAGE:
       does not take --connect.
 
   vectorcraft-cli mcp [--headless] [--when-closed launch|headless|error] [--automation-read-root DIR]... [--automation-write-root DIR]... [--allow-plugin-grants]
-      Run the MCP server on stdio. Every tool call goes to the open VectorCraft window while AI
+      Run the MCP server on stdio. Every tool call goes to the open aboeldahab Art window while AI
       agents may use it (Preferences › AI Integrations: \"Let AI agents use this window\" and Allow Agent Control on;
       with the suite's AI-MCP flag, ArtCraft Launcher › Settings › AI agents), found
       through the connection file the window publishes in the settings folder: no port or token to
       configure in the MCP client, and an app opened after the session started is found too. Otherwise the call runs in a session without
-      a window. While agents may use VectorCraft but it is closed, the saved closed-app choice
-      applies (open VectorCraft, the default; a session without a window in the agent folders; or
+      a window. While agents may use aboeldahab Art but it is closed, the saved closed-app choice
+      applies (open aboeldahab Art, the default; a session without a window in the agent folders; or
       an error); --when-closed overrides it. Files of the open window's agent requests stay in the
-      saved agent folders (Documents/ArtCraft/Agents/VectorCraft when none is set); the
+      saved agent folders (Documents/ArtCraft/Agents/aboeldahab Art when none is set); the
       agent_folders tool names them. With the suite's AI-MCP flag, Preferences › AI Integrations
       shows both; without it, they keep their saved values. --headless always runs without a window.
       --connect ADDR (deprecated, removed in a later release) drives an app started with
@@ -167,7 +167,7 @@ USAGE:
       attachment is written the result's warnings say so (it is left out, with its own warning, for
       --artboard or a --range without every artboard).
       --compress writes native .vectorcraft or .drawcraft output as gzip. It reopens normally in
-      VectorCraft. Omit the flag to keep the output readable as text.
+      aboeldahab Art. Omit the flag to keep the output readable as text.
       The result has the export's warnings, and importWarnings for what reading IN left out.
       --ai-version 7 writes a .ai as the legacy version 7 (layers, groups and type kept; one file
       per artboard, OUT-<artboard>.ai when there are several; default pdf, PDF-compatible), with
@@ -184,7 +184,7 @@ USAGE:
   vectorcraft-cli thumbnail [--size N] IN OUT
       Open IN (any readable format) and write OUT as a PNG of its first artboard (else the art),
       N pixels on its longer side (1 to 1024, default 256), with a transparent background. A
-      VectorCraft document or template saved with the Preview option and a preview at least N
+      aboeldahab Art document or template saved with the Preview option and a preview at least N
       pixels on its longer side gets that preview scaled down, without opening the document. Linux
       file managers run it for .vectorcraft, .drawcraft and .vctemplate files through
       share/thumbnailers/ai.storyteller.vectorcraft.thumbnailer, and the Windows thumbnail
@@ -363,9 +363,9 @@ fn accepting_grants(mut h: Headless, allow: bool) -> Headless {
 }
 
 /// The stderr line `mcp --connect` prints: the flag works for one more release.
-const CONNECT_DEPRECATED: &str = "vectorcraft-cli: --connect is deprecated and will be removed in a later release; plain `vectorcraft-cli mcp` finds the open VectorCraft window while agents may use it (Preferences › AI Integrations)";
+const CONNECT_DEPRECATED: &str = "vectorcraft-cli: --connect is deprecated and will be removed in a later release; plain `vectorcraft-cli mcp` finds the open aboeldahab Art window while agents may use it (Preferences › AI Integrations)";
 
-/// `mcp`: the open VectorCraft window while the person lets agents use it (its own “Let AI agents use this window”, or
+/// `mcp`: the open aboeldahab Art window while the person lets agents use it (its own “Let AI agents use this window”, or
 /// the ArtCraft Launcher's switch with the `AI-MCP` flag), found through its connection file on every tool call, otherwise a headless session
 /// (`vectorcraft_mcp::agents`). `--headless`, the automation roots, `--allow-plugin-grants` and
 /// `--safe-mode` (`safe_mode`: a running app loads its own plug-ins) always run headless.
@@ -445,7 +445,7 @@ fn mcp(args: &[String], safe_mode: bool) -> Result<(), String> {
             // No settings folder (no home folder): no window can be found either, so `--when-closed error`
             // refuses rather than answering from a session the agent didn't ask for.
             None if when_closed == Some(WhenAppClosed::Error) => {
-                return Err("VectorCraft's settings folder can't be found (no home folder), so its window can't be either: open VectorCraft, or run `mcp` without `--when-closed error`".into());
+                return Err("aboeldahab Art's settings folder can't be found (no home folder), so its window can't be either: open aboeldahab Art, or run `mcp` without `--when-closed error`".into());
             }
             None => Box::new(with_stores(Headless::with_document())),
         }
@@ -527,7 +527,7 @@ fn convert(args: &[String]) -> Result<(), String> {
     let [input, output] = <[String; 2]>::try_from(files).map_err(|_| "convert needs IN and OUT")?;
     let format = vectorcraft_engine::cmd::fileio::format_for_name(&output);
     if compress && !format.is_some_and(|f| f.id == "vectorcraft") {
-        return Err("--compress requires native VectorCraft output (.vectorcraft or .drawcraft)".into());
+        return Err("--compress requires native aboeldahab Art output (.vectorcraft or .drawcraft)".into());
     }
     let template = is_template(&output);
     if template && (artboard.is_some() || range.is_some()) {
@@ -591,7 +591,7 @@ fn convert(args: &[String]) -> Result<(), String> {
         let skipped = vectorcraft_engine::cmd::fileio::pdf::EDITING_NEEDS_EVERY_ARTBOARD;
         let embedded = !obj.get("warnings").and_then(Value::as_array).is_some_and(|w| w.iter().any(|w| w.as_str() == Some(skipped)));
         if embedded {
-            let note = "The PDF embeds the native VectorCraft document as an attachment (preserveEditing).";
+            let note = "The PDF embeds the native aboeldahab Art document as an attachment (preserveEditing).";
             if let Some(Value::Array(w)) = obj.get_mut("warnings") {
                 if !w.iter().any(|w| w.as_str() == Some(note)) {
                     w.push(json!(note));

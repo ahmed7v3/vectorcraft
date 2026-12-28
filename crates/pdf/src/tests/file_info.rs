@@ -188,13 +188,13 @@ fn a_description_of_another_resource_gives_no_file_info() {
 #[test]
 fn the_producer_in_an_xmp_packet_is_told_by_its_namespace() {
     let written_here = |xmp: &str| crate::file_info::written_here(&crate::pages::open(&pdf(None, Some(xmp)), None).unwrap());
-    let producer = "<pdf:Producer>VectorCraft</pdf:Producer>";
+    let producer = "<pdf:Producer>aboeldahab Art</pdf:Producer>";
     let element = packet(&description("", producer));
     for (case, xmp) in [
         ("an element", element.clone()),
-        ("an attribute", packet(&description("pdf:Producer=\"VectorCraft\"", ""))),
+        ("an attribute", packet(&description("pdf:Producer=\"aboeldahab Art\"", ""))),
         ("another prefix", element.replace("xmlns:pdf", "xmlns:p").replace("pdf:", "p:")),
-        ("white space round it", packet(&description("", "<pdf:Producer>\n VectorCraft\n</pdf:Producer>"))),
+        ("white space round it", packet(&description("", "<pdf:Producer>\n aboeldahab Art\n</pdf:Producer>"))),
         ("no rdf:about", element.replace(" rdf:about=\"\"", "")),
         ("the file named", element.replace("rdf:about=\"\"", "rdf:about=\"uuid:1\"")),
         ("a namespace declared on it", element.replace("<pdf:Producer>", "<pdf:Producer xmlns:e=\"http://example.com/\">")),
@@ -204,7 +204,7 @@ fn the_producer_in_an_xmp_packet_is_told_by_its_namespace() {
     // A packet whose only `rdf:RDF` is inside another element.
     let nested = |d: &str| packet(d).replace("<rdf:RDF", "<e><rdf:RDF").replace("</rdf:RDF>", "</rdf:RDF></e>");
     let other = "<pdf:Producer>Another App</pdf:Producer>";
-    let part = about("rdf:about=\"urn:example:part\"", &description("pdf:Producer=\"VectorCraft\"", ""));
+    let part = about("rdf:about=\"urn:example:part\"", &description("pdf:Producer=\"aboeldahab Art\"", ""));
     let inner = format!("<rdf:RDF>{}</rdf:RDF>", description("", producer));
     let own = packet(&description("", ""));
     for (case, xmp) in [
@@ -217,13 +217,13 @@ fn the_producer_in_an_xmp_packet_is_told_by_its_namespace() {
             own.replace("<rdf:RDF", &format!("<e xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">{inner}</e><rdf:RDF")),
         ),
         ("an element in a nested packet alone", nested(&description("", producer))),
-        ("an attribute in a nested packet alone", nested(&description("pdf:Producer=\"VectorCraft\"", ""))),
+        ("an attribute in a nested packet alone", nested(&description("pdf:Producer=\"aboeldahab Art\"", ""))),
         ("a language", element.replace("<pdf:Producer>", "<pdf:Producer xml:lang=\"en\">")),
         ("a qualifier", element.replace("<pdf:Producer>", "<pdf:Producer xmlns:e=\"http://example.com/\" e:by=\"Ada\">")),
         ("a structure with text", element.replace("<pdf:Producer>", "<pdf:Producer rdf:parseType=\"Resource\">")),
-        ("a URI", packet(&description("", "<pdf:Producer rdf:resource=\"VectorCraft\"/>"))),
-        ("a list", packet(&description("", "<pdf:Producer><rdf:Seq><rdf:li>VectorCraft</rdf:li></rdf:Seq></pdf:Producer>"))),
-        ("a structure", packet(&description("", "<pdf:Producer><rdf:Description><dc:title>VectorCraft</dc:title></rdf:Description></pdf:Producer>"))),
+        ("a URI", packet(&description("", "<pdf:Producer rdf:resource=\"aboeldahab Art\"/>"))),
+        ("a list", packet(&description("", "<pdf:Producer><rdf:Seq><rdf:li>aboeldahab Art</rdf:li></rdf:Seq></pdf:Producer>"))),
+        ("a structure", packet(&description("", "<pdf:Producer><rdf:Description><dc:title>aboeldahab Art</dc:title></rdf:Description></pdf:Producer>"))),
         ("another namespace", element.replace("http://ns.adobe.com/pdf/1.3/", "http://example.com/")), // brand-ok: the XMP namespace the files use
         ("a comment", packet(&description("", &format!("<!-- {producer} -->{other}")))),
         ("in another value", packet(&description("", &format!("<dc:source><rdf:Description>{producer}</rdf:Description></dc:source>")))),
@@ -276,7 +276,7 @@ fn an_unreadable_xmp_packet_leaves_the_information_dictionary() {
 #[test]
 fn the_producer_in_an_xmp_packet_is_a_name_of_this_app() {
     let element = |name: &str| format!("<pdf:Producer>{name}</pdf:Producer>");
-    let ours = element("VectorCraft");
+    let ours = element("aboeldahab Art");
     let from = format!("<h:From xmlns:h=\"urn:example:history\"><rdf:Description>{ours}</rdf:Description></h:From>");
     for (case, body, here) in [
         ("the present name", ours.clone(), true),

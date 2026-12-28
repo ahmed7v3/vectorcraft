@@ -20,7 +20,7 @@
 //! Every change runs the command the Swatches, Symbols, Graphic Styles or Brushes panel runs, so it
 //! joins the run's transaction; a change that changes nothing runs no command.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - A resource object holds the run, the document and a slot of the run's [`Table`], which names
 //!   the resource. Renaming it through the object model keeps the object; removing it, a rename or
 //!   deletion that `vc.run` or `app.undo()` makes, or File › Revert leaves the object stale, and
@@ -59,7 +59,7 @@
 //!   assigned to a swatch that holds a tint, a gradient or a pattern replaces it. A swatch that
 //!   stops being a spot or global color unlinks the art that used it, which keeps its color.
 //! - A `SpotColor` assigned to the `fillColor` or `strokeColor` of a path or of text links the paint
-//!   to its `spot`, a Spot of the same document, at its `tint` (VectorCraft's own defaults: 100 from
+//!   to its `spot`, a Spot of the same document, at its `tint` (aboeldahab Art's own defaults: 100 from
 //!   `new SpotColor()`, 0 for a color object without a `tint`);
 //!   reading the paint back gives that `spot`. A paint linked to a global process swatch reads as
 //!   a `SpotColor` without a `spot`, which does not name the swatch, so assigning it throws an

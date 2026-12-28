@@ -7,7 +7,7 @@
 //! them (`Session::take_script_workspace_changes`) for the frontend, which makes them in
 //! order.
 //!
-//! The limit [`MAX_WORKSPACE_CALLS`] is VectorCraft's own.
+//! The limit [`MAX_WORKSPACE_CALLS`] is aboeldahab Art's own.
 
 /// The most calls of the workspace methods one run makes.
 pub const MAX_WORKSPACE_CALLS: usize = 100;

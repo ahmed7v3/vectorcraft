@@ -1,4 +1,4 @@
-//! Burst: an example VectorCraft tool plug-in (plug-in ABI v1, see `docs/plugins.md`).
+//! Burst: an example aboeldahab Art tool plug-in (plug-in ABI v1, see `docs/plugins.md`).
 //!
 //! Its tool joins the Rectangle tool's group. A drag from the center draws a burst of rays out to
 //! the pointer, the first one pointing at it; Shift turns the burst by steps of 45 degrees, and the
@@ -23,7 +23,7 @@ const MANIFEST: &str = r#"{
   "toolGroup": "rectangle",
   "icon": "sparkles",
   "iconSvg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='1.5' stroke-linecap='round'><path d='M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4' stroke='currentColor'/><path d='M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8' stroke='orange'/><circle cx='12' cy='12' r='2.5' fill='teal'/></svg>",
-  "author": "VectorCraft contributors",
+  "author": "aboeldahab Art contributors",
   "description": "Draws a burst of rays from the center out; an example of a tool plug-in.",
   "params": {
     "rays": {"type": "int", "label": "Rays", "min": 3, "max": 200, "default": 12},

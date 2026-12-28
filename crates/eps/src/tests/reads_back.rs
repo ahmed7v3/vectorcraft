@@ -258,9 +258,9 @@ fn the_writers_output_reads_back_looking_the_same() {
 }
 
 /// The asymmetric tile from @yoriswind's replay for #10320: a 20 × 40 tile whose only art is a
-/// 2 × 2 image of four colors over its upper half. Illustrator's data and VectorCraft's with the
+/// 2 × 2 image of four colors over its upper half. Illustrator's data and aboeldahab Art's with the
 /// mark write the image's matrix about the canvas point (here 7941, 7941), `[10 0 0 -10 -7941 7901]`;
-/// the legacy control, VectorCraft's data without the mark, writes it in the tile's own space,
+/// the legacy control, aboeldahab Art's data without the mark, writes it in the tile's own space,
 /// `[10 0 0 10 0 40]`. All three come in the same: over the upper half, the first row on top. An
 /// image mirrored about the tile's y = 0 would land in the lower half with its rows reversed. A
 /// period of the tiling then needs one instance of the art (what SVG export places in its pattern),

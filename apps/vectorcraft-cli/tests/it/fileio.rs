@@ -68,7 +68,7 @@ fn convert_compresses_native_files_on_request() {
     let pdf = tmp("compress-invalid.pdf");
     let rejected = Command::new(crate::bin()).args(["convert", &svg, &pdf, "--compress"]).output().unwrap();
     assert!(!rejected.status.success());
-    assert!(String::from_utf8_lossy(&rejected.stderr).contains("--compress requires native VectorCraft output"));
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("--compress requires native aboeldahab Art output"));
     assert!(!std::path::Path::new(&pdf).exists());
 }
 

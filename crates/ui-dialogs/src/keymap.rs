@@ -13,7 +13,7 @@ pub fn plus_rule(mods: Mods, key: Key) -> Key {
     }
 }
 
-/// Reads VectorCraft chord text. `~` is the backtick key; `+` and `=` are one key: Plus alone,
+/// Reads aboeldahab Art chord text. `~` is the backtick key; `+` and `=` are one key: Plus alone,
 /// Equals with modifiers.
 pub fn parse_vc(text: &str) -> Option<Chord> {
     let text = text.trim();
@@ -37,7 +37,7 @@ pub fn parse_vc(text: &str) -> Option<Chord> {
     Some(Chord::new(chord.mods, plus_rule(chord.mods, chord.key)))
 }
 
-/// A VectorCraft chord text as the menus show it on this platform; text that is no chord is
+/// A aboeldahab Art chord text as the menus show it on this platform; text that is no chord is
 /// shown as written.
 pub fn chord_text(s: &str) -> String {
     parse_vc(s).map_or_else(|| s.to_string(), |c| c.display(platform()))

@@ -3,7 +3,7 @@
 //! (<https://helpx.adobe.com/illustrator/desktop/add-and-import-files/import-from-other-apps/photoshop-import-options.html>)
 //! keeps as much of the layer structure as it can, merges the layers of a clipping mask into one
 //! layer, and discards hidden layers that need merging; the rest of what this module does is
-//! VectorCraft's own. Read from the layer records of the public PSD file format specification
+//! aboeldahab Art's own. Read from the layer records of the public PSD file format specification
 //! (<https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/>).
 //!
 //! Each layer becomes a layer of the document, with the layer's name, visibility, opacity and blend
@@ -50,7 +50,7 @@
 //! Layers clipped to the layer below them are merged into it as one image (named after them all,
 //! joined with " + "), shown where the layer below has pixels. Layers clipped to an adjustment
 //! layer, or to a fill layer drawn over the whole canvas, show over the whole canvas. A layer in a
-//! blend mode VectorCraft doesn't have (Dissolve, Linear Burn, Linear Dodge, Vivid Light, Linear
+//! blend mode aboeldahab Art doesn't have (Dissolve, Linear Burn, Linear Dodge, Vivid Light, Linear
 //! Light, Pin Light, Hard Mix, Subtract, Divide, Darker Color, Lighter Color) is merged with the
 //! layers below it in its group. A Dissolve layer's partly transparent pixels are merged as opaque
 //! or transparent, opaque at the share of its pixels their transparency gives, in a fixed pattern
@@ -61,14 +61,14 @@
 //! when it and the visible layers below it are in the Normal mode. When a merge's canvases would need more
 //! memory than allowed, the layer comes in alone: in the Normal mode, unclipped, or without its
 //! knockout. Hidden layers are left out unless `hidden` asks for them. A hidden layer that would need
-//! a merge (one in a mode VectorCraft lacks, one with a knockout in a group that changes the layers
+//! a merge (one in a mode aboeldahab Art lacks, one with a knockout in a group that changes the layers
 //! below it, one that layers are clipped to, one clipped to another, an Invert, Threshold or
 //! Posterize adjustment layer, or one below a merged layer) is always left out, with the layers
 //! clipped to it.
 //!
 //! An Invert, Threshold or Posterize adjustment layer, as the import option describes for
 //! adjustment layers, is merged with the visible layers below it in its group, which it changes;
-//! clipped to a layer, it changes only the layers merged into that one. The rules are VectorCraft's
+//! clipped to a layer, it changes only the layers merged into that one. The rules are aboeldahab Art's
 //! own: each color channel is taken as an 8-bit value of the RGB color the layers are drawn in,
 //! Invert turns `v` into `255 − v`, Threshold makes a pixel white when the luminance of its color
 //! (Rec. 709 weights on its channels read as sRGB and made linear, encoded back to 0..255) is above
@@ -205,7 +205,7 @@ enum Blend {
     Mode(BlendMode),
     /// A group's Pass Through.
     Pass,
-    /// A mode VectorCraft doesn't have: the layer is merged with the layers below it.
+    /// A mode aboeldahab Art doesn't have: the layer is merged with the layers below it.
     Other(Other),
 }
 
@@ -1187,7 +1187,7 @@ impl Canvas {
     }
 }
 
-/// The blend function of a mode VectorCraft doesn't have, on straight RGB.
+/// The blend function of a mode aboeldahab Art doesn't have, on straight RGB.
 fn blend_other(mode: Other, b: [f32; 3], s: [f32; 3]) -> [f32; 3] {
     let each = |f: fn(f32, f32) -> f32| [0, 1, 2].map(|i| f(b[i].clamp(0.0, 1.0), s[i].clamp(0.0, 1.0)).clamp(0.0, 1.0));
     // Darker and Lighter Color compare the total of the channel values.
@@ -1261,7 +1261,7 @@ struct Unit<'i> {
 }
 
 impl Unit<'_> {
-    /// Is it what a merge of layers in modes VectorCraft lacks made: one image, visible, at full
+    /// Is it what a merge of layers in modes aboeldahab Art lacks made: one image, visible, at full
     /// opacity in the Normal mode, without a mask?
     fn is_merge(&self) -> bool {
         matches!(self.body, Body::Merged(_))
@@ -1421,8 +1421,8 @@ pub const LAYER_WARNINGS: [(&str, &str); 14] = [
     ),
     ("1 layer clipped to a fill layer that wasn't drawn was left out", "{n} layers clipped to fill layers that weren't drawn were left out"),
     (
-        "1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed",
-        "{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed",
+        "1 layer in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed",
+        "{n} layers in blend modes aboeldahab Art doesn't have came in as Normal: the merge needs more memory than allowed",
     ),
     (
         "1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed",
@@ -1435,7 +1435,7 @@ pub const LAYER_WARNINGS: [(&str, &str); 14] = [
 ];
 
 /// The warning for layers merged with the layers below them, `{modes}` the blend modes' names.
-pub const MERGED_WARNING: &str = "layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them";
+pub const MERGED_WARNING: &str = "layers in blend modes aboeldahab Art doesn't have ({modes}) were merged with the layers below them";
 
 impl Notes {
     fn warnings(self) -> Vec<String> {
@@ -2254,7 +2254,7 @@ impl<F: Fn([f32; 4]) -> [f32; 3]> Builder<'_, F> {
         Ok(())
     }
 
-    /// What `items` (a layer list, bottom first) become, before the modes VectorCraft lacks are
+    /// What `items` (a layer list, bottom first) become, before the modes aboeldahab Art lacks are
     /// merged: layers clipped to the one below are merged into it, and hidden ones are left out
     /// unless `keep_hidden`. Hidden layers a clip would merge are always left out.
     fn units<'i>(&mut self, items: &'i [Item], keep_hidden: bool) -> Result<Vec<Unit<'i>>, String> {
@@ -2713,7 +2713,7 @@ impl<F: Fn([f32; 4]) -> [f32; 3]> Builder<'_, F> {
                 continue;
             }
             let (clips, drawn) = self.base_draws(items, k)?;
-            // One in a mode VectorCraft lacks (an adjustment layer aside), or with a shallow knockout
+            // One in a mode aboeldahab Art lacks (an adjustment layer aside), or with a shallow knockout
             // that cuts what is below it, is merged with the layers below it in the group, which
             // takes the ones kept so far with them (see `merged`).
             if (matches!(r.blend, Blend::Other(_)) && (children.is_some() || r.adjust().is_none())) || self.cuts(items, k, clips, drawn && draws)? {
@@ -2827,7 +2827,7 @@ impl<F: Fn([f32; 4]) -> [f32; 3]> Builder<'_, F> {
         })
     }
 
-    /// `items`' units, at `level`, with the layers in blend modes VectorCraft lacks, and in a group
+    /// `items`' units, at `level`, with the layers in blend modes aboeldahab Art lacks, and in a group
     /// the layers with a shallow knockout, merged with those below.
     fn merged<'i>(&mut self, items: &'i [Item], keep_hidden: bool, level: Level) -> Result<Vec<Unit<'i>>, String> {
         #[cfg(any(test, feature = "test-access"))]
@@ -2840,7 +2840,7 @@ impl<F: Fn([f32; 4]) -> [f32; 3]> Builder<'_, F> {
         }
         let mut out: Vec<Unit<'i>> = vec![];
         for mut u in self.units(items, keep_hidden)? {
-            // A hidden layer in a mode VectorCraft lacks would need the merge for its mode: it is left
+            // A hidden layer in a mode aboeldahab Art lacks would need the merge for its mode: it is left
             // out without being drawn.
             if !u.visible && matches!(u.blend, Blend::Other(_)) {
                 self.skip(u.record);

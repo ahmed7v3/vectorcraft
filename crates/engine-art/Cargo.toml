@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "What VectorCraft's engine shares with the feature crates below it: the layout of edited type, and helpers for making and placing art"
+description = "What aboeldahab Art's engine shares with the feature crates below it: the layout of edited type, and helpers for making and placing art"
 
 [lints]
 workspace = true

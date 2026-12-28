@@ -479,7 +479,7 @@ fn an_ai_file_opens_with_its_active_artboard() {
     assert_eq!(d.opened_artboard, Some(d.artboards[1].id), "{r}");
 }
 
-/// A `.ai` or `.ait` file VectorCraft wrote reopens, restored from the document it carries, on the
+/// A `.ai` or `.ait` file aboeldahab Art wrote reopens, restored from the document it carries, on the
 /// artboard its editing copy names as active; without the copy, on the first artboard.
 #[test]
 fn a_restored_ai_file_opens_on_the_artboard_active_when_saved() {
@@ -555,7 +555,7 @@ fn a_restored_ai_file_opens_on_the_artboard_active_when_saved() {
     assert_eq!(s.doc().unwrap().doc.opened_artboard, None, "{r}");
 }
 
-/// A PDF that carries both its VectorCraft document and an editing copy for other apps (its art
+/// A PDF that carries both its aboeldahab Art document and an editing copy for other apps (its art
 /// reaches past the page) is opened, inspected and placed without unpacking the copy, and opens on
 /// the artboard that was active. An older file, whose description doesn't say which one was, opens on
 /// it too, and has the copy unpacked only where there are artboards to choose from.
@@ -1537,7 +1537,7 @@ fn a_copied_ai_file_pastes_from_its_editing_data() {
     // (The page's type comes in as type too now that PDF import keeps it, so only this side is told apart.)
     let (r, pasted) = paste(&mut s, &typed, true);
     assert!(has_type(&pasted), "{r}: {pasted:?}");
-    // A `.ai` VectorCraft wrote: the document it carries, its hidden square too.
+    // A `.ai` aboeldahab Art wrote: the document it carries, its hidden square too.
     let mut other = Session::new();
     other.execute("file.new", &json!({"width": 200, "height": 100})).unwrap();
     for x in [10, 100] {
@@ -1825,7 +1825,7 @@ fn a_file_recovered_with_unread_art_is_not_written_over_unasked() {
     std::fs::write(&path, &file).unwrap();
     let path = path.to_string_lossy().to_string();
     let r = s.execute("document.open", &json!({"path": path})).unwrap();
-    let loss = "art VectorCraft can't read from the file yet is left out (`ZZ`)";
+    let loss = "art aboeldahab Art can't read from the file yet is left out (`ZZ`)";
     assert_eq!(r["warnings"], json!([unread_pdf_part(&pdf_error), loss]), "{r}");
     let layers = &s.doc().unwrap().doc.layers;
     assert_eq!(names(layers), ["Live", "Mixed"]);
@@ -3225,8 +3225,8 @@ fn open_rows(s: &Session) -> (Vec<String>, Vec<String>) {
     (rows, open)
 }
 
-/// #1475: a `.ai` another app wrote keeps no open rows VectorCraft reads, so it opens with every
-/// row closed, its top-level layers as its groups; a `.ai` VectorCraft wrote, and other formats,
+/// #1475: a `.ai` another app wrote keeps no open rows aboeldahab Art reads, so it opens with every
+/// row closed, its top-level layers as its groups; a `.ai` aboeldahab Art wrote, and other formats,
 /// open as before (with their top-level layers open unless the file says otherwise).
 #[test]
 fn an_illustrator_ai_file_opens_with_its_layers_closed() {
@@ -3241,7 +3241,7 @@ fn an_illustrator_ai_file_opens_with_its_layers_closed() {
     // The same art as an EPS: its top-level layers open.
     open(&mut s, "art.eps", &ai::eps(&ai::sample_data(), ai::page_ps()), json!({})).unwrap();
     assert_eq!(open_rows(&s).1, ["Art", "Hidden"]);
-    // Saved as .ai by VectorCraft, it opens with the rows it was saved with.
+    // Saved as .ai by aboeldahab Art, it opens with the rows it was saved with.
     let saved = s.execute("document.save", &json!({"format": "ai"})).unwrap();
     let bytes = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
     let r = open(&mut s, "again.ai", &bytes, json!({})).unwrap();

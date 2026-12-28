@@ -8,7 +8,7 @@
 //! A part that fits a glyph in the fonts chosen for it is read as one letter. Of two split readings the
 //! closer one is taken, and a part that reads about as well with other cuts stays in the image. Each cut runs
 //! straight down the image, so letters that overlap by more than the tolerance, or that lean over
-//! each other, stay in it too. How a part is cut and which reading is taken are VectorCraft's own.
+//! each other, stay in it too. How a part is cut and which reading is taken are aboeldahab Art's own.
 //!
 //! Outlined letters united into one contour are cut and read the same way ([`super::united`]).
 

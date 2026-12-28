@@ -38,7 +38,7 @@ pub(super) const MAX_SEPARATE: usize = 16_384;
 const MAX_POINTS: usize = MAX_PATCHES * 4;
 /// The most bytes of swatch names that the points of a file's gradient meshes hold in all, those in
 /// its symbols, patterns and brush art included. A mesh whose points could take more than is left keeps
-/// the colors of all its points without links. VectorCraft's own limit.
+/// the colors of all its points without links. aboeldahab Art's own limit.
 pub const MAX_LINK_BYTES: usize = 16 * 1024 * 1024;
 
 /// The most inks of an `/NChannel` colour space read.

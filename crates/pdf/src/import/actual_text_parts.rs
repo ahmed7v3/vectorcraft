@@ -1,6 +1,6 @@
 //! Dividing a replacement text over the lines and styles its glyphs cover. ISO 32000-1, 14.9.4 gives
 //! one replacement for all of a span's content and no rule for dividing it: these rules are
-//! VectorCraft's own.
+//! aboeldahab Art's own.
 //!
 //! - Where the glyphs of the span draw the characters of the replacement in order (letter case,
 //!   ligature characters, undrawn whitespace and soft hyphens, and a hyphen at the end of a line

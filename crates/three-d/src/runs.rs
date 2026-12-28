@@ -1,7 +1,7 @@
 //! Revolve's side as numbered surfaces: one for each run of the profile between corner anchors, then
 //! the two cut faces of a partial sweep ([`Revolve::map_runs`]).
 //!
-//! The order, the seam and the directions are VectorCraft's own. The runs are numbered contour by
+//! The order, the seam and the directions are aboeldahab Art's own. The runs are numbered contour by
 //! contour, from a contour's first anchor along the path, so reversing a path reverses them. Each run
 //! is laid out flat as wide as the sweep at the run's largest distance from the axis and as high as
 //! the run is long. Its left and right edges are where the sweep starts and ends, on the plane of the

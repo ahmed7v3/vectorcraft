@@ -40,7 +40,7 @@ const AROUND: u32 = 3;
 
 /// The most steps that laying gradients and patterns out on the sides of one export takes: one for
 /// each pixel a triangle covers, and some for each triangle and each row it crosses
-/// ([`Placed::steps`]). VectorCraft's own value.
+/// ([`Placed::steps`]). aboeldahab Art's own value.
 pub(super) const MAX_STEPS: u64 = 1 << 26;
 
 /// Where the paint of a side lies on it: for each corner of the side's mesh, its point of the side

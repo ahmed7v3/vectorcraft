@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "VectorCraft's ZIP archives: files written stored or deflated, and read with limits on their size"
+description = "aboeldahab Art's ZIP archives: files written stored or deflated, and read with limits on their size"
 
 [lints]
 workspace = true

@@ -16,7 +16,7 @@ pub(super) fn geometry(fill: &FountainFill, ends: Option<[Pt; 2]>, bounds: Rect,
             let (start, end, map, explicit) = if let Some([a, b]) = ends {
                 (Point::new(a.x, a.y), Point::new(b.x, b.y), to_doc, true)
             } else {
-                // Without a run from the reader, fit the ramp along its direction as for a VectorCraft box.
+                // Without a run from the reader, fit the ramp along its direction as for an aboeldahab Art box.
                 let axis = dir * ((w * cos.abs() + h * sin.abs()) * fill.scale[0] / 2.0);
                 (center - axis, center + axis, to_doc, false)
             };

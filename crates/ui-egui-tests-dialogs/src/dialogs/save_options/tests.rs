@@ -124,7 +124,7 @@ fn save_a_copy_and_template_suggest_their_names() {
     assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.vctemplate"));
     assert_eq!(pick.directory.as_deref(), Some(folder.as_path()));
     let filters =
-        PickRequest::save("template").filter("VectorCraft Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
+        PickRequest::save("template").filter("aboeldahab Art Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
     assert_eq!(pick.filters, filters);
     assert_eq!(written.borrow()[1].0, "copy.vctemplate", "the picked name, its extension replaced with the template's");
 }
@@ -405,7 +405,7 @@ fn automatic_host_saves_share_identical_linked_images() {
 }
 
 /// A file the page hands over with space around its name is read in the format of the name it
-/// saves back under: a `.ai` file without VectorCraft's document still asks on Save instead of
+/// saves back under: a `.ai` file without aboeldahab Art's document still asks on Save instead of
 /// sending a plain PDF back under that name.
 #[test]
 fn a_page_file_is_read_under_the_name_it_saves_back_under() {

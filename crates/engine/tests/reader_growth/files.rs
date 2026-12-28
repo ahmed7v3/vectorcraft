@@ -116,7 +116,7 @@ pub fn svg_filters(n: usize) -> Vec<u8> {
     svg(&list(n, |i| format!("<filter id=\"f{i}\">{primitives}</filter>")))
 }
 
-// ---------- VectorCraft documents and the files it exports ----------
+// ---------- aboeldahab Art documents and the files it exports ----------
 
 /// `doc` as a file without indentation, which a saved file has only up to a number of objects: files
 /// of all sizes have one layout.

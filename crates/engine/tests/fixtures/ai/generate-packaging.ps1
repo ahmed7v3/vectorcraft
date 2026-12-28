@@ -24,9 +24,9 @@ try {
     })
     ConvertTo-Json -InputObject $steps -Depth 5 -Compress |
         & $VectorCraftCli --safe-mode run --in (Join-Path $PSScriptRoot 'packaging.svg') --commands -
-    if ($LASTEXITCODE -ne 0) { throw 'VectorCraft failed to generate the fixture.' }
+    if ($LASTEXITCODE -ne 0) { throw 'aboeldahab Art failed to generate the fixture.' }
 
-    # Exercise opening the editing copy by removing VectorCraft's native document attachment.
+    # Exercise opening the editing copy by removing aboeldahab Art's native document attachment.
     & $Qpdf '--remove-attachment=vectorcraft-editing.vectorcraft' --deterministic-id $original $fixture
     if ($LASTEXITCODE -ne 0) { throw 'QPDF failed to remove the native attachment.' }
     Move-Item -LiteralPath $fixture -Destination (Join-Path $PSScriptRoot 'packaging.ai') -Force

@@ -1064,7 +1064,7 @@ fn contrast_writes_the_background_as_against_takes_it_with_another_working_space
 
 /// View › Proof Setup › Customize's Preserve CMYK Numbers proofs each color from its own inks:
 /// with Device CMYK as the working space, C50 M50 Y50 and K50 show as the same gray, and on
-/// VectorCraft Generic CMYK they print, and so proof, as different grays; a pattern's tile art
+/// aboeldahab Art Generic CMYK they print, and so proof, as different grays; a pattern's tile art
 /// proofs the same way. Without it the proof starts from the drawn pixels, which are the same.
 #[test]
 fn preserve_cmyk_numbers_proofs_each_color_from_its_inks() {
@@ -7056,7 +7056,7 @@ fn pasted_and_replaced_images_follow_the_rgb_policy() {
     converted(&s, "replaced");
 
     let path = serde_json::to_string(&craft_geom::shapes::rectangle(craft_geom::Rect::new(10.0, 10.0, 40.0, 40.0))).unwrap();
-    let clipped = vectorcraft_render::encode::png::with_text(png, &[("VectorCraft clip", path.as_str().into())]);
+    let clipped = vectorcraft_render::encode::png::with_text(png, &[("aboeldahab Art clip", path.as_str().into())]);
     let mut s = session();
     let r = exec(&mut s, "file.place", json!({"name": "clipped.png", "dataBase64": b64(&clipped)}));
     assert!(r["image"].is_u64(), "in a clip group: {r}");

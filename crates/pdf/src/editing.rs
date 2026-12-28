@@ -51,7 +51,7 @@ pub struct Editing {
 /// beside it, the index of the `active` artboard that names comes first.
 fn description(active: Option<usize>) -> String {
     let active = active.map(|i| format!("{ACTIVE_ARTBOARD}{i}")).unwrap_or_default();
-    format!("VectorCraft editing data{active}; page {HASH}")
+    format!("aboeldahab Art editing data{active}; page {HASH}")
 }
 
 /// The index of the active artboard in the editing file's description `desc` ([`description`]).

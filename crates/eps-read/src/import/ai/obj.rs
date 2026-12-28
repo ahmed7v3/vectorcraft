@@ -154,10 +154,10 @@ const MAX_NAME_NOTES: usize = 3;
 /// Most other names counted (the count stops there).
 const MAX_NAMES_COUNTED: usize = 10_000;
 /// Most bytes read of the name of a swatch, gradient or pattern, since each paint and gradient stop
-/// that uses it holds a copy of it. VectorCraft's own limit.
+/// that uses it holds a copy of it. aboeldahab Art's own limit.
 pub(crate) const MAX_SWATCH_NAME: usize = 1024;
 /// The note when [`MAX_SWATCH_NAME`] shortened a name.
-pub(crate) const SWATCH_NAMES_SHORTENED: &str = "swatch names past VectorCraft's length limit were shortened";
+pub(crate) const SWATCH_NAMES_SHORTENED: &str = "swatch names past aboeldahab Art's length limit were shortened";
 
 /// `name`, longer than [`MAX_SWATCH_NAME`] bytes, shortened to them; None for one that fits. It ends
 /// with a hash of the whole name, so two long names that start alike stay apart. A shortened name is

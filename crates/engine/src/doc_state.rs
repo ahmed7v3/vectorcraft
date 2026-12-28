@@ -338,7 +338,7 @@ pub struct DocState {
     /// file again with it. Not saved.
     pub opened_text_as: vectorcraft_pdf::TextAs,
     /// The document was read from the PDF content of a PDF file that carries neither an editor's
-    /// copy of its art nor a VectorCraft document, without linking its pages:
+    /// copy of its art nor an aboeldahab Art document, without linking its pages:
     /// opened again, it follows the PDF Text preference. Not saved.
     pub opened_from_pdf_content: bool,
     /// The document opened as the embedded preview of an Affinity file whose native data couldn't be

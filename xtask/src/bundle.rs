@@ -22,7 +22,7 @@ pub fn run(root: &Path) -> Result<(), String> {
     let _ = std::fs::remove_dir_all(&bundle);
     std::fs::create_dir_all(app.join("MacOS")).map_err(|e| e.to_string())?;
     std::fs::create_dir_all(app.join("Resources")).map_err(|e| e.to_string())?;
-    let gui = app.join("MacOS/VectorCraft");
+    let gui = app.join("MacOS/aboeldahab Art");
     let cli = app.join("MacOS/vectorcraft-cli");
     std::fs::copy(target.join("release/vectorcraft"), &gui).map_err(|e| format!("copy app: {e}"))?;
     std::fs::copy(target.join("release/vectorcraft-cli"), &cli).map_err(|e| format!("copy cli: {e}"))?;

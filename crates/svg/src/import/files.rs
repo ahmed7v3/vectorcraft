@@ -148,7 +148,7 @@ pub(in crate::import) struct Files {
     no_memory: AtomicBool,
     /// TIFF images usvg used have extra channels that aren't shown.
     extra_channels: AtomicBool,
-    /// Data URLs were left out: not a whole data URL, or data that isn't an image VectorCraft reads.
+    /// Data URLs were left out: not a whole data URL, or data that isn't an image aboeldahab Art reads.
     unreadable: AtomicBool,
     /// SVG images were left out for data that can't be read as SVG.
     unreadable_svg: AtomicBool,
@@ -426,7 +426,7 @@ enum Decoded {
     Raster(RasterKind, Bytes),
     /// SVG text (unpacked when it was SVGZ), read where it is shown ([`Files::svg`]).
     Svg(Arc<str>),
-    /// Not an image VectorCraft reads, or left out.
+    /// Not an image aboeldahab Art reads, or left out.
     Nothing,
 }
 
@@ -928,7 +928,7 @@ impl Files {
                 Some(self.svg_file(svg, file, inside, counted, reading))
             }
             Ok(Some(source)) => Some(Outcome::shown(source)),
-            Ok(None) => Some(Outcome::not_read("is not an image VectorCraft reads")),
+            Ok(None) => Some(Outcome::not_read("is not an image aboeldahab Art reads")),
             Err(TooLarge) => Some(Outcome::not_read("is too large for the available memory")),
         }
     }
@@ -1154,7 +1154,7 @@ impl Files {
             notes.push(EXTRA_CHANNELS.into());
         }
         if self.unreadable.load(Ordering::Relaxed) {
-            notes.push("images were left out: their data URLs are damaged, or hold no image VectorCraft reads".into());
+            notes.push("images were left out: their data URLs are damaged, or hold no image aboeldahab Art reads".into());
         }
         if self.unreadable_svg.load(Ordering::Relaxed) {
             notes.push("SVG images were left out: they aren't well-formed SVG, or their entities expand to too much text".into());

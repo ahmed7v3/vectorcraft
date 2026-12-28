@@ -6,7 +6,7 @@
 //! - The contents of a set are those of its first cell, and the other cells are covered. A cell that
 //!   continues a set to its left is no cell of its own and adds no tab, and one that continues a set
 //!   above it is blank. The specification says that the contents of merged cells are merged, and not
-//!   what a covered cell shows: these are VectorCraft's own rules.
+//!   what a covered cell shows: these are aboeldahab Art's own rules.
 //! - What a covered cell holds is left out: text, list markers and notes, which are not counted either,
 //!   and the rows of the tables in it.
 //! - The tables in a note, a header or a footer are its own, and those of the text around a note go on

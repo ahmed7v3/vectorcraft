@@ -89,7 +89,7 @@ const MAX_HASH_CLASHES: usize = 4;
 const MAX_CLUSTER_CONTOURS: usize = 1024;
 
 /// A script a search for matching fonts is limited to: which fonts it compares and which of their
-/// characters. The fonts and characters of each script are VectorCraft's own choice.
+/// characters. The fonts and characters of each script are aboeldahab Art's own choice.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Script {
     /// Fonts with Latin letters, and in them Latin letters, digits, marks, signs and Western

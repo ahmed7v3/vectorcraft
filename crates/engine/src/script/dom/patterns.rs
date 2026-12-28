@@ -4,7 +4,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/PatternColor/> describe them. The `resources`
 //! module lists, adds, renames and removes the patterns themselves.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - A `Pattern` is a pattern of the document, listed in the order the document holds them, with or
 //!   without a swatch. `patterns.add()` makes one with no art and a swatch of the same name. Renaming
 //!   a `Pattern` renames its swatches of that name, and renaming a swatch does not rename its pattern.

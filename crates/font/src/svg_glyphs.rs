@@ -220,7 +220,7 @@ mod tests {
         export(letters, "Sample", "", format)
     }
 
-    /// The filled paths of the art that VectorCraft reads for `ch` from the font's `SVG ` table, bottom first.
+    /// The filled paths of the art that aboeldahab Art reads for `ch` from the font's `SVG ` table, bottom first.
     fn art(bytes: &[u8], ch: char) -> Result<Vec<(Rect, Paint)>, String> {
         fn paths(node: &Node, out: &mut Vec<(Rect, Paint)>) {
             if matches!(node.kind, NodeKind::Path { .. }) {

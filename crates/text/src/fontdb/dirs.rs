@@ -219,7 +219,7 @@ impl UserFontDirs {
         kept
     }
 
-    /// The folders VectorCraft adds to the platform's: its own Fonts folder ([`set_app_font_dir`]),
+    /// The folders aboeldahab Art adds to the platform's: its own Fonts folder ([`set_app_font_dir`]),
     /// then these.
     fn app_dirs(&self) -> Vec<PathBuf> {
         app_font_dir().map(Path::to_path_buf).into_iter().chain(self.dirs.iter().cloned()).collect()
@@ -384,8 +384,8 @@ pub(super) fn type1_roots() -> Vec<(PathBuf, Option<PathBuf>)> {
     type1_roots_of(platform, app_font_dir().map(Path::to_path_buf), &user)
 }
 
-/// [`type1_roots`] of the platform's font folders and files `platform`, VectorCraft's own Fonts
-/// folder `app` and the user's folders `user`. VectorCraft's folder and the user's come first, as
+/// [`type1_roots`] of the platform's font folders and files `platform`, aboeldahab Art's own Fonts
+/// folder `app` and the user's folders `user`. aboeldahab Art's folder and the user's come first, as
 /// all share the search's limits, so a large platform tree (a TeX install) can't use them up
 /// before. A folder or file that is a confined folder of `user`, or is inside one, gets the real
 /// path it had when that folder was set ([`confined_real`]), also when the platform lists it
@@ -498,7 +498,7 @@ fn confined_real(path: &Path, confined: &[Confined<'_>]) -> Option<PathBuf> {
     })
 }
 
-/// Counts the changes of the folders VectorCraft adds to the platform's ([`set_user_font_dirs`],
+/// Counts the changes of the folders aboeldahab Art adds to the platform's ([`set_user_font_dirs`],
 /// [`set_app_font_dir`]), which a cached Type 1 search is keyed by.
 #[cfg(not(target_arch = "wasm32"))]
 static FONT_DIRS_CHANGES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -517,11 +517,11 @@ pub fn user_font_dirs() -> Vec<PathBuf> {
     Vec::new()
 }
 
-/// VectorCraft's own Fonts folder, set by the app ([`set_app_font_dir`]).
+/// aboeldahab Art's own Fonts folder, set by the app ([`set_app_font_dir`]).
 #[cfg(not(target_arch = "wasm32"))]
 static APP_FONT_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
-/// Have [`system_font_dirs`] read `dir` with its subfolders: VectorCraft's own Fonts folder, which
+/// Have [`system_font_dirs`] read `dir` with its subfolders: aboeldahab Art's own Fonts folder, which
 /// `text.addFontFiles` copies font files into. The desktop app and `vectorcraft-cli` set it before
 /// the first scan, as they install [`set_platform_font_files`]. A folder that doesn't exist yet is
 /// read once it does. Only the first call counts. Ignored on wasm.
@@ -568,7 +568,7 @@ pub fn app_font_dir() -> Option<&'static Path> {
     None
 }
 
-/// The platform's font folders (the system's and the user's, [`font_dirs`]), VectorCraft's own
+/// The platform's font folders (the system's and the user's, [`font_dirs`]), aboeldahab Art's own
 /// Fonts folder ([`set_app_font_dir`]), the font files [`set_platform_font_files`] lists and the
 /// folders the user added ([`set_user_font_dirs`]), scanned by [`FontDb::global`] with the files
 /// the platform's font service and, on Windows, the registry list. None on wasm.

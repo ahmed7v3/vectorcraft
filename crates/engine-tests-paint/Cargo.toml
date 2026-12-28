@@ -3,7 +3,7 @@ name = "vectorcraft-engine-tests-paint"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft engine tests that use only the engine's public API: color, strokes, brushes, symbols and effects"
+description = "aboeldahab Art engine tests that use only the engine's public API: color, strokes, brushes, symbols and effects"
 publish = false
 
 [lints]

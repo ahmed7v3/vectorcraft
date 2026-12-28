@@ -2,7 +2,7 @@
 //! of two or more frames, as the help page <https://ai-scripting.docsforadobe.dev/jsobjref/TextRange/>
 //! describes them.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! aboeldahab Art's own rules, which the help page does not state:
 //! - `changeCaseTo` runs Type › Change Case on the range's characters. The words and sentences
 //!   around the range decide its capitals, as they do for characters the Type tool selects.
 //! - `duplicate` and `move` put the text, with its attributes, before or after a text range or a

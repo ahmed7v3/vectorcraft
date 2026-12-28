@@ -1985,7 +1985,7 @@ fn clipboard_svg_keeps_a_millimeter_documents_size() {
     let (tile, _) = svg_length(&svg, "pattern", "width");
     assert!((tile * scale - 20.0 * 25.4 / 72.0).abs() < 1e-3, "the tile reads as {} mm: {svg}", tile * scale);
 
-    // VectorCraft reads it back at the same size.
+    // aboeldahab Art reads it back at the same size.
     let mut t = session();
     t.execute("clipboard.importSvg", &json!({"svg": svg, "center": [200, 150]})).unwrap();
     t.execute("edit.pasteInPlace", &json!({})).unwrap();
@@ -2005,7 +2005,7 @@ fn clipboard_svg_of_a_points_document_is_sized_in_points() {
     assert_eq!(svg_length(&svg, "svg", "width"), (100.0, "pt"));
     assert_eq!(svg_length(&svg, "svg", "height"), (80.0, "pt"));
 
-    // VectorCraft reads it back at the same size.
+    // aboeldahab Art reads it back at the same size.
     let mut t = session();
     t.execute("clipboard.importSvg", &json!({"svg": svg, "center": [200, 150]})).unwrap();
     t.execute("edit.pasteInPlace", &json!({})).unwrap();

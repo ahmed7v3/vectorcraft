@@ -1,4 +1,4 @@
-//! Metafiles read back: VectorCraft's own EMF and WMF round-trip, hand-built records of other
+//! Metafiles read back: aboeldahab Art's own EMF and WMF round-trip, hand-built records of other
 //! writers play as they draw, and damaged files fail or import partly without a panic.
 
 use craft_geom::{Affine, Rect, shapes};
@@ -260,7 +260,7 @@ fn hand_built_emf_plays_like_gdi() {
     let back = import(&hand_emf(5000, 3000, &records)).unwrap();
     let mm = 72.0 / 25.4;
     assert!(near(back.document.artboards[0].rect, Rect::new(0.0, 0.0, 50.0 * mm, 30.0 * mm), 0.01));
-    assert_eq!(back.warnings, vec!["2 records of kinds VectorCraft doesn't read were skipped".to_string()]);
+    assert_eq!(back.warnings, vec!["2 records of kinds aboeldahab Art doesn't read were skipped".to_string()]);
     let layer = back.document.layers[0].children().unwrap().clone();
     // The rectangle outside the clip; the lines and the text in a clipping group.
     assert_eq!(layer.len(), 2);
@@ -349,7 +349,7 @@ fn hand_built_wmf_plays_like_gdi() {
     ];
     let back = import(&hand_wmf(1440, 1440, &records)).unwrap();
     assert!(near(back.document.artboards[0].rect, Rect::new(0.0, 0.0, 72.0, 72.0), 1e-9));
-    assert_eq!(back.warnings, vec!["1 record of kinds VectorCraft doesn't read was skipped".to_string()]);
+    assert_eq!(back.warnings, vec!["1 record of kinds aboeldahab Art doesn't read was skipped".to_string()]);
     let p = paths(&back.document);
     assert_eq!(p.len(), 2);
     assert_eq!(fill_rgb(&p[0]), Some([0, 0, 255]));
@@ -576,7 +576,7 @@ fn a_wmf_reports_unread_pattern_brushes_and_raster_operations() {
         back.warnings,
         vec![
             "1 image or pattern brush that couldn't be read was left out".to_string(),
-            "1 raster operation VectorCraft doesn't play (such as inverting what is below) was drawn another way or left out".to_string(),
+            "1 raster operation aboeldahab Art doesn't play (such as inverting what is below) was drawn another way or left out".to_string(),
         ]
     );
 }
@@ -822,7 +822,7 @@ fn raster_operations_that_are_not_played_are_counted() {
     let back = import(&hand_emf(5000, 3000, &records)).unwrap();
     assert_eq!(
         back.warnings,
-        vec!["2 raster operations VectorCraft doesn't play (such as inverting what is below) were drawn another way or left out".to_string()]
+        vec!["2 raster operations aboeldahab Art doesn't play (such as inverting what is below) were drawn another way or left out".to_string()]
     );
     // WHITENESS is played.
     let back = import(&hand_emf(5000, 3000, &[(76, bitblt(0x00FF_0062))])).unwrap();

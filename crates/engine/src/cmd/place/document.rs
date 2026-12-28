@@ -1,4 +1,4 @@
-//! Placed documents (`file.place` of a VectorCraft document, a PDF, a `.ai` file or an EPS file
+//! Placed documents (`file.place` of an aboeldahab Art document, a PDF, a `.ai` file or an EPS file
 //! from a file, with `link`): one locked object showing an artboard of the document, a page of the
 //! PDF or the EPS file's art, a [`PlacedDocument`]. An EPS file whose bytes a `.ai` file's editing
 //! data includes opens as one too, read from those bytes.
@@ -39,9 +39,9 @@ use crate::file_access::ScopeHandle;
 
 /// The largest file placed (bytes).
 pub(crate) const MAX_FILE: usize = 256 << 20;
-/// The format ids of VectorCraft documents.
+/// The format ids of aboeldahab Art documents.
 const NATIVE: [&str; 2] = ["vectorcraft", "template"];
-/// The type a placed VectorCraft document's bytes are stored with (a PDF's: its format's).
+/// The type a placed aboeldahab Art document's bytes are stored with (a PDF's: its format's).
 const MIME: &str = "application/json";
 /// The type a placed EPS or PostScript file's bytes are stored with.
 pub(crate) const POSTSCRIPT: &str = "application/postscript";
@@ -54,7 +54,7 @@ pub(crate) fn is_postscript_ai_key(key: &str) -> bool {
     key.contains(&format!("{AI_MARK}-"))
 }
 
-/// Is `name` with `bytes` a VectorCraft document?
+/// Is `name` with `bytes` an aboeldahab Art document?
 pub(crate) fn is_native(name: &str, bytes: &[u8]) -> bool {
     fileio::detect(name, bytes).is_some_and(|f| NATIVE.contains(&f.id))
 }
@@ -123,7 +123,7 @@ fn crop_to(b: PageBox) -> CropTo {
     }
 }
 
-/// An artboard of a VectorCraft document, or a page of a PDF or `.ai` file, read as art to place.
+/// An artboard of an aboeldahab Art document, or a page of a PDF or `.ai` file, read as art to place.
 pub(crate) struct DocumentArt {
     /// The document, its layers taken: the art's resources.
     pub doc: Document,
@@ -141,7 +141,7 @@ pub(crate) struct DocumentArt {
     pub source_layers: Vec<Arc<Node>>,
 }
 
-/// Artboard `page` (1-based) of the VectorCraft document `name` (`bytes`, read from `path` when
+/// Artboard `page` (1-based) of the aboeldahab Art document `name` (`bytes`, read from `path` when
 /// there is one, so its linked images are found), clipped to the artboard unless `bounding`; or
 /// page `page` of the PDF or `.ai` file `name`, clipped to its box `page_box` unless `bounding`
 /// ([`super::pdf_art`]); or the art of the EPS or PostScript file `name` ([`is_postscript`]) on
@@ -176,14 +176,14 @@ fn opened_document_art(
     let bytes = source.bytes();
     let pdf = is_pdf(name, bytes);
     if !pdf && !is_native(name, bytes) && !is_postscript(bytes) {
-        return Err(bad(cmd, format!("`{file}` isn't a VectorCraft document, a PDF or a PDF-compatible .ai file")));
+        return Err(bad(cmd, format!("`{file}` isn't an aboeldahab Art document, a PDF or a PDF-compatible .ai file")));
     }
     check_size(&file, bytes.len() as u64, cmd)?;
     if pdf {
         let o = fileio::LoadOptions { crop: crop_to(page_box), ..Default::default() };
         return super::pdf_art(name, (source, opened, !linked_pages), base, page as usize, o, bounding, cmd);
     }
-    // A VectorCraft document, or an EPS or PostScript file: the document our EPS files carry, else
+    // A aboeldahab Art document, or an EPS or PostScript file: the document our EPS files carry, else
     // what its PostScript draws.
     // Reading an EPS file can draw the placed documents in it, each read here in turn: what is read
     // is kept on the heap, and shown by a function of its own, so that a level takes little stack.
@@ -191,7 +191,7 @@ fn opened_document_art(
     loaded_art(l, &file, base.map(|base| (base, hash_bytes(bytes))), page, bounding, cmd)
 }
 
-/// [`document_art`] of the VectorCraft document at `path`, whose reader takes the parts it needs of the
+/// [`document_art`] of the aboeldahab Art document at `path`, whose reader takes the parts it needs of the
 /// open `file`.
 pub(crate) fn native_art(path: &str, file: FileSource<'_>, page: u32, bounding: bool, cmd: &str) -> Result<DocumentArt> {
     let name = fileio::file_name(path);
@@ -394,7 +394,7 @@ fn read_linked_file(path: &str) -> Option<Vec<u8>> {
     (bytes.len() <= MAX_FILE).then_some(bytes)
 }
 
-/// A VectorCraft document, or a PDF or `.ai` file, read for placing linked.
+/// A aboeldahab Art document, or a PDF or `.ai` file, read for placing linked.
 #[derive(Clone)]
 pub(crate) struct Source {
     /// The file's bytes, with their preview.
@@ -441,7 +441,7 @@ impl Source {
     }
 }
 
-/// The VectorCraft document `name` (`bytes`, from `path` when there is one) read for showing
+/// The aboeldahab Art document `name` (`bytes`, from `path` when there is one) read for showing
 /// artboard `page`, or the PDF or `.ai` file for showing page `page` clipped to its box
 /// `page_box` (its art's bounds when `bounding`). The blob keeps the bytes of an earlier read of
 /// the same file when they are remembered, else what [`fileio::FileBytes::to_shared`] gives of `bytes`:

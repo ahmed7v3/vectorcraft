@@ -7,7 +7,7 @@
 //! each letter becomes a shape for Retype's matcher, with a tolerance, as an outlined glyph does. A
 //! letter matches only a glyph of a font the app has; no model is used and nothing is learned.
 //! Setting an image's text as new type above it, the trace settings, the choice of ink, the grouping
-//! rules and the default tolerance are VectorCraft's own.
+//! rules and the default tolerance are aboeldahab Art's own.
 
 use std::sync::Arc;
 

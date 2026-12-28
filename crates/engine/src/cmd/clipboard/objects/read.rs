@@ -20,7 +20,7 @@ use super::super::Clipboard;
 use super::text;
 use super::write::ARROWHEAD_WIDTHS;
 
-/// The most swatches the paints of a paste link to, those made for spot inks included: VectorCraft's
+/// The most swatches the paints of a paste link to, those made for spot inks included: aboeldahab Art's
 /// own limit. Paints of the others keep their colors without a link.
 pub(super) const MAX_LINKED: usize = 10_000;
 
@@ -186,7 +186,7 @@ impl Reader<'_> {
     }
 
     /// `n` in document coordinates: its transform baked into its geometry (an image's into its
-    /// placement). `None` for a node VectorCraft can't draw, without a fallback it can.
+    /// placement). `None` for a node aboeldahab Art can't draw, without a fallback it can.
     pub(super) fn node(&mut self, n: co::Node) -> Option<Node> {
         let mut out = match &n.kind {
             CoKind::Text(t) => text::from_objects(self, &n, t),
@@ -382,7 +382,7 @@ impl Reader<'_> {
         };
         let mut stops = Vec::with_capacity(g.stops.len());
         for s in &g.stops {
-            // VectorCraft's midpoints run from 13 % to 87 % of the way to the next stop.
+            // aboeldahab Art's midpoints run from 13 % to 87 % of the way to the next stop.
             let midpoint = s.midpoint.clamp(0.13, 0.87);
             if midpoint != s.midpoint {
                 self.report.drop_feature(Feature::GradientMidpoint);
@@ -415,7 +415,7 @@ impl Reader<'_> {
         let v = |i: usize| c.components.get(i).copied().unwrap_or(0.0) as f32;
         match c.space {
             ColourSpace::Cmyk => Color::cmyk(v(0), v(1), v(2), v(3)),
-            // The format's gray is lightness (0 black); VectorCraft's is ink (0 white).
+            // The format's gray is lightness (0 black); aboeldahab Art's is ink (0 white).
             ColourSpace::Gray => Color::gray(1.0 - v(0)),
             ColourSpace::Lab => Color::lab(v(0), v(1), v(2)),
             ColourSpace::Rgb if c.profile.is_none() && !self.destination.rgb_is_srgb() => {

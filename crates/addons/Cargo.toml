@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "VectorCraft's built-in add-ons below the engine: cutting, packaging, print marks, cleanup, color masks and path tools"
+description = "aboeldahab Art's built-in add-ons below the engine: cutting, packaging, print marks, cleanup, color masks and path tools"
 
 [lints]
 workspace = true

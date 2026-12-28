@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- aboeldahab Art: a gold A on a charcoal tile. Generated for this fork; replaces the upstream
+       dragon mark. Full-bleed 512 tile, as packaging/icons.sh expects. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1f26"/>
+      <stop offset="1" stop-color="#0a0b0d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d67e"/>
+      <stop offset="0.55" stop-color="#e8b23a"/>
+      <stop offset="1" stop-color="#c2871b"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ef0e0"/>
+      <stop offset="0.55" stop-color="#38cfc0"/>
+      <stop offset="1" stop-color="#16988f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#tile)"/>
+  <path fill="url(#teal)" d="M256 96 L400 408 L330 408 L256 190 L182 408 L112 408 Z"/>
+  <rect x="210" y="306" width="92" height="42" fill="url(#teal)"/>
+</svg>

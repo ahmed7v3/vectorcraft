@@ -14,7 +14,7 @@ use super::{VectorcraftApp, prefs_dir};
 /// The file the settings were kept in before `config.toml`.
 const LEGACY_FILE: &str = "ui.json";
 
-/// The DrawCraft folder (the project's former name), read once if there are no VectorCraft
+/// The DrawCraft folder (the project's former name), read once if there are no aboeldahab Art
 /// preferences yet, so settings survive the rename.
 fn legacy_dir() -> Option<PathBuf> {
     prefs_dir::profile::prefs_dir(true)
@@ -59,7 +59,7 @@ fn old_placement_file(dir: &Path, platform: Option<&Path>) -> Option<PathBuf> {
 
 /// [`placement_store`] for the preferences folder `dir`, or in memory without one. A store with no
 /// saved windows takes the ones in `old`, the file an earlier build kept them in, when there is one
-/// (a case-sensitive volume, where `vectorcraft` and `VectorCraft` are two folders).
+/// (a case-sensitive volume, where `vectorcraft` and `aboeldahab Art` are two folders).
 fn placement_store_in(dir: Option<PathBuf>, old: Option<PathBuf>) -> Store {
     let Some(dir) = dir else { return Store::in_memory() };
     let mut store = Store::at(&dir.join(PLACEMENT_FILE));
@@ -124,7 +124,7 @@ impl Unsaved {
     pub(crate) fn new(report: &LoadReport) -> Self {
         let message = report.read_only.as_ref().map(|why| match why {
             ReadOnlyReason::NewerSchema { .. } => {
-                "A newer version of VectorCraft saved these preferences, so changes to them are not saved".to_string()
+                "A newer version of aboeldahab Art saved these preferences, so changes to them are not saved".to_string()
             }
             why => Self::because(&why.to_string()),
         });
@@ -337,7 +337,7 @@ mod tests {
 
     use super::*;
 
-    /// One VectorCraft window: its store over the folder and its app, as loaded from it.
+    /// One aboeldahab Art window: its store over the folder and its app, as loaded from it.
     struct Window {
         store: SettingsStore<AppSettings>,
         app: VectorcraftApp,
@@ -1226,12 +1226,12 @@ mod tests {
     }
 
     /// Only the platform's own settings folder looks for an earlier build's placement, beside it in
-    /// `vectorcraft`; a portable or `VECTORCRAFT_CONFIG_DIR` folder does not, even one named `VectorCraft`.
+    /// `vectorcraft`; a portable or `VECTORCRAFT_CONFIG_DIR` folder does not, even one named `aboeldahab Art`.
     #[test]
     fn only_the_platform_folder_looks_for_the_old_placement() {
-        let platform = Path::new("/home/Application Support/VectorCraft");
+        let platform = Path::new("/home/Application Support/aboeldahab Art");
         assert_eq!(old_placement_file(platform, Some(platform)), Some(PathBuf::from("/home/Application Support/vectorcraft").join(PLACEMENT_FILE)));
-        let chosen = Path::new("/elsewhere/VectorCraft");
+        let chosen = Path::new("/elsewhere/aboeldahab Art");
         assert_eq!(old_placement_file(chosen, Some(platform)), None);
         let linux = Path::new("/home/.config/vectorcraft");
         assert_eq!(old_placement_file(linux, Some(linux)), None, "one folder");
@@ -1246,7 +1246,7 @@ mod tests {
         let mut earlier = Store::at(&old);
         earlier.set(craft::window::restore::MAIN, &placed());
         earlier.save().unwrap();
-        let prefs = dir.path().join("VectorCraft");
+        let prefs = dir.path().join("aboeldahab Art");
         let mut store = placement_store_in(Some(prefs.clone()), Some(old));
         assert_eq!(store.get(craft::window::restore::MAIN), Some(placed()));
         assert!(store.save().unwrap(), "the taken placement is written to the preferences folder");
@@ -1261,7 +1261,7 @@ mod tests {
         let mut earlier = Store::at(&old);
         earlier.set(craft::window::restore::MAIN, &placed());
         earlier.save().unwrap();
-        let prefs = dir.path().join("VectorCraft");
+        let prefs = dir.path().join("aboeldahab Art");
         let mut saved = placement_store_in(Some(prefs.clone()), None);
         let mine = craft::behavior::placement::Placement::new([800.0, 600.0], 2.0);
         saved.set(craft::window::restore::MAIN, &mine);

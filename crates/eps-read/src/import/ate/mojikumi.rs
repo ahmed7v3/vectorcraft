@@ -23,7 +23,7 @@ pub const LINE_EDGE: u8 = 17;
 pub const PARAGRAPH_START: u8 = 18;
 /// The last class of characters.
 pub const LAST_CHARACTERS: u8 = 16;
-/// The priority, in VectorCraft's order, of a pair that a file adjusts after priorities 1 to 9: the
+/// The priority, in aboeldahab Art's order, of a pair that a file adjusts after priorities 1 to 9: the
 /// file leaves its priority out.
 pub const LAST_PRIORITY: u8 = 10;
 

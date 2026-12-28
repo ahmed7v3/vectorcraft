@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "VectorCraft scripts: the console, files, dialogs, ScriptUI windows and option classes that a script's run uses without a document"
+description = "aboeldahab Art scripts: the console, files, dialogs, ScriptUI windows and option classes that a script's run uses without a document"
 
 [lints]
 workspace = true

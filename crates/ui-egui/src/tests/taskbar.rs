@@ -1754,7 +1754,7 @@ fn more_options_bar_actions_turns_an_action_off_and_on() {
     assert!(shows(&offer(&mut app).unwrap(), "Offset Path"));
 }
 
-/// Outside English, a bar's word takes VectorCraft's translation where its catalog has one and the framework's
+/// Outside English, a bar's word takes aboeldahab Art's translation where its catalog has one and the framework's
 /// otherwise; a command that does not exist leaves its row to the framework.
 #[test]
 fn bar_words_keep_the_framework_translation_without_a_catalog_row() {

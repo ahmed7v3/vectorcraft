@@ -1,12 +1,12 @@
 [package]
 name = "vectorcraft-plugin-burst"
-description = "Example VectorCraft WebAssembly tool plug-in: Burst"
+description = "Example aboeldahab Art WebAssembly tool plug-in: Burst"
 version = "1.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
-# Not a member of the VectorCraft workspace: it builds for wasm32-unknown-unknown only.
+# Not a member of the aboeldahab Art workspace: it builds for wasm32-unknown-unknown only.
 [workspace]
 
 [lib]

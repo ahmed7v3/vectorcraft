@@ -8,13 +8,13 @@
 //! The ••• button at a toolbar's foot opens the All Tools drawer beside it, and tools dragged from the
 //! drawer fill it (`edit_toolbar`, with the `toolbar` param of its commands). The + button above it
 //! opens Add Tool…, a menu of every tool where a click adds the tool at the end, and whose Remove Tool
-//! items take tools out: VectorCraft's own way to fill a toolbar without a drag. The same menu's Add
+//! items take tools out: aboeldahab Art's own way to fill a toolbar without a drag. The same menu's Add
 //! Command submenu searches the Command Palette's results and the menu bar's items, and its Add Menu
 //! Item submenu lists the menu bar ([`items`]); both add a command button after the tools, which runs
 //! what the command's menu item runs (`toolbar.addCommand`, `toolbar.removeCommand`). With User Interface › Add
-//! Tool… Menu in Submenus on, the menu lists the tools in an Add Tool submenu instead (VectorCraft's own). A button shows
+//! Tool… Menu in Submenus on, the menu lists the tools in an Add Tool submenu instead (aboeldahab Art's own). A button shows
 //! its command's icon where it has one, and its Rename Button… gives it a label of its own
-//! (`toolbar.renameCommand`); command buttons are VectorCraft's own. Each toolbar is listed under
+//! (`toolbar.renameCommand`); command buttons are aboeldahab Art's own. Each toolbar is listed under
 //! Window › Toolbars, where its item shows or hides it. Window › Toolbars › Manage Toolbars (also in
 //! the drawer's menu) renames, copies and deletes them.
 //!
@@ -1575,7 +1575,7 @@ mod tests {
     /// follows Tools; Tab hides the toolbar and a second Tab shows it; making, copying, showing,
     /// docking or floating a toolbar while Tab hides the panels shows them again, with the other
     /// toolbars as they were
-    /// (VectorCraft's own rule: showing one does not turn the others off).
+    /// (aboeldahab Art's own rule: showing one does not turn the others off).
     #[test]
     fn a_new_toolbar_shows_without_the_tools_panel_until_tab() {
         let mut app = app();

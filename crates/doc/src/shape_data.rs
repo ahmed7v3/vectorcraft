@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use crate::Node;
 
 /// The object data entry that holds a parametric shape's numbers (JSON). The `vc-` prefix marks it
-/// as VectorCraft's own, which SVG export leaves out of the `data-*` attributes it writes.
+/// as aboeldahab Art's own, which SVG export leaves out of the `data-*` attributes it writes.
 pub const KEY: &str = "vc-pathtools-shape";
 /// The longest entry read back (a damaged file's longer one is no shape).
 pub const MAX_STORED: usize = 4096;

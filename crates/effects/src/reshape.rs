@@ -12311,7 +12311,7 @@ pub(crate) fn transform_placed_within(n: &mut Node, m: Affine, copies: usize, ma
     transform_placed(n, m, copies, vectorcraft_doc::Scaling::default(), &room);
 }
 
-/// Rows and columns of the pieces a Warp effect cuts an image into (VectorCraft's own number).
+/// Rows and columns of the pieces a Warp effect cuts an image into (aboeldahab Art's own number).
 pub(crate) const WARP_IMAGE_CELLS: usize = 10;
 
 /// The room, in objects, that a piece of a warped image needs when an envelope cuts it again: 3 × 3

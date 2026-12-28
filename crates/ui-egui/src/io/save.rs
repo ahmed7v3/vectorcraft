@@ -3159,7 +3159,7 @@ fn acknowledging(p: &Value, file: String) -> Value {
 }
 
 /// Writing `path` over a file the active document was read from, when reading it left things
-/// out (hidden text, art or layers VectorCraft can't read yet): asks first, and OK runs `command`
+/// out (hidden text, art or layers aboeldahab Art can't read yet): asks first, and OK runs `command`
 /// with `params` and `acknowledgeLoss` → `{pending}` while it asks, `None` when nothing is lost.
 /// The OK is about that file alone: another one the document was read from, written beside `path`,
 /// is still refused by a save and asked about by an export.
@@ -3219,7 +3219,7 @@ fn losing_question(path: &str, what: &str) -> (String, String) {
     let name = fileio::file_name(path);
     let message = crate::i18n::fmt(tl!("Replace “{name}”, the file this document was opened from?"), &[("name", &name)]);
     let detail = crate::i18n::fmt(
-        tl!("Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."),
+        tl!("Opening it left out what aboeldahab Art can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."),
         &[("what", what)],
     );
     (message, detail)
@@ -3230,7 +3230,7 @@ fn losing_question(path: &str, what: &str) -> (String, String) {
 fn losing_note(file: &str, losses: &[String]) -> String {
     crate::i18n::fmt(
         tl!(
-            "Opening “{name}” left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Export to another folder to keep it."
+            "Opening “{name}” left out what aboeldahab Art can't read yet ({what}), so replacing it loses that for good. Export to another folder to keep it."
         ),
         &[("name", &fileio::file_name(file)), ("what", &fileio::losses_summary(losses))],
     )

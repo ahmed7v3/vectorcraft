@@ -1,4 +1,4 @@
-//! What the reader knows a legacy `.ai` file VectorCraft wrote by. The writer is
+//! What the reader knows a legacy `.ai` file aboeldahab Art wrote by. The writer is
 //! `vectorcraft-eps`'s `legacy_ai`.
 
 /// The prolog's procedure set, as `%%DocumentSuppliedResources` names it: a file that has it is

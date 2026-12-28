@@ -49,7 +49,7 @@ fn app_with_agents(base: &Path, switch: AgentSwitch) -> (VectorcraftApp, Arc<Mut
         Ok(())
     });
     let agents =
-        Agents::new(Some(base.join("settings")), "VectorCraft test".into(), switch, settings, save).with_default_folder(None).with_inline_jobs();
+        Agents::new(Some(base.join("settings")), "aboeldahab Art test".into(), switch, settings, save).with_default_folder(None).with_inline_jobs();
     let app = crate::testing::windowed(VectorcraftApp::new(Session::new(), services).with_agents(agents));
     (app, saved)
 }
@@ -79,7 +79,7 @@ fn agent_request(app: &mut VectorcraftApp, client: &mut Option<ControlClient>, m
     r
 }
 
-// With the launcher's switch naming VectorCraft, the window serves agents on loopback and publishes
+// With the launcher's switch naming aboeldahab Art, the window serves agents on loopback and publishes
 // where; their requests open and save only inside the agent folders, while the person is not confined.
 #[test]
 fn agents_reach_the_window_only_inside_the_agent_folders() {
@@ -118,7 +118,7 @@ fn with_the_switch_off_nothing_listens() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
-// Without the suite's `AI-MCP` flag the launcher's switch means nothing, and VectorCraft's own
+// Without the suite's `AI-MCP` flag the launcher's switch means nothing, and aboeldahab Art's own
 // consent lets agents in: “Let AI agents use this window” starts the link (on any free port for Control Port 0) and
 // publishes it for plain `vectorcraft-cli mcp`; Allow Agent Control off stops it again.
 #[test]

@@ -6,7 +6,7 @@
 //! of the other mode or can't be used leaves the document untagged, with a note.
 //!
 //! The samples of the RGB images are numbers in that profile too, and carry none of their own, so
-//! the images are tagged with it ([`IntoProfile`]). Data VectorCraft wrote says when its images'
+//! the images are tagged with it ([`IntoProfile`]). Data aboeldahab Art wrote says when its images'
 //! are ([`crate::ai_editing::IMAGES_IN_PROFILE`]): without that entry they can be sRGB numbers,
 //! and stay untagged, which reads as sRGB. Non-native art comes in from its PDF, whose calibrated
 //! RGB colors are read as sRGB numbers: those are converted to the profile.

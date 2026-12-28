@@ -25,10 +25,10 @@
 //! that holds for `activeDocument`, `documents` and `selection`. `documents[0]` is the active
 //! document, as the same page says.
 //!
-//! VectorCraft's own rules:
+//! aboeldahab Art's own rules:
 //! - A document's selection lists the selected objects topmost first, as `pageItems` does, whatever
 //!   order they were selected or made in. The objectReferences page above says instead that the
-//!   first object is the one last added to the page; VectorCraft does not follow that sentence.
+//!   first object is the one last added to the page; aboeldahab Art does not follow that sentence.
 //! - A collection read with a name that nothing has throws `Not found`, and `"name" in pageItems` is
 //!   false then. Assigning to such a name throws the same error.
 //! - Assigning `activeDocument` or `selection` without `app.` assigns `app.activeDocument` or the
@@ -1288,8 +1288,8 @@ fn app_is_open(h: &Host, a: &[Data]) -> Answer {
 const TOOL_NAME_PREFIX: &str = "Adobe "; // brand-ok: the start of the tool names scripts pass
 
 /// The names on that list, without [`TOOL_NAME_PREFIX`], whose words differ from the label of the
-/// VectorCraft tool they choose, with that tool's id. Names whose words are a VectorCraft tool's
-/// label (`Pen Tool`) choose that tool without a row here. The pairs are VectorCraft's own.
+/// aboeldahab Art tool they choose, with that tool's id. Names whose words are an aboeldahab Art tool's
+/// label (`Pen Tool`) choose that tool without a row here. The pairs are aboeldahab Art's own.
 const TOOL_NAMES: &[(&str, &str)] = &[
     ("Select Tool", "selection"),
     ("Direct Select Tool", "directSelection"),
@@ -1383,7 +1383,7 @@ pub fn menu_command(name: &str) -> Option<&'static str> {
 /// <https://www.indesignjs.de/indesignapi/illustrator/illustrator.d.ts> describes the method. A
 /// name it does not list throws an error that names it. A menu item that is not available, with
 /// no document open or nothing selected that it acts on, does nothing, as a dimmed menu item does
-/// (VectorCraft's own rule). A menu item the menus show as available runs its command, and an error
+/// (aboeldahab Art's own rule). A menu item the menus show as available runs its command, and an error
 /// that command returns throws. `Fit Artboard to artwork bounds` fits the active artboard, and does
 /// nothing when that artboard is locked or has no art, as the canvas's right-click menu dims
 /// the item then ([`DocState::any_art_to_fit`]).

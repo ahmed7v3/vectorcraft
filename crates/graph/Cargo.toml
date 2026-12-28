@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "VectorCraft graphs: the axes, labels, series art and kept looks that Object > Graph draws from a graph's data"
+description = "aboeldahab Art graphs: the axes, labels, series art and kept looks that Object > Graph draws from a graph's data"
 
 [lints]
 workspace = true

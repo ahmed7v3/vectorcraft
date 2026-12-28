@@ -914,7 +914,7 @@ fn versions_before_2000_say_that_the_unit_is_not_recorded() {
 
 /// A 1:1 DXF or DWG in a unit `$INSUNITS` names opens again at the art's size. Points, picas,
 /// pixels, Q and Ha have no code: the drawing is unitless, the export says so, and the note names
-/// the unit VectorCraft reads it in, which is the size it opens at.
+/// the unit aboeldahab Art reads it in, which is the size it opens at.
 #[test]
 fn units_without_an_insunits_code_say_so_and_name_the_unit_they_open_in() {
     dwg::allow_in_process();
@@ -940,7 +940,7 @@ fn units_without_an_insunits_code_say_so_and_name_the_unit_they_open_in() {
                 unit
             } else {
                 assert_eq!(notes.len(), 1, "{version:?} {unit:?}: {:?}", out.warnings);
-                if notes[0].contains("VectorCraft assumes inches") { Unit::Inches } else { Unit::Millimeters }
+                if notes[0].contains("aboeldahab Art assumes inches") { Unit::Inches } else { Unit::Millimeters }
             };
             let want = original * opened.points() / unit.points();
             let mut files = vec![("DXF", out.bytes.clone())];

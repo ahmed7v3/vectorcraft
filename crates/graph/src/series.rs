@@ -1454,7 +1454,7 @@ fn restore_contrast(n: &mut Node, ids: &[NodeId], mode: ColorMode) {
 /// the default black or white of either color mode, however it shows; a near neutral (channels within 0.04 of each
 /// other) that shows with every channel at most 0.2 or at least 0.9, since a color conversion can turn a label's black
 /// into a dark gray with a slight cast; or a color that shows as one of `converted` ([`converted_black_and_white`]) to
-/// within 0.01 in each channel. A dark red or a pale pink is none of these. The limits are VectorCraft's own values.
+/// within 0.01 in each channel. A dark red or a pale pink is none of these. The limits are aboeldahab Art's own values.
 fn black_or_white(fill: &Paint, converted: &LazyCell<Vec<[f32; 3]>>) -> bool {
     fill.color().is_some_and(|c| {
         if [ColorMode::Rgb, ColorMode::Cmyk].into_iter().any(|mode| c == default_black(mode) || c == default_white(mode)) {

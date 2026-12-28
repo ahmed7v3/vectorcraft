@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "Dialogs of VectorCraft's egui frontend that reach the app through a trait, so they build apart from vectorcraft-ui-egui"
+description = "Dialogs of aboeldahab Art's egui frontend that reach the app through a trait, so they build apart from vectorcraft-ui-egui"
 
 [lints]
 workspace = true

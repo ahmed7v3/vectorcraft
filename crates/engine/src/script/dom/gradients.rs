@@ -5,7 +5,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/GradientStop/> and
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/GradientColor/> describe them.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! aboeldahab Art's own rules, which the help pages do not state:
 //! - A `Gradient` is a gradient swatch of the document, and shares its name with the `Swatch`.
 //!   Adding, renaming, changing and removing one runs `swatch.new`, `swatch.edit` and
 //!   `swatch.delete`. A new gradient is linear and runs from white to black.

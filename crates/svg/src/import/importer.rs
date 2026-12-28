@@ -2033,14 +2033,14 @@ mod tests {
     }
 
     /// Without the memory for its pixels, a CMYK or a fax TIFF an SVG holds is left out, and one
-    /// it links to is a placeholder whose warning says it is too large, not that VectorCraft
+    /// it links to is a placeholder whose warning says it is too large, not that aboeldahab Art
     /// doesn't read it. A damaged fax TIFF isn't called too large.
     #[test]
     fn a_tiff_without_the_memory_for_its_pixels_is_called_too_large_linked_or_not() {
         const LEFT_OUT: &str = "images were left out: they are too large for the available memory";
-        const UNREADABLE: &str = "images were left out: their data URLs are damaged, or hold no image VectorCraft reads";
+        const UNREADABLE: &str = "images were left out: their data URLs are damaged, or hold no image aboeldahab Art reads";
         const TOO_LARGE: &str = "linked image 'a.tif' is too large for the available memory: a placeholder keeps its place until it is relinked";
-        const NOT_READ: &str = "linked image 'a.tif' is not an image VectorCraft reads: a placeholder keeps its place until it is relinked";
+        const NOT_READ: &str = "linked image 'a.tif' is not an image aboeldahab Art reads: a placeholder keeps its place until it is relinked";
         // For each image imported, is it a placeholder?; and the warnings about images not shown.
         let import = |file: &[u8], linked: bool, room: usize| {
             let href = if linked { "a.tif".to_string() } else { data_url("image/tiff", file) };

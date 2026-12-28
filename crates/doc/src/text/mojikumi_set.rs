@@ -141,7 +141,7 @@ impl Mojikumi {
     /// The values and priorities are the ones published in the Japanese typography guide, pp. 38 to
     /// 40 (<https://download.adobe.com/pub/adobe/jp/pdf/2604/Ai_Mojikumi_Guide.pdf#page=38>). The guide
     /// has no entry for marks in a row: the solid setting of brackets and closing marks and the space
-    /// next to a middle dot there are VectorCraft's own.
+    /// next to a middle dot there are aboeldahab Art's own.
     pub fn pair_spacing(self, before: MojikumiClass, after: MojikumiClass) -> Option<MojikumiSpacing> {
         use MojikumiClass::*;
         let preset = match self {

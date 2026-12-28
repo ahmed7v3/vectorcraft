@@ -309,7 +309,7 @@ fn built_in_formats_and_open_only_importers_keep_their_files() {
 
     let before = state(&mut s);
     let e = place(&mut s, "d.tpx", b"?", json!({})).unwrap_err().to_string();
-    assert!(e.contains("not a format VectorCraft reads"), "{e}");
+    assert!(e.contains("not a format aboeldahab Art reads"), "{e}");
     let e = place(&mut s, "d.tpx", b"?", json!({"importer": "plugin.test.place.openonly"})).unwrap_err().to_string();
     assert!(e.contains("doesn't place them") && e.contains("Test test.place.openonly"), "{e}");
     let e = place(&mut s, "d.tpx", b"?", json!({"importer": "plugin.test.place.svg"})).unwrap_err().to_string();
@@ -361,7 +361,7 @@ fn a_freehand_extension_alone_does_not_displace_an_installed_importer() {
 }
 
 /// With a FreeHand limit below the importers', as on 32-bit builds, a stream of an importer's
-/// extension is read up to the importers' limit, and past it only for a format VectorCraft reads.
+/// extension is read up to the importers' limit, and past it only for a format aboeldahab Art reads.
 #[test]
 fn an_importers_stream_past_the_freehand_limit_stops_at_the_importers_limit() {
     use std::io::Read;

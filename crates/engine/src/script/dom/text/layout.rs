@@ -3,7 +3,7 @@
 //! anchor of point type, and the `opticalAlignment`, `antialias` and `matrix` of every kind, as the
 //! help page <https://ai-scripting.docsforadobe.dev/jsobjref/TextFrameItem/> describes them.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! aboeldahab Art's own rules, which the help page does not state:
 //! - `rowCount`, `columnCount`, `rowGutter`, `columnGutter` and `flowLinksHorizontally` throw for a
 //!   frame that is not area type, `startTValue`, `endTValue` and `spacing` for one that is not type
 //!   on a path, and `anchor` for one that is not point type, read or set.
